@@ -1,16 +1,17 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./FertilityExperts.css";
-import manoj from "../assets/profile2.png";
-import anitha from "../assets/profile1.png";
+import manoj from "../assets/profile2.jpeg";
+import anitha from "../assets/profile1.jpeg";
 
 // Expert Data (Same IDs as in DoctorProfile.js)
 const experts = [
   {
     id: "dr-manoj-karthik",
     name: "Prof. Dr. Manoj Karthik S",
-    qualification: "MBBS, MS (Gen Surg), FMAS, PGDHE",
-    designation: "Senior Consultant Surgeon",
+    qualification: "MBBS, MS (Sur), FMAS, PGDHE",
+    designation: "Senior Consultant  Surgeon ",
+    specialization: "Laparoscopist & Endoscopist",
     category: ["General Surgery"],
     image: manoj,
   },
@@ -18,7 +19,8 @@ const experts = [
     id: "dr-anitha-a-manoj",
     name: "Dr. Anitha A Manoj",
     qualification: "MBBS, MS (OBG), FMAS, FRM",
-    designation: "Senior Consultant Obstetrician, Gynaecologist and Fertility Specialist",
+    designation: "Senior Fertility Specialist",
+    specialization: "Highrisk Obstetrician",
     category: ["Obstetrics & Gynaecology", "Reproductive Medicine"],
     image: anitha,
   },
@@ -35,8 +37,8 @@ const FertilityExperts = () => {
 
   return (
     <section className="experts-section">
-      <h2 className="experts-heading">Sukam Experts</h2>
-      <p className="experts-subtext">Our experts are here to help you.</p>
+      <h2 className="experts-heading">Sukam Doctors</h2>
+      <p className="experts-subtext">Our doctors are here to help you.</p>
 
       {/* Category Tabs */}
       <div className="category-tabs">
@@ -65,6 +67,7 @@ const FertilityExperts = () => {
             <h3 className="expert-name">{expert.name}</h3>
             <p className="expert-qualification">{expert.qualification}</p>
             <p className="expert-designation">{expert.designation}</p>
+            <p className="expert-specialization">{expert.specialization}</p>
           </div>
         ))}
       </div>

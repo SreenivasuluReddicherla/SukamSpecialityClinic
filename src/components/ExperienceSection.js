@@ -20,7 +20,7 @@ const ExperienceSection = () => {
   
         <div className="experience-content">
           <h1 className="experience-title animate-fade-slide">
-            Where Hope Meets Expertise
+            Where Hope Meets it's Path
             <span className="experience-sub"> – Bangalore, India</span>
           </h1>
           <p className="experience-desc animate-fade-slide">

@@ -100,7 +100,8 @@
 }
 
 .expert-card.dr-manoj-karthik .expert-qualification,
-.expert-card.dr-manoj-karthik .expert-designation {
+.expert-card.dr-manoj-karthik .expert-designation,
+.expert-card.dr-manoj-karthik .expert-specialization {
   font-size: 15px;
   color: #004d40;
   font-weight: 600;
@@ -121,7 +122,8 @@
 }
 
 .expert-card.dr-anitha-a-manoj .expert-qualification,
-.expert-card.dr-anitha-a-manoj .expert-designation {
+.expert-card.dr-anitha-a-manoj .expert-designation,
+.expert-card.dr-anitha-a-manoj .expert-specialization {
   font-size: 15px;
   color: #bc1f6d;
   font-weight: 600;

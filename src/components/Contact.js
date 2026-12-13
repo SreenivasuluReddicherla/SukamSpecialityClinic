@@ -11,12 +11,11 @@ import {
   FaCalendarAlt,
   FaPaperPlane,
   FaArrowRight,
-  FaBaby,
-  FaBabyCarriage,
-  FaNotesMedical,
   FaExternalLinkAlt,
-} from "react-icons/fa";
 
+} from "react-icons/fa";
+import { FaPersonPregnant, FaDna } from "react-icons/fa6";
+import { GiScalpel } from "react-icons/gi";
 /* =========================================================
    SUKAM CLINIC - CONTACT INFORMATION
 ========================================================= */
@@ -155,27 +154,26 @@ const Contact = () => {
   /* -------------------------------------------------------
      Specialities Information
   ------------------------------------------------------- */
-
-  const specialities = [
-    {
-      id: 1,
-      title: "Maternity",
-      icon: FaBabyCarriage,
-      className: "maternity",
-    },
-    {
-      id: 2,
-      title: "Fertility",
-      icon: FaBaby,
-      className: "fertility",
-    },
-    {
-      id: 3,
-      title: "General Surgery",
-      icon: FaNotesMedical,
-      className: "surgery",
-    },
-  ];
+const specialities = [
+  {
+    id: 1,
+    title: "Maternity",
+    icon: FaPersonPregnant,
+    className: "maternity",
+  },
+  {
+    id: 2,
+    title: "Fertility",
+    icon: FaDna,
+    className: "fertility",
+  },
+  {
+    id: 3,
+    title: "General Surgery",
+    icon: GiScalpel,
+    className: "surgery",
+  },
+];
 
   return (
     <main className="sukam-contact-page">
@@ -228,6 +226,13 @@ const Contact = () => {
             </p>
 
           </div>
+          <div className="sc-hero-accent" />
+
+            <p>
+              <br />
+              <br />
+              <span className="sc-script-text">AI Generated Image</span>
+            </p>
         </div>
 
         {/* Decorative Hero Waves */}
