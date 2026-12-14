@@ -3,7 +3,7 @@ import { Carousel } from "react-bootstrap";
 import "./CarouselComponent.css";
 
 // Import images
-import img1 from "../assets/web/web1.webp";
+import img1 from "../assets/web/web1.png";
 import img2 from "../assets/web/web2.webp";
 import img3 from "../assets/web/web3.webp";
 import img4 from "../assets/web/web4.jpg";
