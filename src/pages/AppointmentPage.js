@@ -8,8 +8,8 @@ const doctors = [
   {
     id: "dr-manoj-karthik",
     name: "Prof. Dr. Manoj Karthik S",
-    qualification: "MBBS, MS (Gen Surg), FMAS, PGDHE)",
-    designation: "Senior Consultant Surgeon",
+    qualification: "MBBS, MS (Sur), FMAS, PGDHE",
+    designation: "Senior Consultant Surgeon | Laparoscopist & Endoscopist",
     image: manoj,
     bookLink:
       "https://www.eka.care/doctor/dr-manoj-karthik-general-surgeon-bengaluru/calendar?cid=674933ac16f48e001dd639b6&utm_source=%2Fclinic%2F%5Bclinicslug%5D&utm_medium=eka-web&utm_campaign=web-navigation",
@@ -18,10 +18,9 @@ const doctors = [
     id: "dr-anitha-a-manoj",
     name: "Dr. Anitha A Manoj",
     qualification: "MBBS, MS (OBG), FMAS & FRM",
-    designation: "Senior Consultant Obstetrician, Gynaecologist and Fertility Specialist",
+    designation: "Senior Fertility Specialist | Highrisk Obstetrician",
     image: anitha,
-    bookLink:
-      "https://book.healthplix.com/dr-anitha-a-manoj-gynaecologist-karnataka-bangalore",
+    bookLink: "#",
   },
 ];
 
