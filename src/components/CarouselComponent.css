@@ -1,23 +1,69 @@
-
-.custom-carousel{
-  padding-top: 21px;
+.clinic-banners { margin: 0; }
+.clinic-banners .carousel-item img { display: block; width: 100%; height: auto; }
+.clinic-banners .carousel-item > a {
+  display: grid;
+  align-items: center;
+  aspect-ratio: 3 / 1;
 }
-.custom-carousel img {
-  max-height: 600px; /* Increased height */
-  object-fit: cover;
+.banner-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding-top: 8px;
 }
-
-.custom-carousel .carousel-control-prev,
-.custom-carousel .carousel-control-next {
-  width: 5%; 
-  position: absolute;
-  top: 50%; /* Adjust this value to position buttons lower or higher */
-  transform: translateY(-50%); 
+.banner-controls button {
+  border: 0;
+  background: transparent;
+  color: var(--clinic-link);
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  font-size: 20px;
+  border-radius: 50%;
 }
+.banner-controls button:hover { background: #eaf8fc; }
+.banner-controls .banner-dot { width: 26px; padding: 0; }
+.banner-dot::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 8px;
+  background: #aacdda;
+}
+.banner-dot[aria-current="true"]::before { width: 24px; background: var(--clinic-pink); }
+.clinic-banners + .showcase-section { padding-top: 22px; }
 
-.custom-carousel .carousel-control-prev-icon,
-.custom-carousel .carousel-control-next-icon {
-  background-color: rgba(0, 0, 0, 0.233); /* Darker buttons for better visibility */
-  border-radius: 50%; /* Circular buttons */
-  padding: 10px;
+.banner-controls .banner-expand { display: none; }
+.banner-viewer {
+  width: 100%;
+  max-width: none;
+  padding: 0;
+  border: 0;
+  color: var(--clinic-ink);
+}
+.banner-viewer::backdrop { background: #042139bf; }
+.banner-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px;
+  font-weight: 600;
+}
+.banner-tools button {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 50%;
+  color: inherit;
+  font-size: 22px;
+}
+.banner-scroll { overflow-x: auto; }
+.banner-scroll img { display: block; max-width: none; height: auto; width: max(100%, min(1350px, 172dvh)); }
+@media (max-width: 900px) {
+  .banner-controls .banner-expand { display: grid; }
+  .banner-controls { gap: 1px; }
 }

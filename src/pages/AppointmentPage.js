@@ -1,79 +1,26 @@
 import React from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
+import { FiArrowRight, FiMapPin, FiPhone } from "react-icons/fi";
+import { DoctorCards } from "../components/FertilityExperts";
 import "./AppointmentPage.css";
-import manoj from "../assets/profile2.png";
-import anitha from "../assets/profile1.png";
 
-const doctors = [
-  {
-    id: "dr-manoj-karthik",
-    name: "Prof. Dr. Manoj Karthik S",
-    qualification: "MBBS, MS (Sur), FMAS, PGDHE",
-    designation: "Senior Consultant Surgeon | Laparoscopist & Endoscopist",
-    image: manoj,
-    bookLink:
-      "https://www.eka.care/doctor/dr-manoj-karthik-general-surgeon-bengaluru/calendar?cid=674933ac16f48e001dd639b6&utm_source=%2Fclinic%2F%5Bclinicslug%5D&utm_medium=eka-web&utm_campaign=web-navigation",
-  },
-  {
-    id: "dr-anitha-a-manoj",
-    name: "Dr. Anitha A Manoj",
-    qualification: "MBBS, MS (OBG), FMAS & FRM",
-    designation: "Senior Fertility Specialist | Highrisk Obstetrician",
-    image: anitha,
-    bookLink: "#",
-  },
-];
-
-const AppointmentPage = () => {
-  const navigate = useNavigate();
-
+export default function AppointmentPage() {
   return (
-    <div className="appointment-page">
-      {/* Go Back Button */}
-      <button className="go-back" onClick={() => navigate(-1)}>
-        ← Go Back
-      </button>
-
-      <h2 className="appointment-title">Book Your Appointment</h2>
-
-      <div className="doctor-cards">
-        {doctors.map((doctor) => (
-            <div 
-              key={doctor.id} 
-              className={`doctor-card ${doctor.id}`} // Dynamic class
-              onClick={() => navigate(`/doctor-profile/${doctor.id}`)}
-              style={{ cursor: "pointer" }}
-            >
-            <img src={doctor.image} alt={doctor.name} className="doctor-image" />
-            <h3>{doctor.name}</h3>
-            <p>{doctor.qualification}</p>
-            <p>{doctor.designation}</p>
-
-            {/* Buttons */}
-            <div className="button-group">
-              <Link 
-                to={`/doctor-profile/${doctor.id}`} 
-                className="profile-btn" 
-                onClick={(e) => e.stopPropagation()} // Prevents card click event
-              >
-                See Profile
-              </Link>
-
-              <a 
-                href={doctor.bookLink} 
-                target="_blank" 
-                rel="noopener noreferrer" 
-                className="book-btn"
-                onClick={(e) => e.stopPropagation()} 
-              >
-                Book Now
-              </a>
-            </div>
-          </div>
-        ))}
+    <div className="doctors-page">
+      <div className="doctors-intro">
+        <Link to="/Contact"><FiMapPin /> Sukam Clinic · Katriguppe, Bengaluru</Link>
+        <h1>Meet our doctors</h1>
+        <p>Explore each doctor’s specialties and languages, or book a consultation directly.</p>
+      </div>
+      <DoctorCards />
+      <div className="doctors-help">
+        <div>
+          <h2>Unsure which doctor to see?</h2>
+          <p>Our team can help you choose a specialist for your visit.</p>
+        </div>
+        <a href="tel:+918108108310"><FiPhone /> +91 81081 08310</a>
+        <Link to="/book-appointment">Request a callback <FiArrowRight /></Link>
       </div>
     </div>
   );
-};
-
-export default AppointmentPage;
+}

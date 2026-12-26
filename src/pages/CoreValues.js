@@ -1,35 +1,32 @@
-import React from 'react';
-import './CoreValues.css'; 
+import React from "react";
+import "./CoreValues.css";
 
-const CoreValues = () => {
+import { FiHeart, FiAward, FiShield, FiUser, FiBookOpen, FiUsers } from "react-icons/fi";
+
+const values = [
+  [FiHeart, "Compassion", "We listen and treat you with dignity."],
+  [FiAward, "Clinical excellence", "We keep our skills and treatment methods up to date."],
+  [FiShield, "Integrity", "We discuss your options honestly."],
+  [FiUser, "Individual care", "We plan care around your needs and preferences."],
+  [FiBookOpen, "Patient education", "We explain your treatment so you can make informed choices."],
+  [FiUsers, "Lasting relationships", "We take time to get to know you at each visit."],
+];
+
+export default function CoreValues() {
   return (
     <section className="core-values-vision-container">
-      {/* Core Values Section */}
-      <div className="core-values" data-aos="zoom-in">
-        <h2 className="section-heading">Our Core Values</h2>
+      <div className="core-values">
+        <h2 className="clinic-title">Our Core Values</h2>
         <div className="core-values-grid">
-          <div className="core-value-card">
-            🌿 <b>Compassionate Care:</b> We treat every patient with empathy, dignity, and respect — understanding that behind every case is a unique story and a human heart.
-          </div>
-          <div className="core-value-card">
-            🔍 <b>Clinical Excellence:</b> We are committed to the highest standards of medical expertise, continuous learning, and the use of modern technology to deliver safe, effective care.
-          </div>
-          <div className="core-value-card">
-            🤝 <b>Integrity & Trust:</b> We believe in transparency, honesty, and building lifelong relationships based on trust and ethical practice.
-          </div>
-          <div className="core-value-card">
-            🧬 <b>Personalized Approach:</b> Every patient is different. We tailor our care plans to individual needs, ensuring comfort, clarity, and confidence in every step of the journey.
-          </div>
-          <div className="core-value-card">
-            🌱 <b>Empowerment Through Education:</b> We educate and inform patients, enabling them to make confident decisions about their health and wellness.
-          </div>
-          <div className="core-value-card">
-            💖 <b>Trust-Centered Relationships:</b> We build meaningful bonds with our valuable time in our clinic.
-          </div>
+          {values.map(([Icon, title, text]) => (
+            <div key={title} className="core-value-card">
+              <Icon aria-hidden="true" />
+              <strong>{title}</strong>
+              <span>{text}</span>
+            </div>
+          ))}
         </div>
       </div>
     </section>
   );
-};
-
-export default CoreValues;
+}

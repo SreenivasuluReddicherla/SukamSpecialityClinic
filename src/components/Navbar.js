@@ -1,367 +1,158 @@
-import React, { useState, useEffect } from "react";
-import { Link, useNavigate, useLocation } from "react-router-dom";
-import "./Navbar.css";
+import React, { useEffect, useRef, useState } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
+import {
+  FiArrowUpRight, FiBookOpen, FiCalendar, FiChevronDown, FiClock,
+  FiFileText, FiHelpCircle, FiHome, FiImage, FiMenu,
+  FiPhone, FiPlayCircle, FiPlusCircle, FiUsers, FiX,
+} from "react-icons/fi";
+import { doctors } from "../data/doctors";
+import { specialties } from "../data/specialties";
 import logo from "../assets/SPLogo1.png";
-import { FaPhoneAlt, FaHome, FaFileMedicalAlt, FaCalendarAlt } from "react-icons/fa";
 import EmergencyModal from "./EmergencyModal";
+import "./Navbar.css";
+import SpecialtiesMenu from "./SpecialtiesMenu";
 
-const Navbar = () => {
-  const [dropdownOpen, setDropdownOpen] = useState(null);
-  const [subDropdownOpen, setSubDropdownOpen] = useState(null);
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [showEmergencyModal, setShowEmergencyModal] = useState(false);
-
-  const navigate = useNavigate();
-  const location = useLocation();
-
-  const handleHomeLinkClick = (e) => {
-    if (location.pathname === "/") {
-      e.preventDefault();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    } else {
-      closeMenu();
-    }
-  };
-
-  const handleLogoClick = (e) => {
-    e.preventDefault();
-    navigate("/");
-    window.scrollTo({ top: 0, behavior: "smooth" });
-    closeMenu();
-  };
-
-  // const handleScrollToTestimonials = (e) => {
-  //   e.preventDefault(); // Prevent default link behavior
-
-  //   // Navigate to home page
-  //   navigate("");
-
-  //   // Scroll to testimonials after navigating to home
-  //   setTimeout(() => {
-  //     const testimonialsSection = document.getElementById("testimonials");
-  //     if (testimonialsSection) {
-  //       testimonialsSection.scrollIntoView({ behavior: "smooth" });
-  //     }
-  //   }, 300); // Delay to ensure the page has loaded before scrolling
-  // };
-
-  const closeMenu = () => {
-    setMenuOpen(false);
-    setDropdownOpen(null);
-    setSubDropdownOpen(null);
-  };
-
-  const toggleDropdown = (dropdown) => {
-    setDropdownOpen(dropdownOpen === dropdown ? null : dropdown);
-    setSubDropdownOpen(null);
-  };
-
-  const toggleSubDropdown = (subDropdown) => {
-    setSubDropdownOpen(subDropdownOpen === subDropdown ? null : subDropdown);
-  };
-
-  // Close menu if clicked outside
-  useEffect(() => {
-    const handleClickOutside = (event) => {
-      const navbar = document.querySelector(".navbar");
-      if (navbar && !navbar.contains(event.target)) {
-        closeMenu();
-      }
-    };
-
-    document.addEventListener("click", handleClickOutside);
-    return () => document.removeEventListener("click", handleClickOutside);
-  }, []);
-
-  return (
-    <nav className="navbar">
-      <div className="container">
-        <Link to="/" className="logo" onClick={handleLogoClick}>
-          <img src={logo} alt="Logo" />
-        </Link>
-
-        <button className="menu-icon" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu">
-          {menuOpen ? "❌" : "☰"}
-        </button>
-
-        <div className={`nav-links ${menuOpen ? "active" : ""}`}>
-          <Link to="/" onClick={handleHomeLinkClick}>Home</Link>
-          <Link to="/about" onClick={closeMenu}>About</Link>
-
-          <div className="dropdown">
-            <div
-              className="dropbtn"
-              onClick={() => toggleDropdown("treatment")}
-              aria-haspopup="true"
-              aria-expanded={dropdownOpen === "treatment" ? "true" : "false"}
-            >
-              Specialties ▾
-            </div>
-            {dropdownOpen === "treatment" && (
-              <div className="dropdown-content">
-                <div className="dropdown-subsection">
-                  <div
-                    className="sub-btn"
-                    onClick={() => toggleSubDropdown("generalSurgery")}
-                    aria-haspopup="true"
-                    aria-expanded={subDropdownOpen === "generalSurgery" ? "true" : "false"}
-                  >
-                    General Surgery
-                  </div>
-                  {subDropdownOpen === "generalSurgery" && (
-                    <div className="sub-dropdown">
-                      {[
-                        "🩺 Skin & Vascular Conditions",
-                        "🩺 Neck & Thyroid Conditions",
-                        "🩺 ⁠Breast Conditions",
-                        "🩺 Gastrointestinal Conditions",
-                        "🩺 Liver, Gallbladder & Pancreas",
-                        "🩺 Anorectal Conditions",
-                        "🩺 Urology & General Surgery",
-                        "🩺 Surgical Techniques",
-                        "🩺 Cancers & Tumors",
-                      ].map((item) => (
-                        <Link key={item} to="/services/surgery" onClick={closeMenu}>{item}</Link>
-                      ))}
-                    </div>
-                  )}
-                </div>
-
-                <div className="dropdown-subsection">
-                  <div
-                    className="sub-btn"
-                    onClick={() => toggleSubDropdown("obgyn")}
-                    aria-haspopup="true"
-                    aria-expanded={subDropdownOpen === "obgyn" ? "true" : "false"}
-                  >
-                    Obstetrics & Gynaecology
-                  </div>
-                  {subDropdownOpen === "obgyn" && (
-                    <div className="sub-dropdown">
-                      {[
-                        "🩺 Pregnancy & Antenatal Care",
-                        "🩺 ⁠Labor & Delivery",
-                        "🩺 Menstrual & Hormonal Health",
-                        "🩺 Gynecologic & Reproductive Wellness",
-                      ].map((item) => (
-                        <Link key={item} to="/services/gynecology" onClick={closeMenu}>{item}</Link>
-                      ))}
-                    </div>
-                  )}
-                </div>
-
-                <div className="dropdown-subsection">
-                  <div
-                    className="sub-btn"
-                    onClick={() => toggleSubDropdown("reproductive")}
-                    aria-haspopup="true"
-                    aria-expanded={subDropdownOpen === "reproductive" ? "true" : "false"}
-                  >
-                    Reproductive Medicine
-                  </div>
-                  {subDropdownOpen === "reproductive" && (
-                    <div className="sub-dropdown">
-                      {[
-                        "🩺 Understanding Fertility",
-                        "🩺 Natural Support & First-Line Treatments",
-                        "🩺 Advanced Fertility Treatments",
-                      ].map((item) => (
-                        <Link key={item} to="/services/pregnancy" onClick={closeMenu}>{item}</Link>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              </div>
-            )}
-          </div>
-
-          <div className="dropdown">
-            <div className="dropbtn" onClick={() => toggleDropdown("resources")} aria-haspopup="true" aria-expanded={dropdownOpen === "resources" ? "true" : "false"}>
-              Insights ▾
-            </div>
-            {dropdownOpen === "resources" && (
-              <div className="dropdown-content">
-                <Link to="/blogs" onClick={closeMenu}>Blogs</Link>
-                <Link to="/Sukamvoices" onClick={closeMenu}>Sukam Voices</Link>
-                <Link to="/gallery" onClick={closeMenu}>Gallery</Link>
-                <Link to="/faq" onClick={closeMenu}>FAQ</Link>
-              </div>
-            )}
-          </div>
-
-          {/* <div className="dropdown">
-            <div className="dropbtn" onClick={() => toggleDropdown("locations")} aria-haspopup="true" aria-expanded={dropdownOpen === "locations" ? "true" : "false"}>
-              Locations ▾
-            </div>
-            {dropdownOpen === "locations" && (
-              <div className="dropdown-content">
-                <Link to="/locations" onClick={closeMenu}>🩺Katriguppe</Link>
-                <Link to="/locations" onClick={closeMenu}>🩺AGSLayout</Link>
-              </div>
-            )}
-          </div> */}
-
-          <Link to="/Contact" onClick={closeMenu}>Contact</Link>
-        </div>
-        <div className="right-section">
-          <button className="btns" onClick={() =>{ window.open("https://wa.me/919108108980", "_blank");}}>Access Lab Reports</button>
-          <button className="btns" onClick={() => navigate("/appointment")}>Book an Appointment</button>
-          <button className="btns" id="emergency" onClick={() => setShowEmergencyModal(true)}>
-            <FaPhoneAlt className="text-white text-xl mr-1" /> Emergency
-          </button>
-        </div>
-      </div>
-
-      {showEmergencyModal && <EmergencyModal onClose={() => setShowEmergencyModal(false)} />}
-
-      <div className="bottom-mobile-nav">
-        <button onClick={() => navigate("/")}><FaHome />Home</button>
-        <button onClick={() =>{ window.open("https://wa.me/919108108980", "_blank");}}><FaFileMedicalAlt />Lab Reports</button>
-        <button onClick={() => navigate("/appointment")}><FaCalendarAlt />Book</button>
-        <button id="emergency-bottom" onClick={() => setShowEmergencyModal(true)}><FaPhoneAlt />Emergency</button>
-      </div>
-    </nav>
-  );
+const menus = {
+  Doctors: [
+    ...doctors.map(doctor => ["/doctor-profile/" + doctor.id, doctor.name, FiUsers]),
+    ["/appointment", "View both doctors", FiArrowUpRight],
+  ],
+  Insights: [
+    ["/blogs", "Blogs", FiBookOpen],
+    ["/Sukamvoices", "Sukam Voices", FiPlayCircle],
+    ["/gallery", "Gallery", FiImage],
+    ["/faq", "FAQs", FiHelpCircle],
+  ],
 };
 
-export default Navbar;
+const specialtyPaths = new Set(["/services", ...specialties.flatMap(({ link, groups }) => [
+  link, ...Object.values(groups).flat().map(item => item.link),
+])]);
 
-// import React, { useState, useEffect } from "react";
-// import { Link, useNavigate, useLocation } from "react-router-dom";
-// import "./Navbar.css";
-// import logo from "../assets/logo.jpg";
-// import { FaPhoneAlt, FaHome, FaFileMedicalAlt, FaCalendarAlt } from "react-icons/fa";
-// import EmergencyModal from "./EmergencyModal";
+const reportsUrl = "https://wa.me/919108108980";
 
-// const Navbar = () => {
-//   const [menuOpen, setMenuOpen] = useState(false);
-//   const [showEmergencyModal, setShowEmergencyModal] = useState(false);
+export default function Navbar() {
+  const [menu, setMenu] = useState(null);
+  const [scrolled, setScrolled] = useState(() => window.scrollY > 0);
+  const [mobile, setMobile] = useState(false);
+  const [emergency, setEmergency] = useState(false);
+  const header = useRef(null);
+  const location = useLocation();
 
-//   const navigate = useNavigate();
-//   const location = useLocation();
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 0);
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
 
-//   const handleHomeLinkClick = (e) => {
-//     if (location.pathname === "/") {
-//       e.preventDefault();
-//       window.scrollTo({ top: 0, behavior: "smooth" });
-//     } else {
-//       setMenuOpen(false);
-//     }
-//   };
+  function closeMenus() {
+    setMenu(null);
+    setMobile(false);
+  }
 
-//   const handleLogoClick = (e) => {
-//     e.preventDefault();
-//     navigate("/");
-//     window.scrollTo({ top: 0, behavior: "smooth" });
-//     setMenuOpen(false);
-//   };
+  useEffect(() => {
+    closeMenus();
+    setEmergency(false);
+  }, [location]);
 
-//   const handleScrollToTestimonials = (e) => {
-//     e.preventDefault();
-//     navigate("/");
-//     setTimeout(() => {
-//       const testimonialsSection = document.getElementById("testimonials");
-//       if (testimonialsSection) {
-//         testimonialsSection.scrollIntoView({ behavior: "smooth" });
-//       }
-//     }, 300);
-//   };
+  useEffect(() => {
+    const outside = event => {
+      if (!header.current?.contains(event.target)) closeMenus();
+    };
+    const escape = event => {
+      if (event.key !== "Escape") return;
+      if (emergency) setEmergency(false);
+      else if (menu) {
+        header.current.querySelector('[aria-controls="menu-' + menu + '"]').focus();
+        setMenu(null);
+      } else if (mobile) {
+        header.current.querySelector(".clinic-menu-toggle").focus();
+        closeMenus();
+      }
+    };
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("focusin", outside);
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("focusin", outside);
+      document.removeEventListener("keydown", escape);
+    };
+  }, [menu, mobile, emergency]);
 
-//   useEffect(() => {
-//     const handleClickOutside = (event) => {
-//       const navbar = document.querySelector(".navbar");
-//       if (navbar && !navbar.contains(event.target)) {
-//         setMenuOpen(false);
-//       }
-//     };
+  function showEmergency() {
+    closeMenus();
+    setEmergency(true);
+  }
 
-//     document.addEventListener("click", handleClickOutside);
-//     return () => document.removeEventListener("click", handleClickOutside);
-//   }, []);
+  function dropdown(name) {
+    const open = menu === name;
+    const isSpecialties = name === "Specialties";
+    const active = isSpecialties ? specialtyPaths.has(location.pathname) : menus[name].some(([path]) => path === location.pathname);
+    return (
+      <div className={isSpecialties ? "clinic-dropdown specialties-dropdown" : "clinic-dropdown"} onBlur={e => {
+        if (open && e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setMenu(null);
+      }}>
+        <button type="button" aria-expanded={open} aria-controls={"menu-" + name}
+          className={active ? "active" : ""} onClick={() => setMenu(open ? null : name)}>
+          {name}<FiChevronDown aria-hidden="true" />
+        </button>
+        {open && isSpecialties && (
+          <SpecialtiesMenu closeMenus={closeMenus} pathname={location.pathname} />
+        )}
+        {open && !isSpecialties && (
+          <div id={"menu-" + name} className="clinic-panel">
+            {menus[name].map(([path, text, Icon]) => (
+              <Link key={path} to={path} onClick={closeMenus}><Icon aria-hidden="true" />{text}</Link>
+            ))}
+          </div>
+        )}
+      </div>
+    );
+  }
 
-//   return (
-//     <nav className="navbar">
-//       <div className="container">
-//         <Link to="/" className="logo" onClick={handleLogoClick}>
-//           <img src={logo} alt="Logo" />
-//         </Link>
-
-//         <button className="menu-icon" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu">
-//           {menuOpen ? "❌" : "☰"}
-//         </button>
-
-//         <div className={`nav-links ${menuOpen ? "active" : ""}`}>
-//           <Link to="/" onClick={handleHomeLinkClick}>Home</Link>
-//           <Link to="/about" onClick={() => setMenuOpen(false)}>About</Link>
-
-//           <div className="dropdown">
-//             <div className="dropbtn">Specialties ▾</div>
-//             <div className="dropdown-content">
-//               <div className="dropdown-subsection">
-//                 <div className="sub-btn">General Surgery</div>
-//                 <div className="sub-dropdown">
-//                   {["Hernia", "Varicose Veins", "Fatty Liver", "Piles", "Foot Ulcer Care", "Gall stones", "Neck swellings", "Testicular swellings"]
-//                     .map((item) => (
-//                       <Link key={item} to="/services/surgery" onClick={() => setMenuOpen(false)}>{item}</Link>
-//                     ))}
-//                 </div>
-//               </div>
-
-//               <div className="dropdown-subsection">
-//                 <div className="sub-btn">Obstetrics & Gynaecology</div>
-//                 <div className="sub-dropdown">
-//                   {[
-//                     "Pregnancy Care", "Deliveries", "Menstrual and Bleeding", "Ectopic Pregnancies", "Menopausal Care", "Family Planning", "Hysteroscopy", "Laparoscopy", "Uterine and Ovarian Surgeries"
-//                   ].map((item) => (
-//                     <Link key={item} to="/services/pregnancy" onClick={() => setMenuOpen(false)}>{item}</Link>
-//                   ))}
-//                 </div>
-//               </div>
-
-//               <div className="dropdown-subsection">
-//                 <div className="sub-btn">Reproductive Medicine</div>
-//                 <div className="sub-dropdown">
-//                   {["PCOD", "Infertility Issues", "OITI", "IUI"].map((item) => (
-//                     <Link key={item} to="/services/gynecology" onClick={() => setMenuOpen(false)}>{item}</Link>
-//                   ))}
-//                 </div>
-//               </div>
-//             </div>
-//           </div>
-
-//           <div className="dropdown">
-//             <div className="dropbtn">Insights ▾</div>
-//             <div className="dropdown-content">
-//               <Link to="/blogs" onClick={() => setMenuOpen(false)}>Blogs</Link>
-//               <Link to="#" onClick={handleScrollToTestimonials}>Sukam Voices</Link>
-//               <Link to="/gallery" onClick={() => setMenuOpen(false)}>Gallery</Link>
-//               <Link to="/faq" onClick={() => setMenuOpen(false)}>FAQ</Link>
-//             </div>
-//           </div>
-
-//           <Link to="/Contact" onClick={() => setMenuOpen(false)}>Contact</Link>
-//         </div>
-
-//         <div className="right-section">
-//           <button className="btns" onClick={() => navigate("/access-lab-reports")}>Access Lab Reports</button>
-//           <button className="btns" onClick={() => navigate("/appointment")}>Book an Appointment</button>
-//           <button className="btns" id="emergency" onClick={() => setShowEmergencyModal(true)}>
-//             <FaPhoneAlt className="text-white text-xl mr-1" /> Emergency
-//           </button>
-//         </div>
-//       </div>
-
-//       {showEmergencyModal && <EmergencyModal onClose={() => setShowEmergencyModal(false)} />}
-
-//       <div className="bottom-mobile-nav">
-//         <button onClick={() => navigate("/")}><FaHome /> Home</button>
-//         <button onClick={() => navigate("/access-lab-reports")}><FaFileMedicalAlt /> Lab Reports</button>
-//         <button onClick={() => navigate("/appointment")}><FaCalendarAlt /> Book</button>
-//         <button id="emergency-bottom" onClick={() => setShowEmergencyModal(true)}><FaPhoneAlt /> Emergency</button>
-//       </div>
-//     </nav>
-//   );
-// };
-
-// export default Navbar;
-
+  return (
+    <>
+      <header className="clinic-header" data-scrolled={scrolled} ref={header}>
+        <div className="clinic-utility">
+          <div className="clinic-width">
+            <a href="tel:+918108108310"><FiPhone /> +91 81081 08310</a>
+            <a href="tel:+919108108980">+91 91081 08980</a>
+            <span><FiClock /> Mon–Sat 8 am–9 pm · Sunday by appointment</span>
+            <a href={reportsUrl} target="_blank" rel="noopener noreferrer"><FiFileText /> Lab Reports</a>
+            <button type="button" onClick={showEmergency}><FiPlusCircle /> Emergency</button>
+          </div>
+        </div>
+        <div className="clinic-nav clinic-width">
+          <Link to="/" onClick={closeMenus} className="clinic-logo">
+            <img src={logo} alt="Sukam Clinic home" />
+          </Link>
+          <nav aria-label="Main navigation" id="clinic-links" className={mobile ? "is-open" : ""}>
+            <NavLink to="/" onClick={closeMenus}>Home</NavLink>
+            <NavLink to="/about" onClick={closeMenus}>About</NavLink>
+            {dropdown("Specialties")}
+            {dropdown("Doctors")}
+            {dropdown("Insights")}
+            <NavLink to="/Contact" onClick={closeMenus}>Contact</NavLink>
+            <span className="clinic-menu-hours">Mon–Sat 8 am–9 pm · Sunday by appointment</span>
+          </nav>
+          <Link className="clinic-book" to="/book-appointment" onClick={closeMenus}>
+            <FiCalendar aria-hidden="true" /> Book <span>an Appointment</span><strong>Now</strong>
+          </Link>
+          <button className="clinic-menu-toggle" aria-expanded={mobile}
+            aria-label={mobile ? "Close menu" : "Open menu"} aria-controls="clinic-links"
+            onClick={() => { setMenu(null); setMobile(!mobile); }}>
+            {mobile ? <FiX /> : <FiMenu />}
+          </button>
+        </div>
+        <nav className="bottom-mobile-nav" aria-label="Quick actions">
+          <Link to="/" onClick={closeMenus}><FiHome />Home</Link>
+          <a href={reportsUrl} target="_blank" rel="noopener noreferrer"><FiFileText />Lab Reports</a>
+          <Link to="/book-appointment" onClick={closeMenus}><FiCalendar />Book</Link>
+          <button type="button" onClick={showEmergency}><FiPhone />Emergency</button>
+        </nav>
+      </header>
+      {emergency && <EmergencyModal onClose={() => setEmergency(false)} />}
+    </>
+  );
+}

@@ -52,23 +52,18 @@ const videoTestimonials = [
     url: "https://www.youtube.com/embed/pqnmhJwXM1Y?si=pleXJ-sySZMDFbRf",
     title: "Is White Discharge (Leucorrhoea) Worrying You? Here's What You Need to Know!| Dr. Anitha A Manoj",
   },
-  {
-    id: 10,
-    url: "https://www.youtube.com/embed/uuWYyEUjrkw?si=SD051IqdlfPqSBnr",
-    title: "Surgery Preparation: Essential Steps | Dr. Manoj Karthik S",
-  },
 ];
 
 const Testimonials = () => {
   return (
-    <div className="testimonials-section">
+    <div id="testimonials" className="clinic-slider voices-slider">
       <h2>Sukam Voices</h2>
       <Swiper
         modules={[Navigation, Pagination, Autoplay]}
         navigation
         pagination={{ clickable: true }}
         loop={true}
-        autoplay={{ delay: 5000 }}
+        autoplay={{ delay: 5000, pauseOnMouseEnter: true, disableOnInteraction: true }}
         slidesPerView={1}
         spaceBetween={20}
         breakpoints={{
@@ -82,6 +77,7 @@ const Testimonials = () => {
             <div className="testimonial-card">
               <div className="video-container">
                 <iframe
+                  loading="lazy"
                   src={video.url}
                   title={video.title}
                   frameBorder="0"

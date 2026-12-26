@@ -1,6 +1,5 @@
 import React from "react";
 import "./Footer.css";
-// import { useNavigate } from 'react-router-dom';
 import { HashLink as Link } from 'react-router-hash-link';
 import {
   FaFacebookF,
@@ -11,16 +10,6 @@ import {
 } from "react-icons/fa";
 
 const Footer = () => {
-// const navigate = useNavigate();
-
-//   const handleScrollToTestimonials = () => {
-//   navigate("/");
-//   setTimeout(() => {
-//     const el = document.getElementById("testimonials");
-//     el?.scrollIntoView({ behavior: "smooth" });
-//   }, 300);
-// };
-
   return (
     <footer className="footer">
       <div className="footer-container">
@@ -51,8 +40,8 @@ const Footer = () => {
           <h4>Specialities</h4>
           <ul>
             <li><Link to="/services/surgery">General Surgery</Link></li>
-            <li><Link to="/services/pregnancy">Obstetrics & Gynaecology</Link></li>
-            <li><Link to="/services/gynecology">Reproductive Medicine</Link></li>
+            <li><Link to="/services/gynecology">Obstetrics & Gynaecology</Link></li>
+            <li><Link to="/services/pregnancy">Reproductive Medicine</Link></li>
           </ul>
         </div>
 
@@ -70,7 +59,7 @@ const Footer = () => {
           <h4>Contact</h4>
           <ul>
             <li><Link to="/Contact">Address</Link></li>
-            <li><Link to="/appointment">Book Appointment</Link></li>
+            <li><Link to="/book-appointment">Book Appointment</Link></li>
             <li><Link to="/access-lab-reports">Lab Access Reports</Link></li>
           </ul>
         </div>
@@ -81,6 +70,7 @@ const Footer = () => {
       <div className="footer-social">
         <a
           href="https://www.facebook.com/sukamspeciality/"
+          aria-label="Facebook"
           className="social-icon facebook"
           target="_blank"
           rel="noopener noreferrer"
@@ -89,6 +79,7 @@ const Footer = () => {
         </a>
         <a
           href="https://www.instagram.com/sukamspecialityclinic/"
+          aria-label="Instagram"
           className="social-icon instagram"
           target="_blank"
           rel="noopener noreferrer"
@@ -97,6 +88,7 @@ const Footer = () => {
         </a>
         <a
           href="https://wa.me/919449628823?text=Hi%20Sukam%20Clinic%2C%20I%20would%20like%20to%20book%20an%20appointment."
+          aria-label="WhatsApp"
           className="social-icon whatsapp"
           target="_blank"
           rel="noopener noreferrer"
@@ -105,6 +97,7 @@ const Footer = () => {
         </a>
         <a
           href="mailto:sukamspecialityclinic@gmail.com?subject=Appointment%20Request&body=Hi%20Sukam%20Clinic%2C%20I%20would%20like%20to%20book%20an%20appointment."
+          aria-label="Email Sukam Clinic"
           className="social-icon email"
           target="_blank"
           rel="noopener noreferrer"
@@ -113,6 +106,7 @@ const Footer = () => {
         </a>
         <a
           href="https://www.google.com/maps?ll=12.913351,77.538644&z=16&t=m&hl=en&gl=IN&mapclient=embed&q=Sukam%20Speciality%20%26%20Fertility%20Clinic"
+          aria-label="Find the clinic on Google Maps"
           className="social-icon map"
           target="_blank"
           rel="noopener noreferrer"
@@ -122,7 +116,7 @@ const Footer = () => {
       </div>
 
       <div className="footer-copyright">
-        <p>© 2025 Sukam Speciality and Fertility Clinic, Inc.<br />All rights reserved.</p>
+        <p>© {new Date().getFullYear()} Sukam Speciality and Fertility Clinic, Inc.<br />All rights reserved.</p>
       </div>
     </footer>
   );

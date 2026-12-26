@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from "react-router-dom";
 import './GeneralSurgery.css';
 // import heroBg from '../assets/GS.jpg';
-import manoj from '../assets/profile2.png';
+import manoj from '../assets/responsive/manoj-karthik-headshot.webp';
 
 import GS1 from '../assets/GS/GS1.png';
 import GS2 from '../assets/GS/GS2.png';

@@ -1,333 +1,221 @@
-.doctor-profile {
-  display: flex;
-  flex-direction: column;
-  background-color: #f5faff;
-  border-radius: 16px;
-  padding: 24px 16px;
-  max-width: 1100px;
-  margin: 20px auto;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+.profile-page, .profile-missing { color: var(--clinic-ink); }
+.profile-missing { padding: 64px 5%; text-align: center; }
+.profile-page a { color: var(--doctor-accent); text-decoration: none; }
+.profile-page a:hover { text-decoration: underline; }
+.profile-page :focus-visible { outline: 3px solid var(--clinic-blue); outline-offset: 3px; }
+.profile-width { max-width: 1210px; width: 90%; margin-inline: auto; }
+.profile-hero {
+  background: linear-gradient(105deg, white -15%, var(--doctor-tint) 72%);
+  overflow: hidden;
 }
-
-.go-back-container {
-  text-align: left;
-  margin-bottom: 16px;
-}
-
-.go-back-button {
-  background-color: #0141c1;
-  color: white;
-  padding: 10px 16px;
-  font-size: 14px;
-  font-weight: 500;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-}
-
-.go-back-button:hover {
-  background-color: #022e91;
-}
-
-.profile-header {
-  display: flex;
-  flex-direction: column;
+.profile-hero .profile-width {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
   align-items: center;
   position: relative;
-  text-align: center;
-
+  isolation: isolate;
 }
-
-.profile-image {
-  width: 150px;
-  height: 150px;
-  object-fit: cover;
-  border-radius: 50%;
-  border: 6px solid #fff;
-  box-shadow: 0 0 12px rgba(0, 0, 0, 0.15);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.profile-image:hover {
-  transform: scale(1.05);
-  box-shadow: 0 0 20px rgba(0, 123, 255, 0.5);
-}
-
-h2 {
-  font-size: 22px;
-  margin-top: 14px;
-  color: #333;
-  font-weight: bold;
-}
-
-.qualification,
-.designation,
-.experience {
-  font-size: 14px;
-  color: #555;
-  margin: 4px 0;
-  display: inline-block;
-}
-
-.badge {
-  display: inline-block;
-  background-color: #eef1f8;
-  color: #333;
-  font-size: 16px;
+.profile-copy { padding: clamp(34px, 4vw, 58px) 0; }
+.profile-page .profile-back, .profile-calendar, .profile-specialties a, .profile-playlist a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-weight: 600;
-  padding: 6px 12px;
-  border-radius: 30px;
-  margin: 4px 4px;
+  font-size: .95rem;
 }
-
-.languages {
-  margin-top: 10px;
+.profile-copy h1 {
+  font-size: clamp(2.1rem, 3.8vw, 3.65rem);
+  color: var(--clinic-ink);
+  text-align: left;
+  margin: 26px 0 10px;
+  letter-spacing: -.045em;
+  line-height: 1.13;
+  font-weight: 700;
+  text-wrap: balance;
 }
-
-.doctor-actions {
+.profile-copy p { margin: 0; line-height: 1.55; }
+.profile-copy .profile-role {
+  color: var(--doctor-accent);
+  font-size: clamp(1.1rem, 1.55vw, 1.35rem);
+  font-weight: 600;
+}
+.profile-copy .profile-degree { font-size: 1.02rem; color: #344e65; margin-top: 6px; }
+.profile-facts { display: grid; gap: 9px; margin: 25px 0 28px; }
+.profile-facts span { display: flex; align-items: center; gap: 12px; font-size: .99rem; color: #253f56; }
+.profile-facts svg { color: var(--doctor-accent); font-size: 20px; flex: none; }
+.profile-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.profile-actions a {
+  padding: 13px 17px;
+  background: white;
+  border: 1px solid var(--doctor-halo);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  font-weight: 600;
+  border-radius: 12px;
+  font-size: .94rem;
+}
+.profile-actions a:hover { text-decoration: none; border-color: var(--doctor-accent); }
+.profile-actions .profile-book {
+  background: var(--doctor-accent);
+  color: white;
+  border-color: var(--doctor-accent);
+}
+.profile-actions .profile-book:hover { filter: brightness(.88); }
+.profile-actions svg { font-size: 1.18rem; }
+.profile-calendar { margin-top: 18px; font-size: .88rem; }
+.profile-portrait {
+  position: relative;
+  width: min(85%, 366px);
+  margin: 36px auto 44px;
+  border-radius: 26% 6%;
+}
+.profile-portrait::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  transform: translate(5%, 3%);
+  background: var(--doctor-halo);
+  z-index: -1;
+}
+.profile-portrait img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border: 6px solid white;
+  border-radius: inherit;
+  box-shadow: 0 12px 32px #17334c16;
+  object-fit: cover;
+}
+.profile-page.dr-manoj-karthik .profile-portrait img {
+  transform: scaleX(-1);
+}
+@media (min-width: 761px) {
+  /* Reverse the corners before mirroring so the frame matches Dr. Anitha’s. */
+  .profile-page.dr-manoj-karthik .profile-portrait img { border-radius: 6% 26%; }
+}
+.profile-page section { margin: 0; }
+.profile-page h2 {
+  font-size: clamp(1.4rem, 2.05vw, 1.85rem);
+  font-weight: 700;
+  text-align: left;
+  color: var(--clinic-ink);
+  margin: 0 0 18px;
+  padding: 0;
+  letter-spacing: -.025em;
+}
+.profile-overview {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7%;
+  padding: clamp(34px, 4vw, 62px) 0;
+}
+.profile-overview p, .profile-overview li {
+  font-size: 1rem;
+  line-height: 1.75;
+  color: #3b5267;
+  margin: 0;
+}
+.profile-overview ul { display: grid; gap: 8px; padding: 0; margin: 0; }
+.profile-overview li { display: flex; align-items: baseline; gap: 12px; }
+.profile-overview li svg { flex: none; stroke-width: 3; color: var(--doctor-accent); }
+.profile-specialties { display: flex; flex-wrap: wrap; gap: 12px 22px; margin-top: 20px; }
+.profile-topics {
+  border-top: 1px solid #dbe8ef;
+  padding-top: 36px;
+}
+.profile-topics > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.profile-topics a {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 13px;
+  padding: 14px;
+  border-radius: 12px;
+  font-weight: 600;
+  border: 1px solid #dbe8ef;
+}
+.profile-topics a:hover { text-decoration: none; background: var(--doctor-tint); }
+.profile-topics img { object-fit: contain; border-radius: 6px; }
+.profile-videos { padding: 44px 0 60px; }
+.profile-playlist { display: grid; grid-template-columns: 1.4fr 1fr; gap: 26px; }
+.profile-playlist iframe {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 16px;
+  border: none;
+  display: block;
+  background: var(--doctor-tint);
+  margin-bottom: 12px;
+}
+.profile-video-list {
   display: flex;
   flex-direction: column;
-  gap: 30px;
-  margin-top: 24px;
+  gap: 4px;
+  max-height: 380px;
+  overflow-y: auto;
 }
-
-.doctor-actions a {
-  padding: 12px 20px;
-  font-size: 16px;
-  text-decoration: none;
-  font-weight: 600;
-  text-align: center;
-  border-radius: 8px;
-  color: white;
-}
-
-.btn-call {
-  background-color: #e74c3c;
-}
-
-.btn-book {
-  background-color: #f39c12;
-}
-
-.btn-whatsapp {
-  background-color: #25D366;
-}
-
-.btn-call:hover,
-.btn-book:hover,
-.btn-whatsapp:hover {
-  opacity: 0.9;
-  transform: scale(1.02);
-}
-
-/* 🔹 Updated About Doctor Section */
-.about-doctor {
-  margin-top: 40px;
-  text-align: left;
-  background-color: #ffffff;
-  padding: 30px;
-  border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-  transition: all 0.3s ease;
-}
-
-.about-doctor h3 {
-  font-size: 22px;
-  font-weight: 700;
-  margin-bottom: 16px;
-  color: #2c3e50;
-  /* border-bottom: 2px solid #e1e4ea; */
-  padding-bottom: 8px;
-}
-
-.about-intro {
-  font-size: 16px;
-  color: #444;
-  line-height: 1.8;
-  margin-bottom: 24px;
-  white-space: pre-line;
-}
-
-/* 🔹 Expertise Sections Styling */
-.expertise-section {
-  margin-top: 30px;
-  padding: 10px;
-  background-color: #f7faff;
-  border-radius: 10px;
-  border-left: 5px solid #0141c1;
-  transition: background 0.3s ease;
-}
-
-.expertise-section h4 {
-  font-size: 24px;
-  font-weight: 600;
-  margin-bottom: 14px;
-  color: #0141c1;
-}
-
-.expertise-list-profile {
-  list-style: none;
-  padding-left: 0;
-  margin: 10px;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 12px;
-}
-
-.expertise-list-profile li {
-  background-color: #eef4fb;
-  padding: 12px 16px;
-  border-radius: 8px;
-  color: #333;
-  font-size: 16px;
-  font-weight: 600;
+.profile-video-list button {
+  padding: 14px;
   display: flex;
   align-items: center;
+  text-align: left;
   gap: 12px;
-  transition: transform 0.3s ease, background 0.3s ease;
+  border-radius: 10px;
+  color: var(--clinic-ink);
+  font-weight: 500;
+  background: white;
+  border: none;
 }
-
-.expertise-list-profile li:hover {
-  background-color: #dceeff;
-  transform: scale(1.02);
+.profile-video-list svg { color: var(--doctor-accent); flex: none; }
+.profile-video-list button:is(:hover,[aria-pressed="true"]) {
+  background: var(--doctor-tint);
+  color: var(--doctor-accent);
 }
-.expertise-list-profile li span{
-  font-size: 30px;
+.profile-video-list button[aria-pressed="true"] { font-weight: 700; }
+@media (max-width: 970px) {
+  .profile-topics > div { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .profile-actions a { padding: 12px; font-size: .86rem; }
+  .profile-overview { gap: 4%; }
+  .profile-portrait { width: 90%; }
+  .profile-playlist { grid-template-columns: 1fr; }
 }
-
-.expertise-list-profile li i {
-  font-size: 20px;
-  color: #0141c1;
+@media (max-width: 760px) {
+  .profile-hero .profile-width, .profile-overview { grid-template-columns: 1fr; gap: 0; }
+  .profile-portrait {
+    grid-row: 1;
+    width: clamp(172px, 49vw, 236px);
+    margin: 46px auto 0;
+    border-radius: 50%;
+  }
+  .profile-portrait::before { transform: none; inset: -6px; }
+  .profile-portrait img { aspect-ratio: 1; border-width: 4px; }
+  .profile-copy { padding: 24px 0 30px; text-align: center; }
+  .profile-page .profile-back {
+    position: absolute;
+    top: 12px;
+    left: 0;
+    background: white;
+    padding: 8px 10px;
+    font-size: .8rem;
+    border-radius: 22px;
+    box-shadow: 0 3px 12px #133d4d0c;
+  }
+  .profile-copy h1 { text-align: center; margin-top: 0; font-size: clamp(1.7rem, 6vw, 2.4rem); }
+  .profile-copy .profile-role { font-size: 1.04rem; }
+  .profile-copy .profile-degree { font-size: .92rem; }
+  .profile-facts { margin: 16px auto 20px; }
+  .profile-facts span { justify-content: center; font-size: .9rem; gap: 8px; }
+  .profile-actions { justify-content: center; }
+  .profile-overview { gap: 26px; }
+  .profile-video-list { max-height: none; }
 }
-
-/* Responsive columns for lists */
-@media (min-width: 360px) {
-  .expertise-section {
-    margin-top: 30px;
-    padding: 10px;
-    background-color: #f7faff;
-    border-radius: 10px;
-    border-left: 5px solid #0141c1;
-    transition: background 0.3s ease;
-  }
-  .expertise-section h4 {
-    font-size: 18px;
-    font-weight: 600;
-    margin-bottom: 14px;
-    color: #0141c1;
-  }
-  .expertise-list-profile li {
-    background-color: #eef4fb;
-    padding: 5px 10px;
-    border-radius: 8px;
-    color: #333;
-    font-size: 16px;
-    font-weight: 600;
-    display: flex-inline;
-    align-items: center;
-    gap: 16px;
-    transition: transform 0.3s ease, background 0.3s ease;
-  }
-  .expertise-list-profile li span{
-    font-size: 20px;
-  }
-}
-
-
-/* --- TESTIMONIALS SECTION (PURE DESIGN) --- */
-.testimonials-section-profile {
-  width: 100%;
-  margin-top: 10px;
-  padding: 30px 10px;
-  background-color: #f9fbfe;
-  /* border-top: 1px solid #ddd; */
-  text-align: center;
-  border-radius: 12px;
-  box-sizing: border-box;
-  overflow-x: hidden;
-}
-
-/* Make all testimonial content inside this section centered and contained */
-.testimonials-section-profile > * {
-  max-width: 1000px;
-  margin: 0 auto;
-  padding: 0 20px;
-}
-
-/* Optional: Smooth fade-in on scroll for better UX */
-.testimonials-section-profile {
-  animation: fadeInUp 0.6s ease-out;
-}
-
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-
-/* Split layout for desktop */
-@media (min-width: 768px) {
-  .doctor-profile {
-    flex-direction: column !important;
-    padding: 32px;
-  }
-
-  .profile-header {
-    flex: 1;
-    align-items: center;
-    padding-right: 20px;
-  }
-
-  .about-doctor {
-    flex: 2;
-    padding-left: 30px;
-  }
-
-  .doctor-actions {
-    flex-direction: row;
-    justify-content: center;
-    flex-wrap: wrap;
-  }
-
-  .doctor-actions a {
-    min-width: 150px;
-  }
-
-  .profile-image {
-    width: 180px;
-    height: 180px;
-  }
-
-  h2 {
-    font-size: 26px;
-  }
-}
-@media (min-width: 480px) {
-  .testimonials-section-profile {
-    width: 100%;
-    margin-top:10px;
-    padding: 10px 10px;
-    background-color: #f9fbfe;
-    /* border-top: 1px solid #ddd; */
-    text-align: center;
-    border-radius: 12px;
-    box-sizing: border-box;
-    overflow-x: hidden;
-  }
-}
-
-/* Background colors per doctor */
-.bg-light-blue {
-  background: linear-gradient(to bottom right, #e1f5ff, #f7fbff);
-}
-
-.bg-light-pink {
-  background: linear-gradient(to bottom right, #ffe5ec, #fff8fb);
+@media (max-width: 570px) {
+  .profile-topics > div { grid-template-columns: 1fr; }
+  .profile-actions { display: grid; grid-template-columns: 1fr 1fr; }
+  .profile-actions .profile-book { grid-column: span 2; }
+  .profile-actions a { padding-inline: 6px; }
+  .profile-overview p, .profile-overview li { font-size: .95rem; }
 }

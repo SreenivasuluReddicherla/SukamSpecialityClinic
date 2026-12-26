@@ -1,4 +1,5 @@
 import React from "react";
+import { FaWhatsapp } from "react-icons/fa";
 import "./FloatingWhatsAppButton.css";
 
 const FloatingWhatsAppButton = () => {
@@ -7,15 +8,12 @@ const FloatingWhatsAppButton = () => {
   return (
     <a
       href={`https://wa.me/${phoneNumber}`}
+      aria-label="Message Sukam Clinic on WhatsApp"
       className="whatsapp-float"
       target="_blank"
       rel="noopener noreferrer"
     >
-      <img
-        src="https://cdn-icons-png.flaticon.com/512/124/124034.png"
-        alt="WhatsApp"
-        className="whatsapp-icons"
-      />
+      <FaWhatsapp className="whatsapp-icons" aria-hidden="true" color="white" />
     </a>
   );
 };

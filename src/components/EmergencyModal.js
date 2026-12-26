@@ -1,14 +1,14 @@
 import React from "react";
-import { FaPhoneAlt, FaTimes, FaWhatsapp } from "react-icons/fa";
+import { FaPhoneAlt, FaWhatsapp } from "react-icons/fa";
 import "./EmergencyModal.css";
 
 const EmergencyModal = ({ onClose }) => {
   return (
     <div className="modal-overlay">
-      <div className="modal-box">
+      <div className="modal-box" role="dialog" aria-modal="true" aria-label="Emergency helpline">
         <div className="modal-header">
           <h3>Emergency Helpline</h3>
-          <FaTimes className="close-icon" onClick={onClose} />
+          <button type="button" className="btn-close" aria-label="Close emergency contacts" onClick={onClose} />
         </div>
         <hr />
         <div className="modal-content">

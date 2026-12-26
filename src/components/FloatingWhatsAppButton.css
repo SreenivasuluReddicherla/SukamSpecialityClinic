@@ -21,18 +21,17 @@
     width: 32px;
     height: 32px;
   }
-  
-  /* Mobile specific tweaks */
-  @media (max-width: 600px) {
+
+  /* Reserve the right end of the mobile action bar for WhatsApp. */
+  @media (max-width: 1099px) {
     .whatsapp-float {
-      bottom: 100px; /* Push higher to stay above sticky nav */
-      right: 15px;
-      padding: 10px;
+      bottom: 12px;
+      right: 8px;
+      padding: 8px;
     }
-  
+
     .whatsapp-icons {
-      width: 28px;
-      height: 28px;
+      width: 26px;
+      height: 26px;
     }
   }
-  

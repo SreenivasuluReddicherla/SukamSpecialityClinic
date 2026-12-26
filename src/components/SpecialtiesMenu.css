@@ -1,0 +1,161 @@
+.clinic-dropdown.specialties-dropdown { position: static; }
+
+.specialties-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(92vw, 940px);
+  border-radius: 16px;
+  background: white;
+  box-shadow: 0 15px 55px #092f5040, 0 0 0 1px #022b4d0f;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.specialties-columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: linear-gradient(105deg, #e6f7fc, #edf9fb) top / 100% 50px no-repeat;
+}
+.specialties-column { min-width: 0; }
+.specialties-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 50px;
+  padding: 4px 6px;
+  border-bottom: 1px solid #cfe6ee;
+}
+.specialties-menu .specialties-heading a {
+  justify-content: center;
+  flex: 1;
+  color: var(--clinic-ink);
+  white-space: normal;
+  line-height: 1.2;
+  font-size: .94rem;
+  padding: 10px 4px;
+  border-radius: 10px;
+}
+.specialties-menu .specialties-heading a:hover, .specialties-menu .specialties-heading a:focus-visible {
+  background: white;
+  color: var(--clinic-link);
+}
+.specialties-menu .specialties-heading a svg { flex: none; }
+.specialties-heading a span {
+  display: grid;
+  place-items: center;
+  min-width: 26px;
+  height: 26px;
+  font-size: .78rem;
+  border-radius: 50%;
+  background: #d2ecf7;
+  color: var(--clinic-link);
+}
+.specialties-heading a:hover span, .specialties-heading a:focus-visible span { background: #eaf7fc; }
+.specialties-hint { border-left: 1px solid #c7dce5; padding-left: 16px; }
+.specialties-menu .specialties-heading button { display: none; }
+.specialties-list {
+  height: min(352px, calc(100dvh - var(--header-height) - 152px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #a6c7d7 #fff;
+  padding: 8px 10px;
+}
+.specialties-column + .specialties-column .specialties-list { border-left: 1px solid #dfedf3; }
+.specialties-menu .specialties-list a {
+  display: flex;
+  width: 100%;
+  gap: 12px;
+  min-height: 48px;
+  padding: 6px 8px;
+  white-space: normal;
+  font-size: .875rem;
+  line-height: 1.35;
+  color: #203751;
+  border-radius: 10px;
+  font-weight: 500;
+}
+.specialties-list img {
+  flex-shrink: 0;
+  object-fit: contain;
+  border-radius: 8px;
+}
+.specialties-menu .specialties-list a:hover, .specialties-menu .specialties-list a:focus-visible, .specialties-menu .specialties-list a[aria-current] {
+  background: #eaf7fc;
+  color: var(--clinic-link);
+}
+.specialties-list p { margin: 14px; color: #52647a; }
+.specialties-tools {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: #f6fafc;
+  padding: 10px 16px;
+  border-top: 1px solid #d5e6ef;
+  color: #50627a;
+  font-size: .86rem;
+}
+.specialties-tools label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(300px, 45%);
+  margin: 0;
+  padding: 8px 12px;
+  background: #fff;
+  border: 1px solid #bfd6e2;
+  border-radius: 9px;
+}
+.specialties-tools label:focus-within { outline: 2px solid var(--clinic-link); }
+.specialties-tools input { border: 0; width: 100%; min-width: 0; outline: none; }
+.specialties-menu .specialties-tools a { margin-left: auto; color: var(--clinic-link); }
+@media (max-width: 1099px) {
+  .specialties-menu {
+    position: static;
+    transform: none;
+    width: 100%;
+    box-shadow: none;
+    border: 1px solid #d5e6ef;
+    border-radius: 12px;
+  }
+  .specialties-tools { order: -1; padding: 10px; gap: 8px; }
+  .specialties-tools label { flex: 1; width: auto; min-width: 0; }
+  .specialties-tools input { font-size: 1rem; }
+  .specialties-tools span, .specialties-menu .specialties-hint { display: none; }
+  .specialties-columns { display: block; background: none; }
+  .specialties-heading {
+    background: #e6f7fc;
+    border-top: 1px solid #cfe6ee;
+    height: auto;
+    padding: 4px;
+  }
+  .specialties-menu .specialties-heading a {
+    justify-content: flex-start;
+    font-size: .94rem;
+    white-space: normal;
+    padding: 10px;
+  }
+  .specialties-menu .specialties-heading button {
+    display: grid;
+    place-items: center;
+    color: var(--clinic-link);
+    background: white;
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+  }
+  .specialties-menu .specialties-heading button:hover { color: white; background: var(--clinic-link); }
+  .specialties-column[data-open="false"] .specialties-list { display: none; }
+  .specialties-list { height: auto; max-height: min(42dvh, 360px); padding: 4px; }
+  .specialties-menu .specialties-list a { font-size: .9rem; min-height: 48px; padding: 6px; }
+  .specialties-list img { width: 32px; height: 32px; }
+  #clinic-links.is-open { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 480px) {
+  .specialties-tools { flex-wrap: wrap; }
+  .specialties-tools label { flex-basis: 100%; }
+  .specialties-tools span { display: inline; }
+  .specialties-menu .specialties-heading a svg { display: none; }
+}

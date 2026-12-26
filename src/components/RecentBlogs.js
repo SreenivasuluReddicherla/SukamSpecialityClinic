@@ -1,142 +1,43 @@
-import React, { useEffect, useRef, useState } from "react";
+import React from "react";
+import { Link } from "react-router-dom";
+import { FiArrowRight, FiArrowUpRight } from "react-icons/fi";
+import pregnancy from "../assets/responsive/pregnancy-story.webp";
+import periods from "../assets/blog1.jpg";
+import thyroid from "../assets/blog2.png";
+import freezing from "../assets/blog3.jpg";
+import hernia from "../assets/blog4.jpg";
 import "./RecentBlogs.css";
-import blog1 from "../assets/blog1.jpg"
-import blog2 from "../assets/blog2.png"
-import blog3 from "../assets/blog3.jpg"
-import blog4 from "../assets/blog4.jpg"
-import blog5 from "../assets/blog5.jpg"
-import { useNavigate } from "react-router-dom";
 
-const blogs = [
-  {
-    id: 1,
-    image: blog1,
-    title: "Understandig Menstrual Health",
-    author: "Dr. Anitha A Manoj",
-    date: "March 28, 2025",
-  },
-  {
-    id: 2,
-    image: blog2,
-    title: "Understandig Thyroid & Fertility",
-    author: "Dr. Anitha A Manoj",
-    date: "March 22, 2025",
-  },
-  {
-    id: 3,
-    image: blog3,
-    title: "Understandig Egg Freezing",
-    author: "Dr. Anitha A Manoj",
-    date: "March 24, 2025",
-  },
-   {
-    id: 4,
-    image: blog4,
-    title: "Understandig Hernia",
-    author: "Dr. Manoj Karthik",
-    date: "March 26, 2025",
-  },
-  {
-    id: 5,
-    image: blog5,
-    title: "Understandig High Risk Pregnancy",
-    author: "Dr. Anitha A Manoj",
-    date: "March 30, 2025",
-  },
+export const posts = [
+  ["high-risk-pregnancy", pregnancy, "What to expect in a high-risk pregnancy", 30],
+  ["menstrual-health", periods, "Understanding menstrual health", 28],
+  ["hernia-awareness", hernia, "Understanding hernias", 26, "Dr. Manoj Karthik"],
+  ["egg-freezing", freezing, "A guide to egg freezing", 24],
+  ["thyroid-fertility", thyroid, "Thyroid health and fertility", 22],
 ];
 
-const RecentBlogs = () => {
-  const scrollRef = useRef(null);
-  const containerRef = useRef(null);
-  const [isPaused, setIsPaused] = useState(false);
-  const navigate = useNavigate();
-
-  // Auto scroll effect
-  useEffect(() => {
-    let animationFrameId;
-    const speed = 0.3;
-
-    const scroll = () => {
-      if (scrollRef.current && !isPaused) {
-        scrollRef.current.scrollLeft += speed;
-        if (
-          scrollRef.current.scrollLeft + scrollRef.current.clientWidth >=
-          scrollRef.current.scrollWidth
-        ) {
-          scrollRef.current.scrollLeft = 0;
-        }
-      }
-      animationFrameId = requestAnimationFrame(scroll);
-    };
-
-    scroll();
-    return () => cancelAnimationFrame(animationFrameId);
-  }, [isPaused]);
-
-  // Fade in animation when in view
-  useEffect(() => {
-  const node = containerRef.current; // ✅ Capture the current node
-
-  const observer = new IntersectionObserver(
-    ([entry]) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("animate-on-scroll");
-      }
-    },
-    { threshold: 0.2 }
-  );
-
-  if (node) {
-    observer.observe(node);
-  }
-
-  return () => {
-    if (node) {
-      observer.unobserve(node);
-    }
-  };
-}, []);
-
-  // const handleReadMore = (id) => {
-  //   navigate(`/blogs/${id}`);
-  // };
-
-  const handleViewAll = () => {
-    navigate("/blogs");
-  };
-
+export default function RecentBlogs() {
   return (
-    <div className="all-blogs-container" ref={containerRef}>
-      <h2 className="blog-title">Sukam Blogs</h2>
-      <div
-        className="blog-strip-container"
-        ref={scrollRef}
-        onMouseEnter={() => setIsPaused(true)}
-        onMouseLeave={() => setIsPaused(false)}
-      >
-        {blogs.map((blog) => (
-          <div key={blog.id} className="blog-card">
-            <img src={blog.image} alt={blog.title} className="blog-image" />
-            <div className="blog-content">
-              <h3 className="blog-heading">{blog.title}</h3>
-              <p className="blog-meta">
-                By {blog.author} | {blog.date}
-              </p>
-            </div>
-          </div>
-        ))}
-
-        {/* View All Blogs Card */}
-        <div className="blog-card view-all-card">
-          <div className="blog-content center-content">
-            <button className="read-more" onClick={handleViewAll}>
-              View Blogs
-            </button>
-          </div>
+    <section className="clinic-journal clinic-block">
+      <div className="clinic-wrap">
+        <div className="clinic-row">
+          <h2 className="clinic-title">Sukam Blogs</h2>
+          <Link className="clinic-link" to="/blogs">All blogs <FiArrowRight /></Link>
+        </div>
+        <div className="journal-grid">
+          {posts.map(([id, image, title, day, author = "Dr. Anitha A Manoj"], index) => (
+            <Link to={"/" + id} className="journal-story" key={id}>
+              <img src={image} alt="" loading="lazy" />
+              <div>
+                <h3>{title}</h3>
+                <p>{author} <span>·</span> <time dateTime={"2025-03-" + day}>{day} Mar 2025</time></p>
+                {index === 0 && <strong>Read article <FiArrowRight /></strong>}
+              </div>
+              {index !== 0 && <FiArrowUpRight />}
+            </Link>
+          ))}
         </div>
       </div>
-    </div>
+    </section>
   );
-};
-
-export default RecentBlogs;
+}

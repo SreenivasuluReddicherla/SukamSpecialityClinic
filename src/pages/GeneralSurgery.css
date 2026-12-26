@@ -1,499 +1,91 @@
-.general-surgery-page {
-  font-family: 'Segoe UI', sans-serif;
-  color: #333;
-  line-height: 1.6;
-  margin-top: 20px;
+.specialty-page.general-surgery {
+  --specialty-accent: var(--clinic-link);
+  --specialty-wash: #eef9fc;
+  --specialty-line: #cbe4ee;
 }
-
-/* Top Banner Section */
-.surgery-banner-gs {
+.surgery-intro {
   position: relative;
-  width: 100%;
-  height: 350px;
+  isolation: isolate;
+  overflow: hidden;
+  background: #062c48;
+  padding: clamp(42px, 5vw, 74px) 0 clamp(94px, 8vw, 126px);
 }
-.hero-section-gs {
-  width: 100%;
-  height: 100%;
-  min-height: 400px; /* or whatever height you want */
-  background-image: url('../assets/GS.jpg');
-  background-size: cover;      /* Ensures the entire container is filled */
-  background-position: center; /* Keeps the center of the image visible */
-  background-repeat: no-repeat;
-}
-
-.surgery-hero-text-gs {
+.surgery-intro img {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translateY(-50%);
-  color: #fff;
-  max-width: 600px;
-  text-align: center;
-}
-
-.surgery-hero-text-gs h1 {
-  font-size: 2.6rem;
-  margin-bottom: 10px;
-  color:#ffffff;
-  font-weight: 800;
-}
-
-.surgery-hero-text-gs p {
-  font-size: 1.2rem;
-  margin-bottom: 20px;
-  color:#ffffff;
-  font-weight: 600;
-}
-.consult-button-manoj-gs {
-  display: inline-block;
-  margin-top: 1rem;
-  padding: 10px 20px;
-  background-color: #00797C;;
-  color: white;
-  border: none;
-  border-radius: 6px;
-  text-decoration: none;
-  font-weight: 600;
-  transition: background-color 0.3s ease;
-}
-
-.consult-button-manoj-gs:hover {
-  background-color: #005fa3;
-}
-
-/* ---------------------- */
-/* Doctor Profile Section */
-/* ---------------------- */
-
-.doctor-treatments-section-gs {
-  margin-top: 50px;
-  padding: 15px;
-  background-color:#007a7c83;
-}
-
-.doctor-profile-box-gs {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 30px;
-  background: #f0fbfb;
-  padding: 20px;
-  border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-  align-items: flex-start;
-}
-
-.doctor-info-left-gs {
-  flex: 1;
-  display: flex;
-  align-items: flex-start;
-  gap: 20px;
-  min-width: 280px;
-}
-
-.doctor-img-gs {
-  width: 180px;
-  height: 180px;
-  border-radius: 50%;
-  border: 3px solid #fff;
-  box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.05);
+  z-index: -2;
+  right: 0;
+  top: 0;
+  height: 100%;
+  width: 65%;
   object-fit: cover;
-  background-color: #00797C;
+  object-position: center 45%;
 }
-
-.doctor-basic-info-gs h2
- {
-  color:#00797C;
-  font-size: 2rem;
-  font-weight: 900;
-  margin-bottom: 10px;
+.surgery-intro::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(100deg, #043654 0%, #062c48 36%, #062c48dc 43%, #05334e17 73%),
+    linear-gradient(0deg, #062c4880, transparent 32%);
 }
-.qualification-gs,
-.designation-gs
-{
-  color:#00797C;
-  font-size: 1.2rem;
-  font-weight: 600;
-  margin-bottom: 5px;
-}
-
-.doctor-info-right-gs {
-  flex: 1;
-  min-width: 280px;
-}
-/* Expertise Section */
-
-.expertise-list-gs {
-  list-style: none;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 15px;
-  text-align: left;
-  max-width: 800px;
-  margin: auto;
-}
-
-.expertise-list-gs li {
-  margin-bottom: 10px;
-  font-size: 1rem;
-  font-weight: 500;
+.surgery-intro nav, .surgery-actions, .surgery-actions a {
   display: flex;
   align-items: center;
+  gap: 10px;
 }
-
-.expertise-list-gs span {
-  margin-right: 10px;
-  font-size: 1.2rem;
-}
-
-/* Overview Section */
-.overview-section {
-  padding: 50px 20px;
-}
-
-.key-aspects {
-  margin-top: 30px;
-}
-
-.key-aspects ul {
-  list-style: none;
-  padding-left: 0;
-}
-
-.key-aspects li {
-  margin: 10px 0;
-  font-size: 1rem;
-}
-
-/* Final CTA Section */
-.final-cta-section {
-  padding: 40px 20px;
-  background-color: #e1f7f7;
-  text-align: center;
-}
-
-/* ---------------------- */
-/* Treatment Categories   */
-/* ---------------------- */
-
-.treatment-categories-heading-gs h2 {
-  font-size: 3rem;
-  text-align: center;
-  color: #00797C;
-  font-weight: 800;
-  margin: 30px;
-}
-
-.treatment-section-block-gs {
-  margin-bottom: 2rem;
-  background-color:  #007a7c0f;
-  padding: 2rem;
-  border-radius: 16px;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.05);
-}
-
-.subcategory-heading-gs {
-  font-size: 2rem;
+.surgery-intro nav, .surgery-intro nav a { font-size: .93rem; color: #c7f3ff; }
+.surgery-intro nav a:hover, .surgery-actions a:last-child:hover { text-decoration: underline; }
+.surgery-intro h1 {
+  margin: 28px 0 16px;
+  font-size: clamp(2.6rem, 5vw, 5rem);
+  line-height: 1.07;
+  font-weight: 700;
+  color: white;
+  letter-spacing: -.045em;
   text-align: left;
-  color:#00797C;
-  margin-bottom: 1.5rem;
-  position: relative;
-  padding-left: 1rem;
-  border-left: 5px solid #00797C;
-  border-right: 5px solid #00797C;
-  font-weight: 800;
 }
-
-.treatment-grid-gs {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 4rem;
+.surgery-intro p {
+  color: #e0f3fc;
+  max-width: min(46%, 510px);
+  font-size: clamp(1.03rem, 1.4vw, 1.25rem);
 }
-
-.treatment-card-manoj-gs {
-  max-width: 360px;
-  background-color:  #ffffff;
-  border-radius: 20px;
-  border: 3px solid #00797C;
-  padding: 1.5rem;
-  text-align: center;
-  box-shadow: 0 5px 15px  #00797C;
-  transition: transform 0.4s ease, box-shadow 0.4s ease;
-}
-
-.treatment-card-manoj-gs:hover {
-  transform: translateY(-10px) scale(1.03);
-  box-shadow: 0 5px 15px #1a227ed5;
-}
-
-.treatment-card-manoj-gs img.icon-large {
-  width: 200px;
-  height: 200px;
-  margin-bottom: 2rem;
-}
-.treatment-card-manoj-gs h4 {
-  font-size: 1.2rem;
-  font-weight: 800;
-  color: #00797C;
-  margin-bottom: 0.5rem;
-  transition: transform 0.3s ease;
-}
-.treatment-card-manoj-gs h4:hover {
-  transform: scale(1.2);
-}
-.treatment-card-manoj-gs p {
-  font-size: 1rem;
-  color: #000000;
-  font-weight: 500;
-}
-.icon-large-gs {
-  display: block;
-  margin: 0 auto 0.5rem auto; /* auto margins center the image horizontally */
-  height: 150px;
-  width: 150px;
-  border-radius: 50%;
-  object-fit: cover;
-}
-.knowmore-gs{
-  padding: 10px 30px;
+.surgery-actions { gap: 26px; margin-top: 28px; }
+.surgery-actions a { color: white; font-weight: 600; }
+.surgery-actions .specialty-cta {
+  color: #073e60;
+  background: white;
   border-radius: 30px;
-  font-size: 16px;
-  font-weight: 600;
-  cursor: pointer;
-  border: none;
-  text-decoration: none;
-  transition: all 0.3s ease;
-  white-space: nowrap;
-  background-color: transparent;
-  color: #00797C;
-  border: 2px solid #00797C;
+  padding: 15px 23px;
 }
-.knowmore-gs:hover{
-  font-size: 14px;
-  font-weight: 500;
-  cursor: pointer;
-  border: none;
-  text-decoration: none;
-  transition: all 0.3s ease;
-  white-space: nowrap;
-  background-color: #00797C;
-  color: #e9e9e9;
-  border: 2px solid #1a227ed5;
+.general-surgery .specialty-doctor img { background: #e6f6fc; }
+.general-surgery .directory-item h4 { margin: 0; }
+.general-surgery .directory-item {
+  border-color: var(--specialty-line);
+  gap: 14px;
+  padding-block: 16px;
 }
-
-
-/* Responsive tweaks */
-@media (max-width: 768px) {
-  .treatment-grid-gs {
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 20px;
-  }
-
-  .treatment-card-manoj-gs {
-    width: 100%;
-    height: auto;
-    padding: 15px;
-  }
-
-  /* .treatment-card-manoj-gs img {
-    height: 120px;
-  } */
+.general-surgery .directory-item img { width: 56px; height: 56px; }
+.general-surgery .directory-item:hover { background: var(--specialty-wash); }
+.general-surgery .directory-group h3::before {
+  content: "";
+  width: 5px;
+  height: 1.15em;
+  background: var(--clinic-blue);
+  border-radius: 4px;
 }
-
-@media (max-width: 480px) {
-  .treatment-section-block-gs h2 {
-    font-size: 1.5rem;
-  }
-
-  .treatment-card-manoj-gs h3 {
-    font-size: 1rem;
-  }
-
-  .treatment-card-manoj-gs p {
-    font-size: 0.9rem;
-  }
+@media (max-width: 940px) {
+  .surgery-intro p { max-width: 60%; }
+  .surgery-actions { font-size: .9rem; gap: 18px; }
+  .surgery-intro::before { background: linear-gradient(98deg, #062c48 36%, #062c48de 54%, #062c4824); }
 }
-/* ---------------------- */
-/* Department Overview    */
-/* ---------------------- */
-.department-overview-manoj {
-  padding: 20px 20px;
-  background: #007a7c10;
-  border-radius: 10px;
-  margin: 5px auto;
-  max-width: 1350px;
-  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.08);
-  animation: fadeIn 1s ease-in;
-}
-
-.overview-title-manoj {
-  font-size: 34px;
-  color:#00797C;
-  font-weight: 700;
-  margin-bottom: 20px;
-  text-align: center;
-}
-
-.overview-description-manoj {
-  font-size: 18px;
-  color: #444;
-  line-height: 1.7;
-  max-width: 800px;
-  font-weight: 500;
-  margin: 0 auto 40px;
-  text-align: center;
-}
-
-.why-choose-section-manoj {
-  text-align: center;
-  font-weight: 600;
-}
-
-.why-title-manoj {
-  font-size: 28px;
-  color: #006EB2;
-  font-weight: 700;
-  margin-bottom: 30px;
-}
-
-.benefits-grid-manoj {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 24px;
-  padding: 0 20px;
-}
-
-.benefit-card-manoj {
-  background-color: #ffffff7b;
-  padding: 24px;
-  border-radius: 16px;
-  text-align: center;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.09);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-  cursor: pointer;
-}
-
-.benefit-card-manoj:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
-}
-
-.benefit-card-manoj i {
-  font-size: 32px;
-  color: #006EB2;
-  margin-bottom: 14px;
-}
-
-.benefit-card-manoj h4 {
-  font-size: 18px;
-  font-weight: 700;
-  color: #00797C;
-  margin-bottom: 8px;
-}
-
-.benefit-card-manoj p {
-  font-size: 15px;
-  font-weight: 600;
-  color: #555;
-  line-height: 1.5;
-}
-
-
-/* Animations */
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  } 
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Responsive Hero Section */
-@media (max-width: 786px) {
-  .hero-section-gs {
-    width: 100%;
-    height: 350px;
-    background-image: url('../assets/service11.jpg');
-    background-size:80pc;
-  }
-  .surgery-hero-text-gs {
-    top: 40%;
-    left: 20%;
-    transform: translate(-10%, -10%);
-    max-width: 100%;
-  }
-
-  .surgery-hero-text-gs h1 {
-    font-size: 1.6rem;
-  }
-
-  .surgery-hero-text-gs p {
-    font-size: 1rem;
-  }
-  .consult-button-manoj-gs {
-    font-size: 0.7rem;
-    padding: 5px 10px;
-  }
-
-  .doctor-profile-box-gs {
-    flex-direction: column;
-    align-items: center;
-    padding: 20px;
-  }
-
-  .doctor-info-left-gs,
-  .doctor-info-right-gs {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-  }
-
-  .expertise-list-gs {
-    grid-template-columns: 1fr;
-    gap: 8px;
-  }
-
-  .desktop-only {
-    display: none;
-  }
-
-  .mobile-only {
-    display: inline-block;
-  }
-  .consult-button-manoj-gs {
-    color: white;
-    font-weight: 700;
-    font-size: 1rem;        /* Smaller font */
-    padding: 10px 15px;         /* Reduced padding */
-    border-radius: 7px;       /* Optional: for a more compact look */
-    transition: background-color 0.3s ease;
-  }
-  .consult-button-manoj-gs:hover {
-    background-color: #005fa3;
-  }
-
-  .department-overview-manoj {
-    padding: 20px 20px;
-    margin-top: 10px;
-    margin-left: 10px;
-    align-items: center;
-  }
-  .doctor-treatments-section-gs{
-    margin-top: 50px;
-    padding: 20px 20px;
-  }
-  .treatment-categories-heading-gs h2 {
-    font-size: 2.4rem;
-    text-align: center;
-    font-weight: 800;
-    margin: 30px;
-  }
-  .subcategory-heading-gs {
-    font-size: 1.8rem;
-    text-align: center;
-  }
+@media (max-width: 700px) {
+  .surgery-intro { padding: 0 0 64px; }
+  .surgery-intro img { position: relative; display: block; width: 100%; height: clamp(165px, 52vw, 270px); }
+  .surgery-intro::before { background: linear-gradient(transparent 15%, #062c48 94%); height: clamp(165px, 52vw, 270px); }
+  .surgery-intro h1 { font-size: clamp(2rem, 8.6vw, 3rem); margin: 16px 0 10px; }
+  .surgery-intro p { max-width: 490px; font-size: 1rem; }
+  .surgery-actions { flex-wrap: wrap; margin-top: 20px; gap: 16px; }
+  .surgery-actions .specialty-cta { padding: 13px 18px; }
+  .general-surgery .directory-item img { width: 45px; height: 45px; }
+  .general-surgery .directory-item h4 { font-size: 1rem; }
 }

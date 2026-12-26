@@ -1,189 +1,47 @@
-/* Page Container */
-.appointment-page {
-  text-align: center;
-  padding: 40px 20px;
-  position: relative;
-  background-color: #f9fcff;
+.doctors-page {
+  padding: clamp(32px, 4vw, 60px) 4% clamp(42px, 6vw, 86px);
+  background: linear-gradient(165deg, #edf9fe, white 43%, #fff6fa);
 }
-
-/* Go Back Button */
-.go-back {
-  position:absolute;
-  top: 40px;
-  left: 20px;
-  background: none;
-  border: none;
-  color: #ffffff;
-  font-size: 14px;
-  font-weight: bold;
-  cursor: pointer;
-  text-decoration: none;
-  background-color: #0141c1;
-  border-radius: 5px;
-  padding:5px;
-}
-
-.go-back:hover {
-  text-decoration: underline;
-}
-
-/* Page Title */
-.appointment-title {
-  font-size: 2.5rem;
-  font-weight: 800;
-  color: #0141c1;
-  margin-bottom: 30px;
-}
-
-/* Doctor Cards Container */
-.doctor-cards {
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  flex-wrap: wrap;
-  gap: 100px;
-  max-width: 1000px;
-  margin: 0 auto;
-}
-
-/* Generic Doctor Card */
-.doctor-card {
-  flex: 1 1 320px;
-  max-width: 400px;
-  background: #ffffff;
-  border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-  padding: 20px;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
+.doctors-intro { text-align: center; margin: 0 auto 34px; }
+.doctors-page a { text-decoration: none; }
+.doctors-intro a, .doctors-help a {
+  display: inline-flex;
+  gap: 9px;
   align-items: center;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  color: var(--clinic-link);
+  font-weight: 600;
 }
-
-.doctor-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+.doctors-intro a { font-size: .92rem; }
+.doctors-intro a:hover, .doctors-help a:hover { text-decoration: underline; }
+.doctors-intro h1 {
+  color: var(--clinic-ink);
+  font-size: clamp(2.1rem, 4vw, 3.7rem);
+  line-height: 1.15;
+  margin: 12px 0;
+  font-weight: 700;
+  letter-spacing: -.045em;
 }
-
-/* Doctor Image */
-.doctor-image {
-  width: 220px;
-  height: 220px;
-  object-fit: cover;
-  border-radius: 50%;
-  padding: 4px;
-  margin-bottom: 16px;
-  border: 4px solid #fff;
-  box-shadow: 0 0 0 5px rgba(0, 0, 0, 0.05);
-}
-
-/* Individual Backgrounds Behind Image */
-.dr-manoj-karthik .doctor-image {
-  background-color: #007a7c70; /* Teal tint */
-}
-
-.dr-anitha-a-manoj .doctor-image {
-  background-color: #bc1f6d81; /* Pink tint */
-}
-
-
-/* Buttons Container */
-.button-group {
+.doctors-intro p, .doctors-help p { margin: 0; font-size: 1rem; color: #495f72; line-height: 1.55; }
+.doctors-help {
   display: flex;
-  gap: 16px;
-  margin-top: 18px;
-  flex-wrap: wrap;
-  justify-content: center;
+  align-items: center;
+  gap: 28px;
+  max-width: 1250px;
+  margin: 38px auto 0;
+  padding: 26px 30px;
+  background: #edf8fd;
+  border-radius: 18px;
 }
-
-/* Generic Button Style */
-.profile-btn,
-.book-btn {
-  padding: 12px 20px;
-  font-size: 15px;
-  font-weight: bold;
-  border-radius: 6px;
-  text-decoration: none;
-  min-width: 120px;
-  text-align: center;
-  color: #fff;
-  transition: transform 0.2s ease, background 0.3s ease;
+.doctors-help > div { margin-right: auto; }
+.doctors-help h2 { font-size: 1.3rem; color: var(--clinic-ink); font-weight: 700; margin: 0; padding-bottom: 5px; }
+.doctors-help a { white-space: nowrap; }
+.doctors-help a:last-child { color: var(--clinic-pink); }
+@media (max-width: 990px) {
+  .doctors-help { flex-wrap: wrap; gap: 14px 25px; max-width: 620px; padding: 22px; }
+  .doctors-help > div { width: 100%; }
 }
-
-/* ===== Dr. Manoj Karthik Custom Styles ===== */
-.dr-manoj-karthik {
-  border: 2px solid hsla(181, 100%, 24%, 0.298);
-  background-color: #e0f7f654;
-  font-size: 15px;
-  color: #004d40;
-  font-weight: 700;
-  margin-bottom: 4px;
-}
-
-.dr-manoj-karthik .profile-btn {
-  background-color: #007a7ccf;
-}
-
-.dr-manoj-karthik .book-btn {
-  background-color: #0141c1d3;
-}
-
-.dr-manoj-karthik .profile-btn:hover,
-.dr-manoj-karthik .book-btn:hover {
-  transform: translateY(-5px);
-}
-
-/* ===== Dr. Anitha A Manoj Custom Styles ===== */
-.dr-anitha-a-manoj {
-  border: 2px solid #bc1f6d5e;
-  background-color: #ffffffc1;
-  font-size: 15px;
-  color: #982882;
-  font-weight: 700;
-  margin-bottom: 4px;
-}
-
-.dr-anitha-a-manoj .profile-btn {
-  background-color: #c4186ecc;
-}
-
-.dr-anitha-a-manoj .book-btn {
-  background-color: #0141c1d3;
-}
-
-.dr-anitha-a-manoj .profile-btn:hover,
-.dr-anitha-a-manoj .book-btn:hover {
-  transform: translateY(-5px);
-}
-
-/* Responsive Design */
-@media (max-width: 768px) {
-  .appointment-title {
-    font-size: 1.2rem;
-    font-weight: 800;
-    color: #0141c1;
-    margin-bottom: 20px;
-    margin-top: 80px;
-  }
-  .doctor-cards {
-    flex-direction: column;
-    align-items: center;
-    gap: 30px;
-  }
-
-  .go-back {
-    margin-bottom: 40px;
-  }
-
-  .button-group {
-    flex-direction: column;
-    gap: 12px;
-    width: 100%;
-  }
-
-  .profile-btn,
-  .book-btn {
-    width: 100%;
-  }
+@media (max-width: 560px) {
+  .doctors-intro p { font-size: .92rem; }
+  .doctors-intro { margin-bottom: 24px; }
+  .doctors-intro a { font-size: .82rem; }
 }

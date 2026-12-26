@@ -1,182 +1,67 @@
-/* 🔹 Container Styling */
-.all-blogs-container {
-  padding: 20px 20px;
-  background-color: #f5f8fd;
-  border-radius: 12px;
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.05);
+.clinic-journal { background: linear-gradient(135deg,#fff 50%,#fff6fa); }
+.journal-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr);
+  column-gap: clamp(32px, 4vw, 62px);
 }
-/* 🔸 Blog Title */
-.blog-title {
-  font-size: 2.4rem;
-  font-weight: 800;
-  color: #0141c1;
-  /* line-height: 1.2; */
-}
-
-/* 🔹 Blog Strip Container (Horizontal Scrolling) */
-.blog-strip-container {
-  max-width: 1350px;
+.journal-story {
+  text-decoration: none;
   display: flex;
-  gap: 20px;
-  overflow-x: auto;
-  scroll-behavior: smooth;
-  padding: 20px 0;
+  gap: clamp(12px, 1.4vw, 22px);
+  align-items: center;
+  color: var(--clinic-ink);
+  padding: 16px 0;
 }
-
-/* 🔸 Blog Card */
-.blog-card {
-  max-width: 450px;
-  background-color: #fff;
+.journal-story + .journal-story:not(:nth-child(2)) { border-top: 1px solid #dee9ef; }
+.journal-story img {
+  width: 24%;
+  aspect-ratio: 1.48;
+  object-fit: cover;
   border-radius: 12px;
+}
+.journal-story h3 {
+  color: var(--clinic-ink);
+  font-size: clamp(1.1rem, 1.45vw, 1.38rem);
+  line-height: 1.32;
+  font-weight: 700;
+  letter-spacing: -.025em;
+  margin: 0 0 7px;
+}
+.journal-story:hover h3 { color: var(--clinic-link); text-decoration: underline; text-underline-offset: 4px; }
+.journal-story p { color: #526579; font-size: .9rem; margin: 0; }
+.journal-story p span { margin: 0 4px; }
+.journal-story time { white-space: nowrap; }
+.journal-story > svg { margin-left: auto; color: var(--clinic-link); flex: none; font-size: 1.3rem; }
+.journal-story:first-child {
+  grid-row: span 4;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 0;
+  gap: 0;
+  background: #eaf7fb;
+  border-radius: 22px;
   overflow: hidden;
-  flex: 0 0 auto;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-  /* transition: transform 0.4s ease, box-shadow 0.4s ease; */
 }
-
-.blog-card:hover {
-  transform: translateY(-10px);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.15);
-}
-
-/* 🔸 Blog Image – fixed professional look */
-.blog-image {
-  width: 100px;
-  height: 100px;
-  object-fit: contain;
-  display:cover;
-}
-
-/* 🔸 Blog Content */
-.blog-content {
-  padding: 10px;
-  display: flex;
-  flex-direction: column;
-}
-
-.blog-heading {
-  font-size: 1.5rem;
-  font-weight: 600;
-  color: #222;
-  margin-bottom: 10px;
-}
-
-.blog-meta {
-  font-size: 0.95rem;
-  color: #777;
-  margin-bottom: 20px;
-}
-
-.read-more {
-  background-color: #0141c1;
-  color: #fff;
-  border: none;
-  padding: 10px 20px;
-  border-radius: 30px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: background-color 0.3s ease, transform 0.2s ease;
+.journal-story:first-child img {
   width: 100%;
-  text-align: center;
+  aspect-ratio: 2;
+  object-position: 83% center;
+  border-radius: 0;
+  flex: 1;
+  min-height: 0;
 }
-
-.read-more:hover {
-  background-color: #0277bd;
-  transform: translateY(-2px);
+.journal-story:first-child div { padding: clamp(20px, 2vw, 34px); }
+.journal-story:first-child h3 { font-size: clamp(1.45rem, 2.1vw, 2.1rem); line-height: 1.18; }
+.journal-story strong { display: inline-flex; gap: 10px; align-items: center; color: var(--clinic-link); margin-top: 22px; }
+@media (max-width: 860px) {
+  .journal-grid { grid-template-columns: 1fr; }
+  .journal-story:first-child { grid-row: auto; margin-bottom: 10px; }
+  .journal-story:first-child img { flex: auto; }
 }
-
-/* 🔸 View All Blogs Card */
-.view-all-card {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  background-color: #e3f2fd;
-  padding: 20px;
-  border-radius: 12px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-}
-
-.center-content {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  height: 100%;
-}
-
-.view-all-card .read-more {
-  background-color:#0141c1;
-  color: #fff;
-  padding: 12px 25px;
-  border-radius: 50px;
-  font-size: 1.1rem;
-}
-
-.view-all-card .read-more:hover {
-  background-color:#0141c1;
-  color: #fff;
-}
-
-/* 🩺 Animation on Scroll */
-.animate-on-scroll {
-  animation: fadeInUp 1.2s ease forwards;
-}
-
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* 🔸 Responsive Design */
-@media (max-width: 768px) {
-  .blog-title {
-    font-size: 1.6rem;
-    font-weight: 800;
-    color: #0141c1;
-    line-height: 1.2;
-    text-align: center;
-  }
-
-  .blog-card {
-    min-width: 270px;
-  }
-
-  .blog-image {
-    height: 180px;
-  }
-
-  .read-more {
-    font-size: 0.9rem;
-    padding: 8px 15px;
-  }
-
-  .view-all-card .read-more {
-    padding: 10px 18px;
-  }
-}
-
-@media (max-width: 480px) {
-  .blog-title {
-    font-size: 1.8rem;
-  }
-
-  .blog-card {
-    min-width: 230px;
-  }
-
-  .blog-heading {
-    font-size: 1.2rem;
-  }
-
-  .read-more {
-    padding: 8px 12px;
-    font-size: 0.8rem;
-  }
+@media (max-width: 550px) {
+  .journal-story > svg, .journal-story p span { display: none; }
+  .journal-story time { display: block; }
+  .journal-story p { font-size: .83rem; }
+  .journal-story img { width: 27%; aspect-ratio: 1; }
+  .journal-story h3 { font-size: 1.03rem; }
 }

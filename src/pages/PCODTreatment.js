@@ -3,7 +3,7 @@ import "./PregnancyTreatment.css";
 import img1 from '../assets/1.jpg';
 import img2 from '../assets/2.jpg';
 import img3 from '../assets/3.jpg';
-import doctorImg from '../assets/Anitha.webp';
+import doctorImg from '../assets/responsive/anitha-manoj-headshot.webp';
 import heroBg from '../assets/PCOD1.png';
 import { Link } from "react-router-dom";
 

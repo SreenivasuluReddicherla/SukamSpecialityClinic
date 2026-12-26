@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from "react-router-dom";
 import './ObstetricsGynaecology.css';
 // import heroBg from '../assets/OBG.jpg';
-import anitha from '../assets/profile1.png';
+import anitha from '../assets/responsive/anitha-manoj-headshot.webp';
 
 import OBG1 from '../assets/OBG/1.png';
 import OBG2 from '../assets/OBG/2.png';

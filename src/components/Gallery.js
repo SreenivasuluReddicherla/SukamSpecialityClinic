@@ -1,100 +1,53 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
+import { FiArrowRight } from "react-icons/fi";
 import "./Gallery.css";
-import img2 from "../assets/G0.JPG";
-import img3 from "../assets/G1.JPG";
-import img5 from "../assets/G2.JPG";
-import img6 from "../assets/G3.JPG";
-import img7 from "../assets/G4.JPG";
-import img8 from "../assets/G5.JPG";
-import img9 from "../assets/G6.JPG";
-import img10 from "../assets/G7.JPG";
-import img11 from "../assets/G8.JPG";
-import img12 from "../assets/G9.JPG";
-import img13 from "../assets/G10.JPG";
-import img14 from "../assets/G11.JPG";
-import img15 from "../assets/G12.JPG";
-import img16 from "../assets/G13.JPG";
-import img17 from "../assets/G12.JPG";
-
-
 const allImages = [
- 
-  { id: 2, src: img2, category: "Hospital" },
-  { id: 3, src: img3, category: "Reception" },
-  { id: 5, src: img5, category: "Reception" },
-  { id: 6, src: img6, category: "Hospital" },
-  { id: 7, src: img7, category: "Labs" },
-  { id: 8, src: img8, category: "Labs" },
-  { id: 9, src: img9, category: "Labs" },
-  { id: 10, src: img10, category: "Labs" },
-  { id: 11, src: img11, category: "Labs" },
-  { id: 12, src: img12, category: "Wards" },
-  { id: 13, src: img13, category: "Wards" },
-  { id: 14, src: img14, category: "Hospital" },
-  { id: 15, src: img15, category: "Hospital" },
-  { id: 16, src: img16, category: "Hospital" },
-  { id: 17, src: img17, category: "Reception" },
-
+  { id: 0, category: "Hospital", src: require("../assets/G0.JPG"), thumbnail: require("../assets/responsive/gallery-0.webp") },
+  { id: 1, category: "Reception", src: require("../assets/G1.JPG"), thumbnail: require("../assets/responsive/gallery-1.webp") },
+  { id: 2, category: "Reception", src: require("../assets/G2.JPG"), thumbnail: require("../assets/responsive/gallery-2.webp") },
+  { id: 3, category: "Hospital", src: require("../assets/G3.JPG"), thumbnail: require("../assets/responsive/gallery-3.webp") },
+  { id: 4, category: "Labs", src: require("../assets/G4.JPG"), thumbnail: require("../assets/responsive/gallery-4.webp") },
+  { id: 5, category: "Labs", src: require("../assets/G5.JPG"), thumbnail: require("../assets/responsive/gallery-5.webp") },
+  { id: 6, category: "Labs", src: require("../assets/G6.JPG"), thumbnail: require("../assets/responsive/gallery-6.webp") },
+  { id: 7, category: "Labs", src: require("../assets/G7.JPG"), thumbnail: require("../assets/responsive/gallery-7.webp") },
+  { id: 8, category: "Labs", src: require("../assets/G8.JPG"), thumbnail: require("../assets/responsive/gallery-8.webp") },
+  { id: 9, category: "Wards", src: require("../assets/G9.JPG"), thumbnail: require("../assets/responsive/gallery-9.webp") },
+  { id: 10, category: "Wards", src: require("../assets/G10.JPG"), thumbnail: require("../assets/responsive/gallery-10.webp") },
+  { id: 11, category: "Hospital", src: require("../assets/G11.JPG"), thumbnail: require("../assets/responsive/gallery-11.webp") },
+  { id: 12, category: "Hospital", src: require("../assets/G12.JPG"), thumbnail: require("../assets/responsive/gallery-12.webp") },
+  { id: 13, category: "Reception", src: require("../assets/G13.JPG"), thumbnail: require("../assets/responsive/gallery-13.webp") },
 ];
 
 const categories = ["All", "Hospital", "Wards", "Labs", "Reception"];
 
-const Gallery = () => {
+const Gallery = ({ preview = false }) => {
   const [selectedCategory, setSelectedCategory] = useState("All");
-  const [selectedImage, setSelectedImage] = useState(null);
   const [currentIndex, setCurrentIndex] = useState(null);
-  const [fade, setFade] = useState(false);
-  const [inView, setInView] = useState(false);
-  const galleryRef = useRef(null);
-
+  const featured = preview && selectedCategory === "All";
   const filteredImages =
     selectedCategory === "All"
-      ? allImages
+      ? (featured ? [2, 0, 5, 9, 3].map(id => allImages[id]) : allImages)
       : allImages.filter((img) => img.category === selectedCategory);
 
-  const prevImage = () => {
-    const newIndex = currentIndex === 0 ? filteredImages.length - 1 : currentIndex - 1;
-    setFade(true);
-    setTimeout(() => {
-      setSelectedImage(filteredImages[newIndex]?.src);
-      setCurrentIndex(newIndex);
-      setFade(false);
-    }, 300);
-  };
+  const selectedImage = filteredImages[currentIndex];
 
-  const nextImage = () => {
-    const newIndex = currentIndex === filteredImages.length - 1 ? 0 : currentIndex + 1;
-    setFade(true);
-    setTimeout(() => {
-      setSelectedImage(filteredImages[newIndex]?.src);
-      setCurrentIndex(newIndex);
-      setFade(false);
-    }, 300);
+  const move = (direction) => {
+    const index = (currentIndex + direction + filteredImages.length) % filteredImages.length;
+    setCurrentIndex(index);
   };
 
   useEffect(() => {
-  const node = galleryRef.current; // ✅ Local snapshot
-
-  const observer = new IntersectionObserver(
-    ([entry]) => {
-      setInView(entry.isIntersecting);
-    },
-    { threshold: 0.3 }
-  );
-
-  if (node) {
-    observer.observe(node);
-  }
-
-  return () => {
-    if (node) {
-      observer.unobserve(node);
-    }
-  };
-}, []);
+    if (!selectedImage) return;
+    const close = (event) => {
+      if (event.key === "Escape") setCurrentIndex(null);
+    };
+    window.addEventListener("keydown", close);
+    return () => window.removeEventListener("keydown", close);
+  }, [selectedImage]);
 
   return (
-    <div className={`gallery-container ${inView ? "animate" : ""}`} ref={galleryRef}>
+    <div className="gallery-container">
       <h2 className="gallery-title">Sukam Gallery</h2>
 
       {/* Category Filters */}
@@ -102,8 +55,9 @@ const Gallery = () => {
         {categories.map((category) => (
           <button
             key={category}
+            aria-pressed={selectedCategory === category}
             className={`filter-btn ${selectedCategory === category ? "active" : ""}`}
-            onClick={() => setSelectedCategory(category)}
+            onClick={() => { setCurrentIndex(null); setSelectedCategory(category); }}
           >
             {category}
           </button>
@@ -111,37 +65,37 @@ const Gallery = () => {
       </div>
 
       {/* Image Grid */}
-      <div className="gallery-grid">
+      <div className={featured ? "gallery-grid gallery-preview" : "gallery-grid"}>
         {filteredImages.length > 0 ? (
           filteredImages.map((image, index) => (
-            <img
+            <button
               key={image.id}
-              src={image.src}
-              alt={image.category}
-              className="gallery-image"
-              onClick={() => {
-                setSelectedImage(image.src);
-                setCurrentIndex(index);
-              }}
-            />
+              className="gallery-item"
+              onClick={() => setCurrentIndex(index)}
+            >
+              <img src={image.thumbnail} alt={image.category + " photo " + (index + 1)}
+                loading="lazy" className="gallery-image" />
+            </button>
           ))
         ) : (
           <p className="no-images">No images available in this category.</p>
         )}
       </div>
 
+      {preview && <Link to="/gallery" className="clinic-link gallery-all">View all photos <FiArrowRight /></Link>}
+
       {/* Lightbox */}
       {selectedImage && (
-        <div className="lightbox" onClick={() => setSelectedImage(null)}>
-          <button className="prev-btn" onClick={(e) => { e.stopPropagation(); prevImage(); }}>❮</button>
+        <div className="lightbox" onClick={() => setCurrentIndex(null)}>
+          <button aria-label="Previous photo" className="prev-btn" onClick={(e) => { e.stopPropagation(); move(-1); }}>❮</button>
           <img
-            src={selectedImage}
-            alt="Enlarged View"
-            className={`lightbox-image ${fade ? "fade-out" : "fade-in"}`}
+            src={selectedImage.src}
+            alt={selectedImage.category + " photo " + (currentIndex + 1)}
+            className="lightbox-image"
             onClick={(e) => e.stopPropagation()}
           />
-          <button className="next-btn" onClick={(e) => { e.stopPropagation(); nextImage(); }}>❯</button>
-          <button className="close-lightbox" onClick={() => setSelectedImage(null)}>✖</button>
+          <button aria-label="Next photo" className="next-btn" onClick={(e) => { e.stopPropagation(); move(1); }}>❯</button>
+          <button aria-label="Close gallery" className="close-lightbox" onClick={() => setCurrentIndex(null)}>✖</button>
         </div>
       )}
     </div>

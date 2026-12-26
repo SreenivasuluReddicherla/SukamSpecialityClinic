@@ -2,6 +2,7 @@ import React from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import CarouselComponent from "./components/CarouselComponent";
+import BookAppointment from "./pages/BookAppointment";
 import ExperienceSection from "./components/ExperienceSection";
 import Gallery from "./components/Gallery";
 import RecentBlogs from "./components/RecentBlogs";
@@ -121,15 +122,6 @@ function App() {
     <Router>
       <ScrollToTop />
 
-      {/* 🔷 Top Announcement Bar */}
-      <div className="top-ribbon">
-        <div className="scrolling-text">
-          📞 Call us:   +91-81081 08310 &nbsp;| +91-91081 08980  &nbsp;&nbsp;&nbsp;
-          🕒 Open Daily: 8:00 AM – 9:00 PM &nbsp;&nbsp;&nbsp; <strong>Sunday (On Appointment Basis only)</strong>
-        </div>
-      </div>
-
-      {/* 🔷 Main Navigation */}
       <Navbar />
 
       {/* 🔷 Main Content Area */}
@@ -139,14 +131,15 @@ function App() {
             path="/"
             element={
               <>
+                <h1 className="visually-hidden">Sukam Speciality and Fertility Clinic in Bengaluru</h1>
                 <CarouselComponent />
-                <HomeWelcomeBanner />
                 <TabbedServicesSection />
+                <HomeWelcomeBanner />
                 <ExperienceSection />
                 <FertilityExperts />
                 <Testimonials />
                 <RecentBlogs />
-                <Gallery />
+                <Gallery preview />
                 <GoogleReviews />
                 <FAQ />
               </>
@@ -156,6 +149,7 @@ function App() {
           <Route path="/about" element={<AboutUs />} />
           <Route path="/CoreValues" element={<CoreValues />} />
           <Route path="/access-lab-reports" element={<AccessReportsLogin />} />
+          <Route path="/book-appointment" element={<BookAppointment />} />
           <Route path="/appointment" element={<AppointmentPage />} />
           <Route path="/doctor-profile/:doctorId" element={<DoctorProfile />} />
           

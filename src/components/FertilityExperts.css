@@ -1,207 +1,174 @@
-/* 🔷 Section Styling */
 .experts-section {
+  margin: 0;
+  padding: 44px 4%;
+  background: #f7fbfe;
+}
+.experts-section h2 {
   text-align: center;
-  background: #f4f9fc;
-  padding: 20px 20px;
+  color: var(--clinic-ink);
+  font-weight: 700;
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
 }
-.experts-heading {
-  font-size: 2.4rem;
-  font-weight: 800;
-  color: #0141c1;
-  line-height: 1.2;
-  /* margin-bottom: 10px; */
-  /* font-family: 'Segoe UI', sans-serif; */
-}
-
-.experts-subtext {
-  font-size: 1rem;
-  color: #0141c1;
-  font-weight: 600;
-  /* font-family: 'Segoe UI', sans-serif; */
-}
-
-/* 🔹 Category Tabs */
-.category-tabs {
+.consultant-filters {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  flex-wrap: nowrap;
-  overflow-x: auto;
-  /* background: #ffffff; */
-  border-radius: 12px;
-  padding: 12px;
-  gap: 12px;
-  margin-bottom: 30px;
-  /* box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05); */
-  scrollbar-width: none;
-  -ms-overflow-style: none;
+  gap: 10px;
+  margin: 22px 0 28px;
 }
-
-.category-tabs::-webkit-scrollbar {
-  display: none;
-}
-
-.tab-button {
-  white-space: nowrap;
-  padding: 10px 22px;
-  font-size: 15px;
+.consultant-filters button {
+  background: white;
+  color: var(--clinic-link);
+  font-size: .92rem;
   font-weight: 600;
-  color: #1a237e;
-  background-color: #e3eafc;
-  border: 1px solid transparent;
-  border-radius: 8px;
-  transition: all 0.3s ease;
-  cursor: pointer;
-  flex-shrink: 0;
+  border: 1px solid #c5dee8;
+  padding: 10px 16px;
+  border-radius: 26px;
 }
-
-.tab-button:hover,
-.tab-button.active {
-  background-color: #1a237e;
-  color: #ffffff;
-  border-color: #1a237e;
+.consultant-filters button[aria-pressed="true"], .consultant-filters button:hover {
+  background: var(--clinic-link);
+  border-color: var(--clinic-link);
+  color: white;
 }
-
-/* 🔹 Expert Grid */
-.experts-grid {
-  max-width: 900px;
-  margin: 60px auto;
-  padding: 0 20px;
+.consultant-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 100px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 2vw, 32px);
+  max-width: 1250px;
+  margin: auto;
 }
-
-/* 🩺 Expert Card */
-.expert-card {
-  background: #ffffff;
-  padding: 26px;
-  border-radius: 14px;
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.05);
-  text-align: center;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+.consultant-card:only-child {
+  grid-column: 1 / -1;
+  width: 100%;
+  max-width: 620px;
+  justify-self: center;
 }
-
-.expert-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.08);
+.consultant-card, .profile-page {
+  --doctor-accent: #006c89;
+  --doctor-tint: #e7f7fb;
+  --doctor-halo: #b3e4f0;
 }
-
-/* 🧑‍⚕️ Dr. Manoj */
-.expert-card.dr-manoj-karthik {
-  border: 1px solid #00796b;
-  background-color: #e0f2f142;
+.consultant-card.dr-anitha-a-manoj, .profile-page.dr-anitha-a-manoj {
+  --doctor-accent: #a31f61;
+  --doctor-tint: #fff1f6;
+  --doctor-halo: #fad1e2;
 }
-
-.expert-card.dr-manoj-karthik .expert-name {
-  font-size: 22px;
-  font-weight: 800;
-  color: #004d40;
-  margin-bottom: 12px;
+.consultant-card {
+  --card-pad: clamp(20px, 2vw, 30px);
+  display: flex;
+  flex-direction: column;
+  background: white;
+  border: 1px solid #dfeaf0;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px #12395c0d;
 }
-
-.expert-card.dr-manoj-karthik .expert-qualification,
-.expert-card.dr-manoj-karthik .expert-designation,
-.expert-card.dr-manoj-karthik .expert-specialization {
-  font-size: 15px;
-  color: #004d40;
-  font-weight: 600;
-  margin-bottom: 4px;
+.consultant-card a { text-decoration: none; color: var(--doctor-accent); }
+.consultant-cover {
+  background: var(--doctor-tint);
+  display: flex;
+  align-items: center;
+  min-height: clamp(242px, 19vw, 280px);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 26px 44% 26px var(--card-pad);
 }
-
-/* 👩‍⚕️ Dr. Anitha */
-.expert-card.dr-anitha-a-manoj {
-  border: 1px solid #8e24aa;
-  background-color: #fce4ec15;
-}
-
-.expert-card.dr-anitha-a-manoj .expert-name {
-  font-size: 22px;
-  font-weight: 800;
-  color: #bc1f6d;
-  margin-bottom: 12px;
-}
-
-.expert-card.dr-anitha-a-manoj .expert-qualification,
-.expert-card.dr-anitha-a-manoj .expert-designation,
-.expert-card.dr-anitha-a-manoj .expert-specialization {
-  font-size: 15px;
-  color: #bc1f6d;
-  font-weight: 600;
-  margin-bottom: 4px;
-}
-
-/* 🖼 Expert Image */
-.expert-image img {
-  width: 200px;
-  height: 200px;
-  object-fit: cover;
+.consultant-cover img {
+  position: absolute;
+  width: 35%;
+  height: auto;
+  aspect-ratio: 1;
+  top: 50%;
+  right: 5%;
+  transform: translateY(-50%);
   border-radius: 50%;
-  padding: 4px;
-  margin-bottom: 16px;
-  background-color: #ffffff;
-  border: 3px solid #ffffff;
-  box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.05);
+  border: clamp(4px, .5vw, 7px) solid white;
+  background: var(--doctor-halo);
+  box-shadow: 0 0 0 1px var(--doctor-halo), 0 0 0 clamp(10px, 1.1vw, 18px) #ffffff6e, 0 10px 30px #17334c20;
 }
-
-.expert-card.dr-manoj-karthik img {
-  background-color: #00796ba3;
+.consultant-cover span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  font-size: .85rem;
+  color: var(--doctor-accent);
 }
-
-.expert-card.dr-anitha-a-manoj img {
-  background-color: #bc1f6dc5;
+.consultant-cover span svg { font-size: 1.1rem; }
+.consultant-cover h3 {
+  font-size: clamp(1.65rem, 2.25vw, 2.15rem);
+  line-height: 1.18;
+  font-weight: 700;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+  margin: 14px 0 10px;
 }
-
-/* 🔹 Responsive Enhancements */
-@media (max-width: 768px) {
-  .experts-heading {
-    font-size: 1.6rem;
-    font-weight: 800;
-    color: #0141c1;
-    line-height: 1.2;
-    text-align: center;
-    /* margin-bottom: 10px; */
-    /* font-family: 'Segoe UI', sans-serif; */
-  }
-  .experts-subtext {
-    /* font-family: 'Segoe UI', sans-serif; */
-    font-size: 1rem;
-    color: #0141c1;
-    display: block;
-    font-weight: 600;
-    text-align: center;
-  }
-  .tab-button {
-    font-size: 13px;
-    padding: 10px 16px;
-  }
-
-  .expert-image img {
-    width: 140px;
-    height: 140px;
-  }
+.consultant-cover h3 a { color: var(--clinic-ink); }
+.consultant-cover h3 a::after { content: ""; position: absolute; inset: 0; }
+.consultant-cover:hover h3 a { color: var(--doctor-accent); }
+.consultant-cover p { color: #354e63; line-height: 1.5; font-size: 1rem; max-width: 270px; margin: 0; }
+.consultant-details {
+  padding: 22px var(--card-pad);
+  flex: 1;
 }
-
-@media (max-width: 480px) {
-  .tab-button {
-    font-size: 12px;
-    padding: 8px 12px;
-  }
-
-  .expert-card {
-    padding: 20px;
-  }
-
-  .expert-image img {
-    width: 100px;
-    height: 100px;
-  }
-
-  .expert-card .expert-name {
-    font-size: 16px;
-  }
-
-  .expert-card .expert-qualification,
-  .expert-card .expert-designation {
-    font-size: 13px;
-  }
+.consultant-details p {
+  display: flex;
+  gap: 12px;
+  margin: 0;
+  align-items: baseline;
+  font-size: .94rem;
+  line-height: 1.6;
+  color: #314960;
+}
+.consultant-details p + p { margin-top: 10px; }
+.consultant-details svg { color: var(--doctor-accent); transform: translateY(3px); font-size: 18px; flex: none; }
+.consultant-links {
+  border-top: 1px solid #e2edf3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 var(--card-pad);
+  padding-top: 18px;
+}
+.consultant-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: .95rem;
+  font-weight: 600;
+  padding: 13px 0;
+}
+.consultant-links .consultant-book {
+  padding-inline: 19px;
+  border-radius: 12px;
+  background: var(--doctor-accent);
+  color: white;
+}
+.consultant-links .consultant-book:hover { filter: brightness(.87); }
+.consultant-links a:first-child:hover, .consultant-card .consultant-calendar:hover { text-decoration: underline; }
+.consultant-card .consultant-calendar {
+  text-align: right;
+  margin: 12px var(--card-pad) 20px;
+  font-size: .82rem;
+}
+@media (max-width: 990px) {
+  .consultant-grid { max-width: 620px; grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 520px) {
+  .consultant-cover { padding-block: 20px; min-height: 216px; }
+  .consultant-card { --card-pad: 16px; }
+  .consultant-cover h3 { font-size: clamp(1.25rem, 5.4vw, 1.6rem); margin: 10px 0; }
+  .consultant-cover p, .consultant-details p { font-size: .87rem; }
+  .consultant-cover span { font-size: .75rem; }
+  .consultant-links a { font-size: .84rem; gap: 5px; }
+  .consultant-links .consultant-book { padding-inline: 12px; }
+  .consultant-card .consultant-calendar { font-size: .77rem; }
+  .consultant-filters button { font-size: .8rem; padding: 9px 12px; }
+}
+@media (max-width: 375px) {
+  .consultant-links { flex-direction: column-reverse; gap: 2px; }
+  .consultant-links a { justify-content: center; width: 100%; }
+  .consultant-card .consultant-calendar { text-align: center; margin-top: 2px; }
 }

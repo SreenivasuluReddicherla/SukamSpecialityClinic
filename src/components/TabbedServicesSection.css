@@ -1,198 +1,103 @@
-/* SECTION & LAYOUT */
-.showcase-section {
-  background: linear-gradient(to right, #f6f9fc, #fdfdfd);
-  padding: 20px 20px;
-  text-align: center;
+.sukam-services {
+  background: linear-gradient(#f4fbff, white 70%);
 }
-
-.modern-section-title {
-  font-size: 2.4rem;
-  font-weight: 800;
-  color: #0141c1;
-  line-height: 1.2;
+.service-panels {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(16px, 2vw, 30px);
 }
-
-.showcase-grid {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 50px;
-  max-width: 1400px;
-  margin: 0 auto;
-}
-
-.showcase-card {
-  perspective: 1400px;
-  width: 100%;
-  max-width: 400px;
-  height: 450px;
-  position: relative;
-  
-}
-
-/* CARD STYLES */
-.card-front {
-  width: 100%;
-  height: 100%;
-  backface-visibility: hidden;
-  border-radius: 20px;
+.service-panel {
+  --service-color: #00688f;
+  --service-bg: #e0f5ff;
+  background: #fff;
+  border: 1px solid #dce8ee;
+  box-shadow: 0 12px 32px #142f4510;
+  border-radius: 22px;
   overflow: hidden;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
-  position: absolute;
-  top: 0;
-  left: 0;
-  background: #ffffff;
-  z-index: 2;
-  padding:20px
-}
-
-.card-img-wrapper {
-  height: 200px;
-  width: 100%;
-  overflow: hidden;
-  position: relative;
-  border-radius: 10px;
-}
-
-.card-img-wrapper img {
-  width: 100%;
-  height: 250px;
-  object-fit: cover;
-  transition: transform 0.4s ease;
-  transform-origin: center center;
-  display: block;
-  border-radius: 10px;
-}
-
-.card-img-wrapper img:hover {
-  transform: scale(1.1); /* Zoom-in effect */
-}
-
-
-.card-body {
-  text-align: center;
   display: flex;
   flex-direction: column;
-  flex-grow: 1;
+}
+.service-panel:nth-child(2) {
+  --service-color: var(--clinic-pink);
+  --service-bg: #ffe7f2;
+}
+.service-panel:nth-child(3) {
+  --service-color: #006e70;
+  --service-bg: #def6f3;
+}
+.service-main { display: block; text-decoration: none; flex: 1; }
+.service-main > div { overflow: hidden; aspect-ratio: 1.88; }
+.service-main img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 36%;
+  transition: transform .35s;
+}
+.service-main:hover img { transform: scale(1.045); }
+.service-main h3, .service-main p, .service-doctor, .service-index {
+  margin: 0 clamp(16px, 1.7vw, 26px);
+}
+.service-main h3 {
+  display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 10px;
-  
+  gap: 8px;
+  font-size: clamp(1.25rem, 1.65vw, 1.56rem);
+  line-height: 1.24;
+  letter-spacing: -.035em;
+  font-weight: 700;
+  color: var(--clinic-ink);
+  padding: 22px 0 10px;
 }
-
-.service-title {
-  font-family: 'Poppins', sans-serif;
-  font-size: 1.4rem;
-  margin-bottom: 10px;
-  font-weight: 800;
-  text-align: center;
+.service-main svg {
+  background: var(--service-bg);
+  color: var(--service-color);
+  padding: 8px;
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border-radius: 50%;
 }
-
-/* UNIQUE TITLE COLORS */
-.service-title.general-surgery {
-  color: #00797C;
-}
-
-.service-title.obstetrics-gynaecology {
-  color: #BC1F6E;
-}
-
-.service-title.reproductive-medicine {
-  color: #982882;
-}
-
-.card-body p {
-  font-family: 'Open Sans', sans-serif;
-  font-size: 15px;
-  text-align: center;
-  color: #424242;
-  font-weight: 600;
-  line-height: 1.6;
-  margin-bottom: 20px;
-}
-
-/* BUTTON STYLES */
-.modern-buttons {
+.service-main:is(:hover,:focus-visible) svg { background: var(--service-color); color: white; }
+.service-main p { color: #455e75; line-height: 1.65; padding-bottom: 20px; }
+.service-doctor {
   display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.modern-btn {
-  padding: 10px 20px;
-  border-radius: 30px;
-  font-size: 14px;
-  font-weight: 500;
-  cursor: pointer;
-  border: none;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 0;
+  color: var(--service-color);
+  font-weight: 700;
+  font-size: .92rem;
+  border-top: 1px solid #dfebf0;
   text-decoration: none;
-  transition: all 0.3s ease;
-  white-space: nowrap;
 }
-
-.modern-btn.primary {
-  background-color: transparent;
-  color: #1a227ed5;
-  border: 2px solid #1a227ed5;
+.service-doctor img {
+  width: 40px;
+  height: 40px;
+  background: var(--service-bg);
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top;
 }
-
-.modern-btn.primary:hover {
-  background-color: #3f51b5;
-  color: white;
+.service-doctor svg { margin-left: auto; flex: none; }
+.service-doctor:hover, .service-index a:hover { text-decoration: underline; }
+.service-index { padding-bottom: 18px; }
+.service-index a {
+  display: block;
+  padding: 11px 0;
+  text-decoration: none;
+  border-top: 1px solid #dfebf0;
+  color: var(--clinic-link);
 }
-
-.modern-btn.secondary {
-  background-color: transparent;
-  color: #e91e63;
-  border: 2px solid #e91e63;
+@media (min-width: 901px) {
+  .service-panel:not(:has(.service-index)) { align-self: stretch; }
 }
-
-.modern-btn.secondary:hover {
-  background-color: #c2185b;
-  color: white;
+@media (max-width: 900px) {
+  .service-panels { grid-template-columns: 1fr; max-width: 620px; margin: auto; }
+  .sukam-services .clinic-row { max-width: 620px; margin-inline: auto; }
 }
-
-
-/* RESPONSIVE STYLES */
-@media (max-width: 1024px) {
-  .showcase-grid {
-    justify-content: center;
-  }
-}
-
-@media (max-width: 768px) {
-  .showcase-card {
-    max-width: 90%;
-  }
-
-  .modern-buttons {
-    justify-content: center;
-  }
-
-  .service-title {
-    font-size: 1rem;
-  }
-  .modern-section-title {
-    font-size: 1.6rem;
-    font-weight: 800;
-    color: #0141c1;
-    line-height: 1.2;
-    text-align: center;
-  }
-  .card-body p {
-    font-size: 12px;
-  }
-}
-@media (max-width: 360px){
-  .service-title {
-    font-size: 1rem;
-  }
-  .card-body p {
-    font-size: 12px;
-  }
-}
-@media (hover: none) {
-  .showcase-card:active .flip-inner {
-    transform: rotateY(180deg);
-  }
+@media (prefers-reduced-motion: reduce) {
+  .service-main img { transition: none; }
 }

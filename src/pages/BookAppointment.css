@@ -1,0 +1,293 @@
+.booking-page {
+  --book-accent: #00688a;
+  --book-line: #cddfe8;
+  background: linear-gradient(115deg, #eaf8fe, #f9fcff 52%, #fff3f8);
+  color: var(--clinic-ink);
+  padding: clamp(30px, 3.4vw, 54px) 4%;
+}
+.booking-layout, .booking-info {
+  max-width: 1230px;
+  margin: auto;
+  display: grid;
+}
+.booking-layout {
+  grid-template-columns: minmax(0, 40fr) minmax(0, 60fr);
+  overflow: hidden;
+  border-radius: 30px;
+  background: #fff;
+  box-shadow: 0 18px 56px #12395413, 0 0 0 1px #0b455311;
+}
+.booking-page a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 700;
+  color: var(--book-accent);
+  text-decoration: none;
+}
+.booking-page a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.booking-intro {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(126deg, #083556, #006682);
+  padding: clamp(28px, 3.5vw, 54px);
+  padding-bottom: 270px;
+  color: white;
+}
+.booking-intro img, .booking-intro::after {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: 51%;
+  z-index: -1;
+}
+.booking-intro img {
+  left: auto;
+  object-fit: cover;
+  object-position: 61% 55%;
+  mask-image: linear-gradient(transparent, #000 34%);
+}
+.booking-intro::after {
+  content: "";
+  background: linear-gradient(transparent 60%, #04233844);
+}
+.booking-intro .booking-location { color: #c2f2ff; font-size: .98rem; }
+.booking-intro .booking-location svg { font-size: 1.12rem; }
+.booking-intro h1 {
+  text-align: left;
+  margin: 22px 0 18px;
+  font-weight: 700;
+  font-size: clamp(2.25rem, 4.05vw, 3.7rem);
+  letter-spacing: -.048em;
+  line-height: 1.06;
+  color: white;
+}
+.booking-intro h1 span { display: block; color: #97ebff; }
+.booking-intro p {
+  font-size: clamp(1rem, 1.28vw, 1.16rem);
+  color: #edfaff;
+  line-height: 1.62;
+  margin: 0 0 22px;
+  max-width: 38ch;
+}
+.booking-intro .booking-call {
+  color: var(--clinic-ink);
+  border-radius: 28px;
+  border: 1px solid #ffffff85;
+  padding: 11px 18px;
+  background: white;
+  font-size: .96rem;
+  gap: 10px;
+}
+.booking-intro .booking-call:hover { background: #e8faff; text-decoration: none; }
+.booking-form {
+  padding: clamp(28px, 3vw, 44px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  gap: 21px;
+}
+.booking-form fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.booking-form legend, .booking-fields label, .booking-date > label {
+  display: block;
+  font-size: 1.03rem;
+  line-height: 1.4;
+  font-weight: 700;
+  float: none;
+  margin: 0 0 9px;
+  color: var(--clinic-ink);
+}
+.booking-doctors { position: relative; }
+.booking-form .booking-profiles {
+  position: absolute;
+  right: 0;
+  top: -32px;
+  font-size: .89rem;
+}
+.booking-choices, .booking-fields, .booking-times {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.booking-specialist {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  cursor: pointer;
+}
+.booking-specialist input, .booking-unsure input, .booking-consent input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--book-accent);
+  cursor: pointer;
+  flex: none;
+}
+.booking-specialist input { position: absolute; top: 13px; right: 12px; }
+.booking-specialist > span {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 14px 34px 14px 13px;
+  border-radius: 14px;
+  border: 1px solid var(--book-line);
+}
+.booking-specialist img {
+  width: clamp(46px, 4vw, 58px);
+  height: clamp(46px, 4vw, 58px);
+  object-fit: cover;
+  object-position: top;
+  background: #dcf3fb;
+  border-radius: 50%;
+}
+.booking-specialist + .booking-specialist img { background: #ffe7f2; }
+.booking-specialist strong { display: block; font-size: 1rem; line-height: 1.28; }
+.booking-specialist small { display: block; margin-top: 4px; font-size: .84rem; color: #495f74; line-height: 1.35; }
+.booking-form .booking-unsure, .booking-form .booking-consent {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #38566e;
+  cursor: pointer;
+  font-size: .91rem;
+  line-height: 1.45;
+}
+.booking-form .booking-unsure { width: fit-content; padding: 12px 0 0; }
+.booking-date > div { display: grid; grid-template-columns: 1fr auto auto; gap: 10px; }
+.booking-form :is(.booking-fields,.booking-date) input, .booking-times span, .booking-date button {
+  border: 1px solid var(--book-line);
+  border-radius: 11px;
+  min-height: 46px;
+  font-size: 1rem;
+  color: var(--clinic-ink);
+  background: white;
+  padding: 10px 14px;
+}
+.booking-form :is(.booking-fields,.booking-date) input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  line-height: 1.4;
+  font-weight: 400;
+}
+.booking-fields label { margin: 0; }
+.booking-fields span { display: block; position: relative; margin-top: 9px; }
+.booking-fields span svg {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  left: 14px;
+  pointer-events: none;
+  color: var(--book-accent);
+}
+.booking-form .booking-fields input { padding-left: 42px; }
+.booking-times { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 10px; }
+.booking-times label { position: relative; }
+.booking-times input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
+.booking-times span, .booking-date button {
+  font-weight: 600;
+  color: var(--book-accent);
+  font-size: .91rem;
+}
+.booking-times span { display: flex; align-items: center; justify-content: center; gap: 7px; padding-inline: 4px; }
+.booking-times svg { font-size: 1.08rem; }
+.booking-times input:hover + span, .booking-specialist:hover > span, .booking-date button:hover {
+  border-color: var(--book-accent);
+}
+.booking-form input:checked + span, .booking-date button[aria-pressed=true] {
+  border-color: var(--book-accent);
+  background: #ebf8fc;
+  color: var(--book-accent);
+  box-shadow: inset 0 0 0 .5px var(--book-accent);
+}
+.booking-form :is(input,button):focus-visible, .booking-times input:focus-visible + span {
+  outline: 3px solid #168abb;
+  outline-offset: 2px;
+}
+.booking-form .booking-consent { align-items: flex-start; }
+.booking-consent input { margin-top: 1px; }
+.booking-submit {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  border: none;
+  background: var(--clinic-pink);
+  color: white;
+  min-height: 54px;
+  padding: 13px;
+  border-radius: 13px;
+  font-weight: 700;
+  font-size: 1.04rem;
+  box-shadow: 0 6px 16px #ba216a20;
+}
+.booking-submit:hover { background: #991952; }
+.booking-submit svg { font-size: 1.28rem; }
+.booking-form p { margin: -9px 0 0; color: #49647a; font-size: .87rem; text-align: center; line-height: 1.55; }
+.booking-form [role=alert] { color: #b21743; font-weight: 700; }
+.booking-info {
+  margin-top: 40px;
+  grid-template-columns: 1fr 1.2fr 1fr;
+  gap: clamp(20px, 3vw, 42px);
+}
+.booking-info > div { display: flex; gap: 14px; }
+.booking-info > div > svg {
+  color: var(--book-accent);
+  width: 46px;
+  height: 46px;
+  padding: 12px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 4px 14px #0842550d;
+  flex: none;
+}
+.booking-info h2 { font-size: 1.08rem; font-weight: 700; color: var(--clinic-ink); margin: 2px 0 7px; }
+.booking-info p, .booking-info a { font-size: .94rem; margin: 0; line-height: 1.6; }
+.booking-info p { color: #415e75; }
+.booking-info a { margin-top: 7px; }
+@media (min-width: 981px) and (max-width: 1160px) {
+  .booking-layout { grid-template-columns: 37fr 63fr; }
+  .booking-intro { padding-inline: 26px; }
+  .booking-specialist > span { padding-left: 9px; gap: 8px; }
+  .booking-intro h1 { font-size: 3.6vw; }
+  .booking-times span { gap: 4px; font-size: .86rem; }
+}
+@media (max-width: 980px) {
+  .booking-layout, .booking-info { grid-template-columns: minmax(0,1fr); max-width: 720px; }
+  .booking-intro { padding: 28px; }
+  .booking-intro img { height: 100%; width: 57%; mask-image: linear-gradient(90deg, transparent 8%, #0003 32%, #000 74%); }
+  .booking-intro h1 { font-size: clamp(1.85rem,4.4vw,2.2rem); margin: 12px 0; }
+  .booking-intro h1 span { display: inline; }
+  .booking-intro p { max-width: 55%; margin-bottom: 14px; }
+  .booking-intro .booking-call { font-size: .9rem; padding: 8px 14px; }
+  .booking-info { margin-top: 28px; }
+  .booking-info a { padding-block: 6px; }
+}
+@media (max-width: 680px) {
+  .booking-page { padding: 18px 3.5% 30px; }
+  .booking-layout { border-radius: 20px; }
+  .booking-intro { padding: 22px 18px; }
+  .booking-intro img { width: 100%; opacity: .15; }
+  .booking-intro h1 { font-size: clamp(1.45rem, 6.8vw, 2rem); margin: 10px 0; }
+  .booking-intro p { font-size: .94rem; max-width: 100%; line-height: 1.5; margin-bottom: 9px; }
+  .booking-intro .booking-location { font-size: .86rem; }
+  .booking-intro .booking-call { color: white; border: none; background: none; padding: 7px 0; }
+  .booking-form { padding: 24px 17px; gap: 19px; }
+  .booking-choices, .booking-fields { grid-template-columns: 1fr; gap: 10px; }
+  .booking-specialist > span { padding: 10px 36px 10px 10px; }
+  .booking-specialist input { top: calc(50% - 9px); }
+  .booking-specialist strong { font-size: .95rem; }
+  .booking-specialist small { font-size: .82rem; }
+  .booking-times { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .booking-date > div { grid-template-columns: repeat(2,1fr); gap: 8px; }
+  .booking-date input { grid-column: span 2; }
+  .booking-form legend, .booking-fields label, .booking-date > label { font-size: .96rem; }
+  .booking-form .booking-profiles { top: -30px; gap: 2px; font-size: .8rem; }
+  .booking-form .booking-consent, .booking-form .booking-unsure { font-size: .87rem; }
+  .booking-submit { font-size: .94rem; gap: 7px; padding: 10px 6px; }
+  .booking-form p { font-size: .83rem; }
+}
+@media (max-width: 370px) {
+  .booking-form .booking-profiles { position: static; margin-bottom: 12px; }
+  .booking-submit { font-size: .86rem; }
+}

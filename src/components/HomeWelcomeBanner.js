@@ -1,44 +1,28 @@
-import React, { useEffect } from "react";
-import { useNavigate } from "react-router-dom"; // 🧭 Import navigation
-import AOS from "aos";
-import "aos/dist/aos.css";
-import aboutLogo from "../assets/SPIcon1.png"; // ✅ Should be a transparent PNG
+import React from "react";
+import { Link } from "react-router-dom";
+import { FiArrowRight, FiMapPin } from "react-icons/fi";
+import reception from "../assets/responsive/clinic-reception.webp";
 import "./HomeWelcomeBanner.css";
 
-const HomeWelcomeBanner = () => {
-  const navigate = useNavigate(); // 🧭 Initialize useNavigate
-
-  useEffect(() => {
-    AOS.init({ duration: 1000, once: true });
-  }, []);
-
-  const handleAppointmentClick = () => {
-    navigate("/appointment"); // 🧭 Navigate on click
-  };
-
+export default function HomeWelcomeBanner() {
   return (
-    <section className="home-banner-section" data-aos="fade-up">
-      <div className="home-banner-text">
-        <h1>
-          Care with <span>Devotion</span>
-        </h1>
-        <p>
-        Patients choose Dr. Manoj Karthik S and Dr. Anitha A Manoj for their exceptional blend of clinical expertise, compassionate care, and unwavering dedication to patient well-being. With over 38 years of combined experience, they offer advanced surgical and medical solutions tailored to individual needs. Dr. Manoj is renowned for his precision in laparoscopic and general surgery, while Dr. Anitha is trusted for her personalized approach to women’s health and fertility care. Together, they provide holistic, ethical, and patient-centered treatment—ensuring comfort, clarity, and confidence at every step of the healthcare journey. Their reputation is built on trust, results, and genuine care.
-        </p>
-        <button
-          className="appointment-btn"
-          data-aos="zoom-in"
-          data-aos-delay="300"
-          onClick={handleAppointmentClick}
-        >
-          Appointment
-        </button>
-      </div>
-      <div className="home-banner-image" data-aos="fade-left" data-aos-delay="500">
-        <img src={aboutLogo} alt="Welcome" className="home-logo-shadow" />
+    <section id="exceptional-care" className="care-story clinic-block">
+      <div className="clinic-wrap">
+        <div className="care-frame">
+          <img src={reception} loading="lazy" alt="Reception at Sukam Clinic" />
+          <div><strong>38+</strong> years of combined experience</div>
+        </div>
+        <div>
+          <span className="clinic-eyebrow"><FiMapPin /> Katriguppe, Bengaluru</span>
+          <h2 className="clinic-title">Care with <span>Devotion</span></h2>
+          <p className="clinic-copy">At Sukam Clinic, your visit starts with a conversation. Tell us what’s worrying you, ask questions and take time to understand your options.</p>
+          <p className="clinic-copy">Dr. Manoj Karthik S leads our surgical care. Dr. Anitha A Manoj works with women and families on gynaecological concerns, pregnancy and fertility.</p>
+          <div className="clinic-actions">
+            <Link className="clinic-action" to="/about">About our clinic <FiArrowRight /></Link>
+            <Link className="clinic-link" to="/book-appointment">Book a visit <FiArrowRight /></Link>
+          </div>
+        </div>
       </div>
     </section>
   );
-};
-
-export default HomeWelcomeBanner;
+}

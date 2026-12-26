@@ -1,152 +1,91 @@
-import React, { useEffect } from "react";
-import { useParams, useNavigate } from "react-router-dom";
-import "./DoctorProfile.css";
+import React from "react";
+import { Link, useParams } from "react-router-dom";
+import {
+  FiArrowLeft, FiArrowRight, FiArrowUpRight, FiAward, FiCalendar, FiCheck,
+  FiChevronRight, FiMessageCircle, FiPhone,
+} from "react-icons/fi";
+import { FaWhatsapp } from "react-icons/fa";
+import { doctors, appointmentPath } from "../data/doctors";
 import KarthikTestimonials from "../components/KarthikTestimonials";
 import AnithaTestimonials from "../components/AnithaTestimonials";
-import { FaWhatsapp, FaPhoneAlt } from "react-icons/fa";
+import "./DoctorProfile.css";
 
-import manoj from "../assets/profile2.png";
-import anitha from "../assets/profile1.png";
-
-const doctors = {
-  "dr-manoj-karthik": {
-    name: "Prof. Dr. Manoj Karthik S",
-    qualification: "MBBS, MS (Gen Surg), FMAS, PGDHE",
-    designation: ["Senior Consultant Surgeon"],
-    experience: "22+ Years of Experience",
-    regNumber: "674933",
-    languages: ["English", "Kannada", "Hindi", "Tamil"],
-    image: manoj,
-    appointmentLink: "https://www.eka.care/doctor/dr-manoj-karthik-general-surgeon-bengaluru/calendar?cid=674933ac16f48e001dd639b6",
-    phoneNumber: "+919108108980",
-    whatsappNumber: "919108108980",
-    about: `Dr. Manoj Karthik S brings over two decades of surgical expertise, specializing in both laparoscopic and open procedures. Renowned for his precision, ethical practice, and patient-centered approach, he has successfully performed thousands of surgeries with a focus on safety and faster recovery.`,
-    expertise: [
-      "Laparoscopic surgeries (gallbladder, appendix, hernia)",
-      "Anorectal procedures (piles, fissure, fistula)",
-      "Thyroid and breast surgeries",
-      "Gastrointestinal surgeries",
-      "Surgical emergencies"
-    ],
-    conditions: [
-      "Gallstones, appendicitis, hernias, hemorrhoids, fissures, fistulas, thyroid nodules, breast lumps and many more — Dr. Manoj is known for clear communication, precision surgery, and patient trust."
-    ]
-  },
-  "dr-anitha-a-manoj": {
-    name: "Dr. Anitha A Manoj",
-    qualification: "MBBS, MS (OBG), FMAS & FRM",
-    designation: ['Senior Consultant Obstetrician,', 'Gynaecologist, and Fertility Specialist'],
-    experience: "16+ Years of Experience",
-    regNumber: "69779",
-    languages: ["Kannada", "English", "Hindi", "Tamil", "Telugu"],
-    image: anitha,
-    appointmentLink: "#",
-    phoneNumber: "+919108108980",
-    whatsappNumber: "919108108980",
-    about: `Dr. Anitha A Manoj is a highly regarded specialist in women’s health, with over 16 years of experience in obstetrics, gynecology, and fertility care. Her practice is rooted in empathy, clinical excellence, and a deep commitment to supporting women through every phase of life—from adolescence to motherhood and beyond.`,
-    expertise: [
-      "Infertility evaluation and treatment",
-      "High-risk pregnancy care",
-      "PCOS, fibroids, and endometriosis",
-      "Menstrual and hormonal disorders",
-      "Laparoscopic gynecologic surgeries"
-    ],
-    conditions: [
-      "Infertility, PCOS, fibroids, endometriosis, irregular menstruation, pregnancy complications, and menopausal concerns—Dr. Anitha offers holistic, personalized care tailored to every stage of a woman’s life."
-    ]
-  }
-};
-
-const DoctorProfile = () => {
+export default function DoctorProfile() {
   const { doctorId } = useParams();
-  const navigate = useNavigate();
-  const doctor = doctors[doctorId];
-
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
-
-  if (!doctor) return <h2>Doctor not found</h2>;
-
-  const backgroundClass =
-    doctorId === "dr-manoj-karthik" ? "bg-light-blue" :
-    doctorId === "dr-anitha-a-manoj" ? "bg-light-pink" :
-    "";
+  const doctor = doctors.find(item => item.id === doctorId);
+  if (!doctor) {
+    return <div className="profile-missing"><h1>Doctor not found</h1><Link to="/appointment">View all doctors</Link></div>;
+  }
+  const treatments = doctor.specialties.flatMap(item => Object.values(item.groups).flat());
+  const topics = doctor.topics.map(link => treatments.find(item => item.link === link));
 
   return (
-          <div className={`doctor-profile ${backgroundClass}`}>
-        <div className="go-back-container">
-          <button onClick={() => navigate(-1)} className="go-back-button">← Go Back</button>
-        </div>
-
-        <div className="profile-header">
-          <img src={doctor.image} alt={doctor.name} className="profile-image" />
-          <h2>{doctor.name}</h2>
-
-          <div className="badge">{doctor.qualification}</div>
-          <div className="designation">{doctor.designation.map((des,i)=>
-            <span className="badge" key={i}>{des}</span>)}
+    <div className={"profile-page " + doctor.id}>
+      <div className="profile-hero">
+        <div className="profile-width">
+          <div className="profile-copy">
+            <Link className="profile-back" to="/appointment"><FiArrowLeft /> All doctors</Link>
+            <h1>{doctor.name}</h1>
+            <p className="profile-role">{doctor.role}</p>
+            <p className="profile-degree">{doctor.qualification}</p>
+            <div className="profile-facts">
+              <span><FiAward /> {doctor.years} years of experience</span>
+              <span><FiMessageCircle /> {doctor.languages.join(", ")}</span>
+            </div>
+            <div className="profile-actions">
+              <Link className="profile-book" to={appointmentPath(doctor.id)}>
+                <FiCalendar /> Book an appointment
+              </Link>
+              <a href="tel:+919108108980"><FiPhone /> Call</a>
+              <a href="https://wa.me/919108108980" target="_blank" rel="noopener noreferrer">
+                <FaWhatsapp /> WhatsApp
+              </a>
+            </div>
+            {doctor.calendar && (
+              <a className="profile-calendar" href={doctor.calendar} target="_blank" rel="noopener noreferrer">
+                Check available slots on Eka Care <FiArrowUpRight />
+              </a>
+            )}
           </div>
-          <div className="badge">{doctor.experience}</div>
-          <div className="languages">
-            <strong>Languages Known:</strong>
-            {doctor.languages.map((lang, i) => (
-              <span className="badge" key={i}>{lang}</span>
-            ))}
-          </div>
-
-          <div className="doctor-actions">
-            <a href={`tel:${doctor.phoneNumber}`} className="btn-call">
-              <FaPhoneAlt style={{ marginRight: '8px' }} /> Call
-            </a>
-            <a
-              href={`https://wa.me/${doctor.whatsappNumber}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-whatsapp"
-            >
-              <FaWhatsapp style={{ marginRight: '8px' }} /> WhatsApp
-            </a>
-            <a
-              href={doctor.appointmentLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-book"
-            >
-              🗓️ Book an Appointments
-            </a>
-          </div>
-        </div>
-
-        <div className="about-doctor">
-          <h3><strong>About {doctor.name}</strong></h3>
-          <p className="about-intro">{doctor.about}</p>
-
-          <div className="expertise-section">
-            <h4>Areas of Expertise</h4>
-            <ul className="expertise-list-profile">
-              {doctor.expertise.map((item, index) => (
-                <li key={index}><span>🩺</span> {item}</li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="expertise-section">
-            <h4>📋 Common Conditions Managed</h4>
-            <ul className="expertise-list-profile">
-              {doctor.conditions.map((condition, index) => (
-                <li key={index}><i className="fas fa-angle-right"></i> {condition}</li>
-              ))}
-            </ul>
-          </div>
-        </div>
-
-        <div className="testimonials-section-profile">
-          {doctorId === "dr-manoj-karthik" && <KarthikTestimonials />}
-          {doctorId === "dr-anitha-a-manoj" && <AnithaTestimonials />}
+          <picture className="profile-portrait">
+            <source media="(max-width: 760px)" srcSet={doctor.headshot} />
+            <img src={doctor.portrait} alt={doctor.name} fetchPriority="high" />
+          </picture>
         </div>
       </div>
-
+      <div className="profile-width">
+        <div className="profile-overview">
+          <section>
+            <h2>About {doctor.shortName}</h2>
+            <p>{doctor.about}</p>
+            <div className="profile-specialties">
+              {doctor.specialties.map(item => (
+                <Link key={item.link} to={item.link}>{item.title} <FiArrowRight /></Link>
+              ))}
+            </div>
+          </section>
+          <section>
+            <h2>Areas of expertise</h2>
+            <ul>
+              {doctor.expertise.map(text => (
+                <li key={text}><FiCheck aria-hidden="true" /> {text}</li>
+              ))}
+            </ul>
+          </section>
+        </div>
+        <section className="profile-topics">
+          <h2>Conditions & treatments</h2>
+          <div>
+            {topics.map(item => (
+              <Link key={item.link} to={item.link}>
+                <img loading="lazy" src={item.img} width="48" height="48" alt="" />
+                {item.title}<FiChevronRight />
+              </Link>
+            ))}
+          </div>
+        </section>
+        {doctor.id === "dr-manoj-karthik" ? <KarthikTestimonials /> : <AnithaTestimonials />}
+      </div>
+    </div>
   );
-};
-export default DoctorProfile;
+}
