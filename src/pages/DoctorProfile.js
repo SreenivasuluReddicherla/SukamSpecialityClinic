@@ -1,7 +1,7 @@
 import React from "react";
 import { Link, useParams } from "react-router-dom";
 import {
-  FiArrowLeft, FiArrowRight, FiArrowUpRight, FiAward, FiCalendar, FiCheck,
+  FiArrowLeft, FiArrowRight, FiAward, FiCalendar, FiCheck,
   FiChevronRight, FiMessageCircle, FiPhone,
 } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
@@ -41,11 +41,6 @@ export default function DoctorProfile() {
                 <FaWhatsapp /> WhatsApp
               </a>
             </div>
-            {doctor.calendar && (
-              <a className="profile-calendar" href={doctor.calendar} target="_blank" rel="noopener noreferrer">
-                Check available slots on Eka Care <FiArrowUpRight />
-              </a>
-            )}
           </div>
           <picture className="profile-portrait">
             <source media="(max-width: 760px)" srcSet={doctor.headshot} />
@@ -60,7 +55,7 @@ export default function DoctorProfile() {
             <p>{doctor.about}</p>
             <div className="profile-specialties">
               {doctor.specialties.map(item => (
-                <Link key={item.link} to={item.link}>{item.title} <FiArrowRight /></Link>
+                <Link className={item.titleClass} key={item.link} to={item.link}>{item.title} <FiArrowRight /></Link>
               ))}
             </div>
           </section>

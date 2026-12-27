@@ -1,5 +1,7 @@
 .specialty-page.reproductive-medicine {
-  --specialty-accent: #7c337f;
-  --specialty-wash: #f7effa;
-  --specialty-line: #e0cbe9;
+  --specialty-accent: var(--clinic-purple);
+  --specialty-wash: var(--clinic-lilac);
+  --specialty-line: #dfd1f3;
 }
+.contact-services .clinic-link.reproductive-medicine,
+.profile-specialties a.reproductive-medicine { color: var(--clinic-purple); }

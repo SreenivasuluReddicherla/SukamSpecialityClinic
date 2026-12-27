@@ -31,7 +31,7 @@ export default function AboutUs() {
             <span className="clinic-eyebrow"><FiMapPin /> Katriguppe, Bengaluru</span>
             <h1 className="clinic-title">About Sukam Clinic</h1>
             <p className="clinic-copy">Sukam Speciality and Fertility Clinic brings general surgery, women’s health and fertility care together in one neighbourhood clinic.</p>
-            <p className="clinic-copy">Our founders, Dr. Manoj Karthik S and Dr. Anitha A Manoj, bring more than 38 years of combined experience to their work with families in Bengaluru.</p>
+            <p className="clinic-copy">Our founders, Dr. Manoj Karthik S and Dr. Anitha A Manoj, bring more than 40+ years of combined experience to their work with families in Bengaluru.</p>
             <div className="clinic-actions">
               <Link className="clinic-action" to="/book-appointment"><FiCalendar /> Book a visit</Link>
               <Link className="clinic-link" to="/services">Our services <FiArrowRight /></Link>

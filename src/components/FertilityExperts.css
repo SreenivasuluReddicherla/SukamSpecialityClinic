@@ -25,6 +25,10 @@
   padding: 10px 16px;
   border-radius: 26px;
 }
+.consultant-filters button.reproductive-medicine {
+  --clinic-link: var(--clinic-purple);
+  border-color: #d4bfea;
+}
 .consultant-filters button[aria-pressed="true"], .consultant-filters button:hover {
   background: var(--clinic-link);
   border-color: var(--clinic-link);
@@ -130,7 +134,7 @@
   justify-content: space-between;
   gap: 8px;
   margin: 0 var(--card-pad);
-  padding-top: 18px;
+  padding-block: 18px;
 }
 .consultant-links a {
   display: inline-flex;
@@ -147,12 +151,7 @@
   color: white;
 }
 .consultant-links .consultant-book:hover { filter: brightness(.87); }
-.consultant-links a:first-child:hover, .consultant-card .consultant-calendar:hover { text-decoration: underline; }
-.consultant-card .consultant-calendar {
-  text-align: right;
-  margin: 12px var(--card-pad) 20px;
-  font-size: .82rem;
-}
+.consultant-links a:first-child:hover { text-decoration: underline; }
 @media (max-width: 990px) {
   .consultant-grid { max-width: 620px; grid-template-columns: minmax(0, 1fr); }
 }
@@ -164,11 +163,9 @@
   .consultant-cover span { font-size: .75rem; }
   .consultant-links a { font-size: .84rem; gap: 5px; }
   .consultant-links .consultant-book { padding-inline: 12px; }
-  .consultant-card .consultant-calendar { font-size: .77rem; }
   .consultant-filters button { font-size: .8rem; padding: 9px 12px; }
 }
 @media (max-width: 375px) {
   .consultant-links { flex-direction: column-reverse; gap: 2px; }
   .consultant-links a { justify-content: center; width: 100%; }
-  .consultant-card .consultant-calendar { text-align: center; margin-top: 2px; }
 }

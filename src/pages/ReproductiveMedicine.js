@@ -1,5 +1,6 @@
 import React from "react";
 import { reproductiveMedicine } from "../data/specialties";
+import { anithaExperience } from "../data/doctors";
 import SpecialtyPage from "./SpecialtyPage";
 import "./ReproductiveMedicine.css";
 
@@ -8,7 +9,7 @@ const department = {
   introduction: "Explore fertility assessments, treatment options and family planning with Dr. Anitha A Manoj.",
   about: "At Sukam Speciality and Fertility Clinic, our Fertility Care team provides empathetic, science-driven solutions to help couples on their parenthood journey. We offer personalized, evidence-based reproductive treatments with high success rates.",
   expertise: [
-    "16+ Years of Surgical Experience",
+    anithaExperience + " Years of Experience",
     "Infertility evaluation and treatment",
     "High-risk pregnancy care",
     "PCOS, fibroids, and endometriosis",

@@ -7,6 +7,7 @@ import surgery from "../assets/web/web2.webp";
 import womensHealth from "../assets/web/web3.webp";
 import abdomen from "../assets/web/web4.jpg";
 import delivery from "../assets/web/web5.jpg";
+import { anithaExperience } from "../data/doctors";
 import "./CarouselComponent.css";
 
 const slides = [
@@ -14,8 +15,18 @@ const slides = [
   [surgery, "Prof. Dr. Manoj Karthik S and his areas of surgical expertise", "dr-manoj-karthik"],
   [womensHealth, "Dr. Anitha A Manoj and her areas of expertise in fertility and maternity care", "dr-anitha-a-manoj"],
   [abdomen, "Common causes of abdominal pain with Prof. Dr. Manoj Karthik S", "dr-manoj-karthik"],
-  [delivery, "Preparing for a normal delivery with Dr. Anitha A Manoj", "dr-anitha-a-manoj"],
+  [delivery, "Preparing for a normal delivery with Dr. Anitha A Manoj, " + anithaExperience + " years of experience", "dr-anitha-a-manoj"],
 ];
+
+function BannerImage({ index }) {
+  const [src, alt] = slides[index];
+  return (
+    <span className="clinic-slide">
+      <img src={src} alt={alt} fetchPriority={index === 0 ? "high" : "low"} />
+      {src === delivery && <span className="delivery-experience" aria-hidden="true">{anithaExperience}</span>}
+    </span>
+  );
+}
 
 export default function CarouselComponent() {
   const viewer = useRef(null);
@@ -32,7 +43,7 @@ export default function CarouselComponent() {
             <Link to={doctor ? "/book-appointment?doctor=" + doctor : "/book-appointment"}
               tabIndex={index === i ? 0 : -1} onFocus={() => setPaused(true)}
               aria-label={"Book an appointment — " + alt}>
-              <img src={src} alt={alt} fetchPriority={i === 0 ? "high" : "low"} />
+              <BannerImage index={i} />
             </Link>
           </Carousel.Item>
         ))}
@@ -59,7 +70,7 @@ export default function CarouselComponent() {
           <button aria-label="Close enlarged slide" onClick={() => viewer.current.close()}><FiX /></button>
         </div>
         <div className="banner-scroll">
-          <img src={slides[index][0]} alt={slides[index][1]} />
+          <BannerImage index={index} />
         </div>
       </dialog>
     </section>

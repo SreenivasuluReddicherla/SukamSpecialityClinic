@@ -1,3 +1,4 @@
+import { anithaExperience } from "../data/doctors";
 import React from 'react';
 import { Link } from "react-router-dom";
 import './ObstetricsGynaecology.css';
@@ -160,7 +161,7 @@ const ObstetricsGynaecology = () => {
                 <p className="qualification-anitha">MBBS, MS (OBG), FMAS, FRM</p>
                 <p className="designation-anitha">Senior Consultant Obstetrician & Gynecologist | Fertility Specialist</p>
                 <ul className="expertise-list">
-                    <li className= "year-of-epxerience"><span >👨‍⚕️</span> 16+ Years of Experience</li>
+                    <li className= "year-of-epxerience"><span >👨‍⚕️</span> {anithaExperience} Years of Experience</li>
                     <li><span>🧬</span> Infertility evaluation and treatment</li>
                     <li><span>🤰</span> High-risk pregnancy care</li>
                     <li><span>🧫</span> Uterine and Ovarian disorders</li>

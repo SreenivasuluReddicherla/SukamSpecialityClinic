@@ -10,7 +10,7 @@ export default function HomeWelcomeBanner() {
       <div className="clinic-wrap">
         <div className="care-frame">
           <img src={reception} loading="lazy" alt="Reception at Sukam Clinic" />
-          <div><strong>38+</strong> years of combined experience</div>
+          <div><strong>40+</strong> years of combined experience</div>
         </div>
         <div>
           <span className="clinic-eyebrow"><FiMapPin /> Katriguppe, Bengaluru</span>

@@ -21,7 +21,7 @@ export default function SpecialtiesMenu({ closeMenus, pathname }) {
           const open = searching || expanded === link;
           const listId = "treatments-" + titleClass;
           return (
-            <div key={link} className="specialties-column" data-open={open}>
+            <div key={link} className={"specialties-column " + titleClass} data-open={open}>
               <div className="specialties-heading">
                 <Link to={link} onClick={closeMenus}>
                   {title} <span aria-hidden="true">{items.length}</span><FiArrowRight aria-hidden="true" />

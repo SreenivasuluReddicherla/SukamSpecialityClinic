@@ -15,8 +15,8 @@ const CLINIC_DETAILS = {
   secondaryPhone: "+91 91081 08980",
   secondaryPhoneLink: "+919108108980",
 
-  landline: "080 2673 1314",
-  landlineLink: "08026731314",
+  landline: "080 29908988",
+  landlineLink: "08029908988",
 
   whatsapp: "919108108980",
 
@@ -197,7 +197,7 @@ export default function Contact() {
       </section>
       <nav className="contact-services" aria-label="Clinic specialties">
         {specialties.map(item => (
-          <Link className="clinic-link" key={item.link} to={item.link}>
+          <Link className={"clinic-link " + item.titleClass} key={item.link} to={item.link}>
             {item.title} <FiArrowRight />
           </Link>
         ))}

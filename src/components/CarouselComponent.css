@@ -1,5 +1,25 @@
 .clinic-banners { margin: 0; }
-.clinic-banners .carousel-item img { display: block; width: 100%; height: auto; }
+.clinic-slide {
+  display: block;
+  position: relative;
+  width: 100%;
+  container-type: inline-size;
+}
+.clinic-slide img { display: block; width: 100%; height: auto; }
+/* The original delivery slide prints the experience number at (3815, 1314) in a 4817 × 1587 image. */
+.delivery-experience {
+  position: absolute;
+  left: 78.18%;
+  top: 80.95%;
+  width: 2.04%;
+  height: 3.64%;
+  display: grid;
+  place-items: center;
+  background: #f9efe5;
+  color: #191919;
+  font: 700 1.2cqw/1 Arial, sans-serif;
+  letter-spacing: -.055em;
+}
 .clinic-banners .carousel-item > a {
   display: grid;
   align-items: center;
@@ -62,7 +82,7 @@
   font-size: 22px;
 }
 .banner-scroll { overflow-x: auto; }
-.banner-scroll img { display: block; max-width: none; height: auto; width: max(100%, min(1350px, 172dvh)); }
+.banner-scroll .clinic-slide { width: max(100%, min(1350px, 172dvh)); }
 @media (max-width: 900px) {
   .banner-controls .banner-expand { display: grid; }
   .banner-controls { gap: 1px; }

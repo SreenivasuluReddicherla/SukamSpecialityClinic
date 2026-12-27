@@ -1,3 +1,4 @@
+import { anithaExperience } from "../data/doctors";
 import React from "react";
 import "./PregnancyTreatment.css";
 import img1 from '../assets/1.jpg';
@@ -71,7 +72,7 @@ const FertilityIssues = () => {
                 MBBS, MS, FMAS & FRM<br />
                 Obstetrician & Gynaecologist, Fertility Specialist
               </p>
-              <p className="doctor-experience"><strong>16+ Years of Experience</strong></p>
+              <p className="doctor-experience"><strong>{anithaExperience} Years of Experience</strong></p>
               <Link to="/doctor-profile/dr-anitha-a-manoj" className="consult-button">
         Consult Now
       </Link>

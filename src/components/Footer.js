@@ -69,7 +69,7 @@ const Footer = () => {
 
       <div className="footer-social">
         <a
-          href="https://www.facebook.com/sukamspeciality/"
+          href="https://www.facebook.com/share/1AaTTbhucz/"
           aria-label="Facebook"
           className="social-icon facebook"
           target="_blank"

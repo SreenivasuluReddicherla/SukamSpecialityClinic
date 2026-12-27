@@ -6,6 +6,9 @@ import manojAvatar from "../assets/responsive/manoj-karthik-avatar.webp";
 import anithaAvatar from "../assets/responsive/anitha-manoj-avatar.webp";
 import { generalSurgery, obstetrics, reproductiveMedicine } from "./specialties";
 
+export const anithaExperience = "19+";
+const languages = ["English", "Kannada", "Tamil", "Telugu", "Hindi"];
+
 export const doctors = [
   {
     id: generalSurgery.doctorId,
@@ -15,7 +18,7 @@ export const doctors = [
     focus: "General, laparoscopic and endoscopic surgery",
     qualification: "MBBS, MS (Gen Surg), FMAS, PGDHE",
     years: "22+",
-    languages: ["English", "Kannada", "Hindi", "Tamil"],
+    languages,
     portrait: manoj,
     headshot: manojHeadshot,
     avatar: manojAvatar,
@@ -38,8 +41,8 @@ export const doctors = [
     role: "Senior Consultant Obstetrician & Gynaecologist",
     focus: "Fertility, high-risk pregnancy and women’s health",
     qualification: "MBBS, MS (OBG), FMAS, FRM",
-    years: "16+",
-    languages: ["Kannada", "English", "Hindi", "Tamil", "Telugu"],
+    years: anithaExperience,
+    languages,
     portrait: anitha,
     headshot: anithaHeadshot,
     avatar: anithaAvatar,

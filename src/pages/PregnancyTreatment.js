@@ -1,3 +1,4 @@
+import { anithaExperience } from "../data/doctors";
 import React, { useState } from "react";
 import "./PregnancyTreatment.css";
 import img1 from '../assets/1.jpg';
@@ -100,7 +101,7 @@ const PregnancyTreatment = () => {
                 MBBS, MS, FMAS & FRM<br />
                 Obstetrician & Gynaecologist, Fertility Specialist
               </p>
-              <p className="doctor-experience"><strong>16+ Years of Experience</strong></p>
+              <p className="doctor-experience"><strong>{anithaExperience} Years of Experience</strong></p>
               
               {/* Add this button */}
               <Link to="/doctor-profile/dr-anitha-a-manoj" className="consult-button">
@@ -190,7 +191,7 @@ const PregnancyTreatment = () => {
         MBBS, MS, FMAS & FRM<br />
         Obstetrician & Gynaecologist, Fertility Specialist
       </p>
-      <p className="doctor-experience"><strong>16+ Years of Experience</strong></p>
+      <p className="doctor-experience"><strong>{anithaExperience} Years of Experience</strong></p>
       
       {/* Add this button */}
       <Link to="/doctor-profile/dr-anitha-a-manoj" className="consult-button">

@@ -159,3 +159,17 @@
   .specialties-tools span { display: inline; }
   .specialties-menu .specialties-heading a svg { display: none; }
 }
+
+.specialties-column.reproductive-medicine {
+  --clinic-link: var(--clinic-purple);
+  --clinic-ink: var(--clinic-purple);
+}
+.reproductive-medicine .specialties-heading {
+  background: var(--clinic-lilac);
+  border-color: #e2d6f4;
+}
+.reproductive-medicine .specialties-heading a span { background: #e6d9f8; }
+.specialties-menu .reproductive-medicine .specialties-list a:is(:hover, :focus-visible, [aria-current]) {
+  color: var(--clinic-purple);
+  background: var(--clinic-lilac);
+}

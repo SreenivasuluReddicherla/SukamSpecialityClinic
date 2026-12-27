@@ -18,13 +18,22 @@
   display: flex;
   flex-direction: column;
 }
-.service-panel:nth-child(2) {
+.service-panel.obstetrics-gynaecology {
   --service-color: var(--clinic-pink);
   --service-bg: #ffe7f2;
 }
-.service-panel:nth-child(3) {
-  --service-color: #006e70;
-  --service-bg: #def6f3;
+.service-panel.reproductive-medicine {
+  --service-color: var(--clinic-purple);
+  --service-bg: var(--clinic-lilac);
+  border-color: #dfd1f3;
+}
+.service-panel.reproductive-medicine .service-main h3,
+.service-panel.reproductive-medicine .service-index a {
+  color: var(--service-color);
+}
+.service-panel.reproductive-medicine .service-doctor,
+.service-panel.reproductive-medicine .service-index a {
+  border-color: #e8ddf7;
 }
 .service-main { display: block; text-decoration: none; flex: 1; }
 .service-main > div { overflow: hidden; aspect-ratio: 1.88; }

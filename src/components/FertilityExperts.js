@@ -28,15 +28,6 @@ export function DoctorCards({ filter }) {
               <FiCalendar /> Book appointment
             </Link>
           </div>
-          {doctor.calendar ? (
-            <a className="consultant-calendar" href={doctor.calendar} target="_blank" rel="noopener noreferrer">
-              Check available slots on Eka Care
-            </a>
-          ) : (
-            <a className="consultant-calendar" href="https://wa.me/919108108980" target="_blank" rel="noopener noreferrer">
-              Ask about availability on WhatsApp
-            </a>
-          )}
         </article>
       ))}
     </div>
@@ -50,7 +41,7 @@ export default function FertilityExperts() {
       <h2>Meet our doctors</h2>
       <div className="consultant-filters" role="group" aria-label="Filter doctors by specialty">
         {[null, ...specialties].map(specialty => (
-          <button key={specialty?.title || "All"} aria-pressed={filter === specialty}
+          <button key={specialty?.title || "All"} className={specialty?.titleClass} aria-pressed={filter === specialty}
             onClick={() => setFilter(specialty)}>
             {specialty?.title || "All"}
           </button>

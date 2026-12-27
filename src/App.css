@@ -7,6 +7,8 @@
   --clinic-ink: #09385d;
   --clinic-link: #006895;
   --clinic-pink: #ba216a;
+  --clinic-purple: #6935a5;
+  --clinic-lilac: #f3edfc;
   scroll-padding-top: var(--header-height);
 }
 

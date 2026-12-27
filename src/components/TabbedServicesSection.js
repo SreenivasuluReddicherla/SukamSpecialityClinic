@@ -20,7 +20,7 @@ export default function ServicesShowcase({ standalone = false }) {
           {specialties.map(service => {
             const doctor = doctors.find(item => item.id === service.doctorId);
             return (
-              <article className="service-panel" key={service.link}>
+              <article className={"service-panel " + service.titleClass} key={service.link}>
                 <Link className="service-main" to={service.link}>
                   <div><img src={service.image} alt="" loading="lazy" /></div>
                   <h3>{service.title}<FiArrowUpRight /></h3>

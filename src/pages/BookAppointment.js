@@ -162,7 +162,7 @@ function BookingRequest({ doctor }) {
           <div>
             <FiCalendar />
             <div><h2>Online scheduling</h2>
-              <p>Check available slots with {calendarDoctor.shortName}.</p>
+              <p>{calendarDoctor.name}</p>
               <a href={calendarDoctor.calendar} target="_blank" rel="noopener noreferrer">Open Eka Care <FiArrowUpRight /></a>
             </div>
           </div>
