@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import AllBlogs from "./components/AllBlogs";
 import ScrollToTop from "./ScrollToTop";
 import Contact from "./components/Contact";
@@ -28,6 +28,90 @@ jest.mock("swiper/modules", () => ({}), { virtual: true });
 jest.mock("swiper/css", () => ({}), { virtual: true });
 jest.mock("swiper/css/navigation", () => ({}), { virtual: true });
 jest.mock("swiper/css/pagination", () => ({}), { virtual: true });
+
+describe("promotional landing pages", () => {
+  beforeEach(() => {
+    jest.useFakeTimers();
+    window.scrollTo = jest.fn();
+  });
+
+  afterEach(() => {
+    jest.useRealTimers();
+    jest.restoreAllMocks();
+    window.history.replaceState({}, "", "/");
+  });
+
+  function openPage(slug) {
+    window.history.replaceState({}, "", "/ads/" + slug + "?utm_source=campaign");
+    const { container } = render(<App />);
+    const dialog = container.querySelector("dialog");
+    // The test DOM does not implement native dialog methods.
+    dialog.showModal = jest.fn(() => dialog.setAttribute("open", ""));
+    dialog.close = () => dialog.removeAttribute("open");
+    return dialog;
+  }
+
+  test.each([
+    ["clinic", /Sukam Speciality/i],
+    ["dr-anitha-a-manoj", /Dr. Anitha A Manoj/],
+    ["dr-manoj-karthik", /Dr. Manoj Karthik/],
+  ])("%s only offers booking and opens once automatically", (slug, heading) => {
+    const dialog = openPage(slug);
+    expect(screen.getByRole("heading", { level: 1, name: heading })).toBeInTheDocument();
+    if (slug === "clinic") {
+      expect(screen.getByRole("img", { name: /laparoscopic surgery.*ultrasound consultation/i }))
+        .toHaveAttribute("src", "sukam-surgery-and-womens-care.webp");
+    }
+    expect(document.querySelector("header, nav, aside, a, iframe")).toBeNull();
+    expect(within(screen.getByRole("contentinfo")).getByText("Clinic timings")).toBeInTheDocument();
+    expect(screen.getAllByRole("button")).toHaveLength(2);
+    act(() => jest.advanceTimersByTime(2));
+    expect(dialog.showModal).not.toHaveBeenCalled();
+    act(() => jest.advanceTimersByTime(1));
+    expect(dialog.showModal).toHaveBeenCalledTimes(1);
+    const language = within(dialog).getByRole("combobox", { name: "Call Language" });
+    expect(language).toBeRequired();
+    expect(Array.from(language.options, item => item.value)).toEqual(["", "English", "Kannada", "Tamil", "Telugu", "Hindi"]);
+    expect(within(dialog).getByLabelText(/Email/)).toHaveAttribute("type", "email");
+    fireEvent.click(within(dialog).getByRole("button", { name: "Close form" }));
+    fireEvent.scroll(window, { target: { scrollY: 100 } });
+    expect(dialog.showModal).toHaveBeenCalledTimes(1);
+    fireEvent.click(screen.getByRole("button", { name: "Book Appointment" }));
+    expect(dialog.showModal).toHaveBeenCalledTimes(2);
+  });
+
+  test("scrolling first opens the form and the inline copy keeps the doctor and draft", () => {
+    const send = jest.spyOn(window, "open").mockImplementation(() => null);
+    const dialog = openPage("dr-anitha-a-manoj");
+    fireEvent.scroll(window, { target: { scrollY: 50 } });
+    expect(dialog.showModal).toHaveBeenCalledTimes(1);
+    act(() => jest.advanceTimersByTime(3));
+    expect(dialog.showModal).toHaveBeenCalledTimes(1);
+    const popup = within(dialog);
+    fireEvent.change(popup.getByLabelText("Name"), { target: { value: "Test Name" } });
+    fireEvent.change(popup.getByLabelText(/Email/), { target: { value: "patient+test@example.com" } });
+    fireEvent.change(popup.getByRole("combobox"), { target: { value: "Kannada" } });
+    fireEvent.change(popup.getByLabelText("Your Enquiry"), { target: { value: "Monday & Tuesday?" } });
+    fireEvent.click(popup.getByRole("button", { name: "Close form" }));
+    const inline = within(screen.getByRole("main"));
+    expect(inline.getByLabelText("Name")).toHaveValue("Test Name");
+    expect(inline.getByLabelText(/Email/)).toHaveValue("patient+test@example.com");
+    expect(inline.getByRole("combobox")).toHaveValue("Kannada");
+    fireEvent.click(inline.getByRole("checkbox"));
+    const submit = inline.getByRole("button", { name: /Continue to WhatsApp/ });
+    fireEvent.change(inline.getByLabelText("Mobile Number"), { target: { value: "123" } });
+    fireEvent.click(submit);
+    expect(send).not.toHaveBeenCalled();
+    expect(inline.getByRole("status")).toHaveTextContent(/10-digit/);
+    fireEvent.change(inline.getByLabelText("Mobile Number"), { target: { value: "+91 98765 43210" } });
+    fireEvent.click(submit);
+    const url = new URL(send.mock.calls[0][0]);
+    expect(url.origin + url.pathname).toBe("https://wa.me/919108108980");
+    expect(url.searchParams.get("text")).toContain("Email: patient+test@example.com");
+    expect(url.searchParams.get("text")).toContain("Call language: Kannada");
+    expect(url.searchParams.get("text")).toMatch(/Dr. Anitha A Manoj.*Test Name.*9876543210.*Monday & Tuesday\?/s);
+  });
+});
 
 test("the homepage offers booking and places services directly after the banner", () => {
   window.scrollTo = jest.fn();

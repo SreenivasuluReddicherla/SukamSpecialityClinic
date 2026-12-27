@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { FiArrowRight, FiCalendar, FiClock, FiMail, FiMapPin, FiNavigation, FiPhone } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
 import { specialties } from "../data/specialties";
+import { clinicAddress, whatsappRequestUrl } from "../data/clinic";
 import reception from "../assets/responsive/gallery-13.webp";
 import "./Contact.css";
 
@@ -18,12 +19,9 @@ const CLINIC_DETAILS = {
   landline: "080 29908988",
   landlineLink: "08029908988",
 
-  whatsapp: "919108108980",
-
   email: "sukamspecialityclinic@gmail.com",
 
-  address:
-    "50 Feet Road, Katriguppe Water Tank Circle, BSK 3rd Stage, 3rd Phase, Opposite SBI, Bengaluru, Karnataka 560085",
+  address: clinicAddress,
 
   mapUrl:"https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2074.261270702708!2d77.545740922999!3d12.93105856279173!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae3f2308a30fcd%3A0x51e0547b450bb1b!2sSukam%20Maternity%20%26%20Speciality%20Clinic!5e0!3m2!1sen!2sin!4v1766851318910!5m2!1sen!2sin"
 };
@@ -102,9 +100,7 @@ export default function Contact() {
       "Thank you.",
     ].join("\n");
 
-    const whatsappUrl =
-      `https://wa.me/${CLINIC_DETAILS.whatsapp}` +
-      `?text=${encodeURIComponent(whatsappMessage)}`;
+    const whatsappUrl = whatsappRequestUrl(whatsappMessage);
 
     window.open(
       whatsappUrl,

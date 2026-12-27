@@ -4,6 +4,7 @@ import { FiArrowRight, FiArrowUpRight, FiCalendar, FiClock, FiMapPin, FiMoon, Fi
 import { FaWhatsapp } from "react-icons/fa";
 import reception from "../assets/responsive/clinic-reception.webp";
 import { doctors as consultants } from "../data/doctors";
+import { appointmentMobile, whatsappRequestUrl } from "../data/clinic";
 import "./BookAppointment.css";
 
 const callbackTimes = [["Any time", FiClock], ["Morning", FiSunrise], ["Afternoon", FiSun], ["Evening", FiMoon]];
@@ -39,11 +40,11 @@ function BookingRequest({ doctor }) {
     clearFeedback();
     const data = new FormData(event.currentTarget);
     const name = data.get("name").trim();
-    const phone = data.get("mobile").replace(/[\s()-]/g, "").replace(/^(?:\+91|91)(?=\d{10}$)/, "");
+    const phone = appointmentMobile(data.get("mobile"));
     const date = data.get("date");
 
     if (!name) return setError("Please enter your name.");
-    if (!/^[6-9]\d{9}$/.test(phone)) {
+    if (!phone) {
       return setError("Enter a 10-digit Indian mobile number, with or without +91.");
     }
     if (date < clinicDate()) return setError("Please select today or a future date.");
@@ -60,7 +61,7 @@ function BookingRequest({ doctor }) {
       "Best time to call: " + data.get("callback"),
       "Please contact me to confirm availability.",
     ].join("\n");
-    const url = "https://wa.me/919108108980?text=" + encodeURIComponent(message);
+    const url = whatsappRequestUrl(message);
     setDraft(url);
     window.open(url, "_blank", "noopener,noreferrer");
   }

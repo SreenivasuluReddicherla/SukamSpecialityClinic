@@ -7,7 +7,7 @@ import anithaAvatar from "../assets/responsive/anitha-manoj-avatar.webp";
 import { generalSurgery, obstetrics, reproductiveMedicine } from "./specialties";
 
 export const anithaExperience = "19+";
-const languages = ["English", "Kannada", "Tamil", "Telugu", "Hindi"];
+export const languages = ["English", "Kannada", "Tamil", "Telugu", "Hindi"];
 
 export const doctors = [
   {

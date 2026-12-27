@@ -1,0 +1,448 @@
+body:has(.promo-page) { padding-bottom: 0; }
+body:has(.promo-dialog[open]) { overflow: hidden; }
+.promo-page {
+  --ink: #102f4b;
+  --rose: #ae185b;
+  --accent: var(--rose);
+  --blush: #fff4f7;
+  --line: #eddce3;
+  --shadow: 0 18px 48px #49162a10, 0 3px 10px #36152c06;
+  color: var(--ink);
+  background: #fff;
+  font: 1rem/1.65 "Segoe UI", Arial, sans-serif;
+}
+.promo-dr-manoj-karthik, .promo-general-surgery { --accent: #006d93; }
+.promo-reproductive-medicine { --accent: var(--clinic-purple); }
+.promo-width { width: min(89%, 1220px); margin-inline: auto; }
+.promo-page :is(h1,h2,h3,p,ul,section,article,figure) { margin-block: 0; padding: 0; text-align: left; }
+.promo-page :is(h1,h2,h3) { color: var(--ink); font-weight: 800; line-height: 1.12; letter-spacing: -.04em; }
+.promo-page h3 { font-size: clamp(1.25rem, 1.75vw, 1.65rem); }
+.promo-page em { font-style: normal; color: var(--accent); }
+.promo-page p { color: #4d5d6d; }
+.promo-page img { display: block; width: 100%; object-fit: cover; }
+.promo-page svg { flex: none; }
+.promo-page .promo-block { padding-block: clamp(54px, 6.5vw, 96px); }
+.promo-tint { background: linear-gradient(120deg, #fff8f9, #fcf2f7); }
+.promo-title { margin: 0 auto clamp(28px, 3.5vw, 52px); }
+.promo-title p, .promo-page .promo-location, .promo-intro p {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--accent);
+  font-size: .78rem;
+  letter-spacing: .2em;
+  line-height: 1.3;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+.promo-title p { justify-content: center; gap: 16px; margin-bottom: 15px; }
+.promo-title p::before, .promo-title p::after { content: ""; width: 42px; height: 1px; background: currentColor; opacity: .55; }
+.promo-title h2 {
+  text-align: center;
+  text-transform: uppercase;
+  font: 900 clamp(2rem, 4.15vw, 4rem)/1.02 "Arial Black", Arial, sans-serif;
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+.promo-page :focus-visible { outline: 3px solid #0084be; outline-offset: 3px; }
+.promo-page .promo-action, .promo-page .promo-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: white;
+  border: none;
+  border-radius: 50px;
+  font-size: 1rem;
+  line-height: 1.35;
+  font-weight: 700;
+  padding: 15px 26px;
+  background: linear-gradient(110deg, #96104c, #c41a64);
+  box-shadow: 0 8px 22px #900f4728;
+}
+.promo-page .promo-action:hover { background: #8b1042; }
+.promo-action svg, .promo-close svg { font-size: 1.25em; }
+
+/* The logo and booking action belong to the full-bleed banner. */
+.promo-banner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 40% 10%, #fff0f3, transparent 65%), linear-gradient(135deg, #fff 28%, #f9e1e8);
+}
+.promo-banner picture {
+  position: absolute;
+  z-index: -1;
+}
+.promo-banner picture img { height: 100%; }
+.promo-clinic .promo-banner {
+  background: linear-gradient(105deg, #e6f7ff, white 48%, #ffeff3);
+}
+.promo-clinic .promo-copy { align-items: center; }
+.promo-clinic .promo-copy :is(h1,p) { text-align: center; text-wrap: balance; }
+.promo-clinic .promo-copy .promo-location { justify-content: center; }
+.promo-clinic .promo-stats { margin-top: -14px; }
+.promo-panorama {
+  position: relative;
+  width: 100%;
+  mask-image: linear-gradient(transparent, black 6%);
+}
+.promo-panorama img { height: 100%; }
+.promo-panorama img + img { display: none; }
+@media (min-width: 761px) {
+  .promo-clinic .promo-banner {
+    --booking-space: clamp(84px, 7vw, 112px);
+    display: grid;
+    padding-top: var(--booking-space);
+  }
+  .promo-panorama {
+    grid-area: 1 / 1;
+    aspect-ratio: 3;
+    align-self: center;
+  }
+  .promo-clinic .promo-copy {
+    grid-area: 1 / 1;
+    min-height: 0;
+    padding: 18px 0 28px;
+    background: radial-gradient(ellipse 26% 60% at center, #fffc 10%, transparent);
+  }
+  .promo-clinic .promo-copy :is(.promo-logo,.promo-open) {
+    top: calc(var(--booking-space) / -2);
+    transform: translateY(-50%);
+  }
+  .promo-clinic .promo-copy h1 {
+    max-width: none;
+    font-size: min(4.1vw, 6.3rem);
+    margin: clamp(12px, 1.35vw, 25px) 0;
+  }
+  .promo-clinic .promo-copy p {
+    max-width: min(34vw, 620px);
+    font-size: clamp(.92rem, 1.33vw, 1.65rem);
+    line-height: 1.5;
+  }
+  .promo-clinic .promo-copy .promo-location { font-size: clamp(.64rem, .94vw, 1rem); }
+}
+.promo-copy {
+  position: relative;
+  padding: clamp(128px, 11vw, 188px) 0 clamp(130px, 11vw, 175px);
+  min-height: min(46vw, 760px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.promo-banner .promo-logo { position: absolute; left: 0; top: 30px; width: clamp(142px, 13vw, 192px); }
+.promo-open { position: absolute; right: 0; top: 28px; }
+.promo-copy h1 {
+  max-width: 59%;
+  font-size: clamp(2.65rem, 5.2vw, 5.25rem);
+  line-height: 1.04;
+  letter-spacing: -.055em;
+  margin: 22px 0;
+  text-wrap: balance;
+}
+.promo-copy p { max-width: min(47%, 495px); font-size: clamp(1.05rem, 1.38vw, 1.3rem); }
+.promo-page .promo-location { letter-spacing: .14em; }
+.promo-location svg, .promo-intro svg { font-size: 1.45em; }
+.promo-copy .promo-role { font-size: clamp(1.12rem, 1.65vw, 1.55rem); margin-bottom: 6px; }
+.promo-page .promo-role { color: var(--accent); font-weight: 700; line-height: 1.35; }
+.promo-copy .promo-languages { display: flex; align-items: center; gap: 10px; margin-top: 24px; font-size: 1rem; }
+.promo-languages svg { color: var(--accent); }
+.promo-dr-manoj-karthik .promo-banner { background: linear-gradient(110deg, #fff, #dff5fa); }
+.promo-page:not(.promo-clinic) .promo-banner picture {
+  inset: auto max(7%, (100% - 1170px)/2) 0 auto;
+  height: calc(100% - 92px);
+  width: min(38%, 475px);
+  mask-image: none;
+  border-radius: 50% 50% 0 0 / 40% 40% 0 0;
+  border: 7px solid white;
+  border-bottom: 0;
+  overflow: hidden;
+  box-shadow: 0 0 0 13px #ffffff6b, 0 8px 50px #80244712;
+}
+.promo-page:not(.promo-clinic) .promo-banner picture img { object-position: center 12%; }
+.promo-dr-manoj-karthik .promo-banner picture img, .promo-dr-manoj-karthik .promo-portrait img { transform: scaleX(-1); }
+.promo-stats {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  position: relative;
+  margin-top: -70px;
+  padding: clamp(23px, 2.6vw, 38px) 0;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: clamp(26px, 3.3vw, 52px);
+  box-shadow: var(--shadow);
+}
+.promo-stats div { display: flex; align-items: center; flex-direction: column; justify-content: center; gap: 8px; position: relative; }
+.promo-stats div + div::before { content: ""; position: absolute; left: 0; height: 60%; width: 1px; background: var(--line); }
+.promo-stats span {
+  display: grid;
+  place-items: center;
+  width: clamp(46px, 4.2vw, 66px);
+  aspect-ratio: 1;
+  color: var(--accent);
+  font-size: clamp(24px, 2.15vw, 34px);
+  background: var(--blush);
+  border-radius: 30%;
+  margin-bottom: 4px;
+}
+.promo-stats strong { color: var(--accent); font-size: clamp(1.75rem, 2.9vw, 2.9rem); line-height: 1.05; font-weight: 800; letter-spacing: -.04em; }
+.promo-stats div:last-child strong { font-size: clamp(1.4rem, 2.2vw, 2.1rem); line-height: 1.38; }
+.promo-stats small { font-size: clamp(.62rem, .9vw, .8rem); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; text-align: center; color: #626072; }
+
+.promo-team, .promo-services, .promo-topics, .promo-overview, .promo-footer .promo-width {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: clamp(18px, 2vw, 32px);
+}
+.promo-person, .promo-services article {
+  border-radius: 28px;
+  background: white;
+  border: 1px solid #ece6ea;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.promo-person { display: grid; grid-template-columns: 40% 60%; }
+.promo-portrait { position: relative; overflow: hidden; }
+.promo-portrait img { position: absolute; inset: 0; height: 100%; object-position: center top; }
+.promo-portrait strong {
+  position: absolute;
+  bottom: 12px;
+  left: 5%;
+  width: 90%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  background: #fffffff2;
+  padding: 10px 5px;
+  color: var(--accent);
+  text-align: center;
+  border-radius: 14px;
+  font-size: .82rem;
+}
+.promo-portrait svg { font-size: 1.25em; }
+.promo-bio { padding: clamp(20px, 2vw, 32px); align-self: center; }
+.promo-bio .promo-role { margin: 12px 0 6px; }
+.promo-bio p { font-size: .95rem; }
+.promo-bio p:last-child { border-top: 1px solid #eee5eb; margin-top: 16px; padding-top: 16px; }
+.promo-services, .promo-topics { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.promo-services img { aspect-ratio: 1.5; }
+.promo-services h3 { margin: 24px 24px 10px; color: var(--accent); }
+.promo-services p { padding: 0 24px 28px; }
+.promo-overview { align-items: center; gap: 6%; }
+.promo-overview h3 { margin-bottom: 16px; }
+.promo-overview p { font-size: 1.15rem; line-height: 1.8; }
+.promo-overview strong { display: inline-block; color: var(--accent); margin: 16px 18px 0 0; }
+.promo-overview ul { list-style: none; display: grid; gap: 12px; }
+.promo-overview li { display: flex; gap: 10px; align-items: start; }
+.promo-overview svg { color: var(--accent); margin-top: 5px; }
+.promo-topics div { display: flex; align-items: center; background: white; border-radius: 18px; padding: 20px; gap: 14px; font-weight: 600; }
+.promo-topics img { width: 58px; height: 58px; border-radius: 50%; }
+.promo-gallery {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr;
+  grid-template-rows: repeat(2, clamp(150px, 17vw, 250px));
+  gap: 16px;
+}
+.promo-gallery figure { position: relative; overflow: hidden; border-radius: 22px; }
+.promo-gallery img { height: 100%; }
+.promo-gallery figure:first-child { grid-row: span 2; }
+.promo-gallery figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 42px 19px 15px;
+  color: white;
+  font-weight: 600;
+  background: linear-gradient(transparent, #0a1326c7);
+}
+
+.promo-book {
+  background: linear-gradient(#fff4f6e8, #fff6f9f2), url("../assets/responsive/clinic-reception.webp") center 56% / cover;
+}
+.promo-page .promo-dialog, .promo-book .promo-form {
+  background: white;
+  margin: auto;
+  border: none;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.promo-page .promo-dialog {
+  padding: 0;
+  width: min(94%, 650px);
+  max-width: none;
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  color: var(--ink);
+  box-shadow: 0 24px 100px #001e395c;
+}
+.promo-dialog::backdrop { background: #101e32a3; backdrop-filter: blur(5px); }
+.promo-page .promo-close {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  z-index: 1;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  background: white;
+  color: var(--ink);
+  box-shadow: 0 2px 8px #102f4b15;
+}
+.promo-page .promo-close:hover { color: var(--rose); }
+.promo-form, .promo-fields { display: grid; gap: 16px; }
+.promo-form { --space: clamp(20px, 3vw, 38px); padding: 0 var(--space) 28px; }
+.promo-fields { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.promo-intro {
+  position: relative;
+  isolation: isolate;
+  margin: 0 calc(-1 * var(--space)) 8px;
+  padding: 26px var(--space);
+  background: linear-gradient(110deg, #fff4f6, #fbe4ed);
+}
+.promo-faces {
+  position: absolute;
+  display: flex;
+  right: 64px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.promo-faces img { width: 76px; aspect-ratio: 1; border-radius: 50%; border: 3px solid white; box-shadow: 0 6px 16px #8d19411c; }
+.promo-clinic .promo-intro { background: linear-gradient(105deg, #e5f7ff, #fff7fa 60%, #fbe4ed); }
+.promo-clinic .promo-faces img:first-child { object-position: left; }
+.promo-clinic .promo-faces img:last-child { object-position: right; margin-left: -12px; }
+.promo-intro h2 { font-size: clamp(1.68rem, 2.55vw, 2.05rem); margin: 8px 0 4px; }
+.promo-intro span { font-size: .93rem; }
+.promo-book .promo-form { max-width: 800px; padding-top: var(--space); padding-bottom: var(--space); }
+.promo-book .promo-intro { margin: 0; padding: 0; background: none; }
+.promo-book .promo-intro :is(.promo-faces,p,h2) { display: none; }
+.promo-book .promo-intro span { color: var(--accent); font-size: 1.25rem; font-weight: 700; }
+.promo-form label { font-size: .93rem; font-weight: 650; color: var(--ink); min-width: 0; }
+.promo-form label span { font-weight: 400; color: #607082; }
+.promo-form :is(input:not([type="checkbox"]),textarea,select) {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 11px 12px;
+  border: 1px solid #ccd5df;
+  color: #142e41;
+  background: #fff;
+  border-radius: 10px;
+  font: 400 1rem/1.4 "Segoe UI", sans-serif;
+  resize: vertical;
+}
+.promo-form select { height: 46px; }
+.promo-form select:invalid, .promo-form ::placeholder { color: #647281; }
+.promo-form small, .promo-form .promo-consent { font-size: .86rem; line-height: 1.45; color: #45576c; font-weight: 400; }
+.promo-form small { margin-top: -10px; }
+.promo-form .promo-consent { display: flex; align-items: flex-start; gap: 9px; }
+.promo-consent input { flex: none; width: 17px; height: 17px; margin-top: 2px; accent-color: var(--rose); }
+.promo-form [role="status"] { color: var(--ink); font-size: .92rem; font-weight: 600; }
+.promo-footer .promo-width { padding-block: 50px; grid-template-columns: 1fr 1fr 1.3fr; }
+.promo-footer h3 { display: flex; align-items: center; gap: 9px; font-size: 1.2rem; margin-bottom: 12px; }
+.promo-footer svg { color: var(--rose); }
+.promo-footer p { font-size: .96rem; }
+.promo-footer img { width: 160px; }
+.promo-footer img + p { color: var(--rose); font-weight: 600; margin-top: 8px; }
+
+@media (max-width: 1100px) {
+  .promo-person { grid-template-columns: 1fr; }
+  .promo-portrait { height: clamp(280px, 34vw, 380px); }
+  .promo-portrait img { object-position: center 14%; }
+  .promo-portrait strong { width: auto; padding-inline: 14px; }
+  .promo-services h3 { margin-inline: 16px; }
+  .promo-services p { padding-inline: 16px; }
+  .promo-topics { grid-template-columns: 1fr 1fr; }
+  .promo-page:not(.promo-clinic) .promo-banner picture { right: 4%; width: 40%; }
+}
+@media (max-width: 760px) {
+  .promo-width { width: 91%; }
+  .promo-banner { display: flex; flex-direction: column-reverse; }
+  .promo-banner picture {
+    position: static;
+    height: min(74vw, 380px);
+    margin-top: -32px;
+    mask-image: linear-gradient(transparent, black 24%);
+  }
+  .promo-panorama {
+    aspect-ratio: 2;
+    background: linear-gradient(90deg, #cff0fa, white, #ffebf1);
+  }
+  .promo-panorama img {
+    width: 55%;
+    object-position: left;
+    mask-image: linear-gradient(to right, black 74%, transparent);
+  }
+  .promo-panorama img + img {
+    display: block;
+    position: absolute;
+    top: 0;
+    right: 0;
+    object-position: right;
+    mask-image: linear-gradient(to left, black 77%, transparent);
+  }
+  .promo-clinic .promo-copy { padding: 92px 0 20px; }
+  .promo-clinic .promo-copy p { max-width: 420px; }
+  .promo-clinic .promo-stats { margin-top: -5px; }
+  .promo-copy { padding: 102px 0 22px; }
+  .promo-banner .promo-logo { top: 22px; width: min(33vw, 152px); }
+  .promo-open { top: 17px; }
+  .promo-banner .promo-action { font-size: .84rem; padding: 12px 14px; gap: 6px; }
+  .promo-copy h1 { font-size: clamp(2rem, 9vw, 3.5rem); max-width: none; margin: 14px 0; }
+  .promo-copy p { max-width: 100%; font-size: 1rem; line-height: 1.5; }
+  .promo-copy .promo-languages { margin-top: 12px; font-size: .9rem; }
+  .promo-page .promo-location, .promo-title p { font-size: .7rem; }
+  .promo-page:not(.promo-clinic) .promo-banner picture { width: min(75%, 340px); height: min(70vw, 320px); margin: 0 auto; }
+  .promo-stats { margin-top: -32px; padding: 20px 0; }
+  .promo-clinic .promo-stats { grid-auto-flow: row; grid-template-columns: 1fr 1fr; row-gap: 24px; }
+  .promo-stats div { gap: 5px; }
+  .promo-stats span { width: 38px; margin: 0; font-size: 21px; }
+  .promo-stats small { font-size: .58rem; letter-spacing: .07em; }
+  .promo-stats div:last-child strong { font-size: clamp(1rem, 4.15vw, 1.36rem); }
+  .promo-stats strong { font-size: 1.45rem; }
+  .promo-clinic .promo-stats div:nth-child(3)::before { display: none; }
+  .promo-page:not(.promo-clinic) .promo-stats small { max-width: 80px; }
+  .promo-team, .promo-services, .promo-overview, .promo-footer .promo-width { grid-template-columns: 1fr; gap: 24px; }
+  .promo-portrait { height: min(78vw, 410px); }
+  .promo-portrait img { object-position: center 10%; }
+  .promo-services h3 { margin: 20px 20px 8px; }
+  .promo-services p { padding: 0 20px 22px; }
+  .promo-gallery { grid-template-columns: 1fr 1fr; grid-template-rows: 52vw repeat(2, 36vw); gap: 9px; }
+  .promo-gallery figure { border-radius: 13px; }
+  .promo-gallery figure:first-child { grid-area: 1/1/2/3; }
+  .promo-gallery figcaption { padding: 25px 10px 9px; font-size: .83rem; }
+  .promo-topics { gap: 10px; }
+  .promo-topics div { padding: 13px; gap: 10px; font-size: .92rem; }
+  .promo-intro h2 { max-width: 58%; font-size: 1.52rem; }
+  .promo-faces { right: 54px; }
+  .promo-faces img { width: 66px; }
+}
+@media (max-width: 560px) {
+  .promo-topics, .promo-fields { grid-template-columns: 1fr; }
+  .promo-form, .promo-fields { gap: 10px; }
+  .promo-form { --space: 18px; padding-bottom: 18px; }
+  .promo-page .promo-dialog { border-radius: 20px; }
+  .promo-form label { font-size: .86rem; }
+  .promo-page .promo-close { top: 6px; right: 6px; width: 32px; height: 32px; }
+  .promo-intro { padding-block: 16px; margin-bottom: 3px; }
+  .promo-intro p { font-size: .65rem; }
+  .promo-intro span { font-size: .79rem; }
+  .promo-faces { right: 20px; top: 57%; }
+  .promo-faces img { width: 16vw; }
+  .promo-clinic .promo-faces { right: clamp(20px, 30vw - 80px, 48px); }
+  .promo-clinic .promo-faces img { width: min(16vw, 66px); }
+  .promo-form :is(input:not([type="checkbox"]),textarea,select) { padding: 8px 10px; margin-top: 3px; }
+  .promo-form select { height: 42px; }
+  .promo-form small { margin-top: -6px; }
+  .promo-form .promo-action { padding: 13px 8px; font-size: .94rem; }
+}
+@media (max-height: 735px) {
+  .promo-dialog .promo-intro { padding-block: 12px; margin-bottom: 0; }
+  .promo-dialog .promo-faces, .promo-dialog .promo-intro p { display: none; }
+  .promo-dialog .promo-intro h2 { max-width: calc(100% - 30px); font-size: 1.25rem; margin: 0; }
+  .promo-dialog :is(.promo-fields,.promo-form) { gap: 7px; }
+  .promo-dialog .promo-form { padding-bottom: 14px; }
+  .promo-dialog small { margin-top: -3px; }
+}

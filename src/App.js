@@ -1,5 +1,7 @@
 import React from "react";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, Outlet } from "react-router-dom";
+import PromotionPage from "./pages/PromotionPage";
+import { doctors } from "./data/doctors";
 import Navbar from "./components/Navbar";
 import CarouselComponent from "./components/CarouselComponent";
 import BookAppointment from "./pages/BookAppointment";
@@ -117,16 +119,29 @@ import HighRiskPregnancyBlog from "./pages/blog6HighRiskPregnancy";
 
 import './App.css';
 
+function SiteLayout() {
+  return (
+    <>
+      <Navbar />
+      <main className="content-wrapper">
+        <Outlet />
+      </main>
+      <FloatingWhatsAppButton />
+      <Footer />
+    </>
+  );
+}
+
 function App() {
   return (
     <Router>
       <ScrollToTop />
-
-      <Navbar />
-
-      {/* 🔷 Main Content Area */}
-      <main className="content-wrapper">
-        <Routes>
+      <Routes>
+        <Route path="/ads/clinic" element={<PromotionPage key="clinic" />} />
+        {doctors.map(doctor => (
+          <Route key={doctor.id} path={"/ads/" + doctor.id} element={<PromotionPage key={doctor.id} doctor={doctor} />} />
+        ))}
+        <Route element={<SiteLayout />}>
           <Route
             path="/"
             element={
@@ -249,12 +264,8 @@ function App() {
           <Route path="/Sukamvoices" element={<Testimonials/>} />
           <Route path="/Contact" element={<Contact />} />
           {/* <Route path="/Locations" element={<Locations />} /> */}
-        </Routes>
-      </main>
-
-      {/* 🔷 Floating Tools and Footer */}
-      <FloatingWhatsAppButton />
-      <Footer />
+        </Route>
+      </Routes>
     </Router>
   );
 }
