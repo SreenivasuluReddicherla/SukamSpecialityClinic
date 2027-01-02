@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import './RP1InfertilityInsights.css';
+import React from "react";
+import TreatmentGuide, { GuideSection } from "./TreatmentGuide";
 
 const quizData = [
   {
@@ -204,200 +204,124 @@ const quizData = [
   }
 ];
 
-
-const AchalasiaCardia = () => {
-  const [selectedAnswers, setSelectedAnswers] = useState({});
-  const [showResults, setShowResults] = useState(false);
-
-  const handleOptionClick = (questionIndex, option) => {
-    setSelectedAnswers({ ...selectedAnswers, [questionIndex]: option });
-  };
-
-  const calculateResults = () => {
-    let correct = 0;
-    quizData.forEach((q, i) => {
-      if (selectedAnswers[i] === q.answer) correct++;
-    });
-    return {
-      correct,
-      wrong: quizData.length - correct
-    };
-  };
-
-  const handleTryAgain = () => {
-    setSelectedAnswers({});
-    setShowResults(false);
-  };
-
-  const results = calculateResults();
-  const totalQuestions = quizData.length;
-  const answeredCount = Object.keys(selectedAnswers).length;
-  const progressPercentage = (answeredCount / totalQuestions) * 100;
-
+export default function AchalasiaCardia() {
   return (
-    <div className="infertility-container">
-      <h1>🟠 Achalasia Cardia</h1>
-      <p className="lead">“A food pipe freeze, mid-meal.”</p>
+    <TreatmentGuide title="Achalasia Cardia" questions={quizData}>
+      <GuideSection title="What is Achalasia?">
+        <p>
+          Achalasia is a rare motility disorder of the esophagus where the Lower Esophageal Sphincter (LES) fails to relax, and the esophageal muscles lose their coordinated movement. This leads to difficulty swallowing, regurgitation of undigested food, and sometimes chest pain.
+        </p>
+        <p>
+          Imagine a locked gate at the stomach’s entrance while food accumulates and stagnates in the esophagus — that’s achalasia.
+        </p>
+      </GuideSection>
 
-      <section className="info-section">
-  <h3>🔍 What is Achalasia?</h3>
-  <p>
-    Achalasia is a rare motility disorder of the esophagus where the Lower Esophageal Sphincter (LES) fails to relax, and the esophageal muscles lose their coordinated movement. This leads to difficulty swallowing, regurgitation of undigested food, and sometimes chest pain.
-  </p>
-  <p>
-    Imagine a locked gate at the stomach’s entrance while food accumulates and stagnates in the esophagus — that’s achalasia.
-  </p>
+      <GuideSection title="The Core Mechanism">
+        <ul>
+          <li>Loss of peristalsis – the wave-like motion that moves food down</li>
+          <li>Failure of LES to relax during swallowing</li>
+        </ul>
+        <p>This is due to degeneration of ganglion cells in the esophageal wall's myenteric plexus.</p>
+      </GuideSection>
 
-  <h3>🧠 The Core Mechanism</h3>
-  <ul>
-    <li>Loss of peristalsis – the wave-like motion that moves food down</li>
-    <li>Failure of LES to relax during swallowing</li>
-  </ul>
-  <p>This is due to degeneration of ganglion cells in the esophageal wall's myenteric plexus.</p>
-
-  <h3>📋 Typical Symptoms</h3>
-  <table>
-    <thead>
-      <tr><th>Symptom</th><th>Description</th></tr>
-    </thead>
-    <tbody>
-      <tr><td>Progressive dysphagia</td><td>Difficulty swallowing both solids and liquids</td></tr>
-      <tr><td>Regurgitation</td><td>Non-acidic, undigested food returns to the mouth</td></tr>
-      <tr><td>Chest pain</td><td>Burning or tightness behind the breastbone, especially after meals</td></tr>
-      <tr><td>Weight loss</td><td>Due to poor food intake over time</td></tr>
-      <tr><td>Nocturnal cough or aspiration</td><td>Food spills into the airway during sleep</td></tr>
-      <tr><td>Bad breath (halitosis)</td><td>Caused by food stasis in the esophagus</td></tr>
-    </tbody>
-  </table>
-
-  <h3>🧩 Differential Diagnosis</h3>
-  <table>
-    <thead>
-      <tr><th>Condition</th><th>Key Differentiator</th></tr>
-    </thead>
-    <tbody>
-      <tr><td>Esophageal cancer</td><td>Starts with solids, rapid weight loss, older age</td></tr>
-      <tr><td>GERD</td><td>Dominated by acid regurgitation and heartburn</td></tr>
-      <tr><td>Esophageal stricture</td><td>History of chronic reflux or chemical ingestion</td></tr>
-      <tr><td>Diffuse esophageal spasm</td><td>Chest pain more than dysphagia; corkscrew appearance on imaging</td></tr>
-      <tr><td>Pseudoachalasia</td><td>Caused by malignancy near gastroesophageal junction, common in elderly</td></tr>
-    </tbody>
-  </table>
-
-  <h3>🧪 Diagnosis: Step-by-Step</h3>
-  <ol>
-    <li><strong>Barium Swallow:</strong> “Bird’s beak” tapering of LES with dilated proximal esophagus</li>
-    <li><strong>Esophageal Manometry:</strong> No peristalsis, high LES pressure, incomplete LES relaxation (gold standard)</li>
-    <li><strong>Upper GI Endoscopy:</strong> Rules out pseudoachalasia or tumors, visualizes retained food in a dilated esophagus</li>
-  </ol>
-
-  <h3>📚 Types of Achalasia (Chicago Classification)</h3>
-  <table>
-    <thead>
-      <tr><th>Type</th><th>Features</th></tr>
-    </thead>
-    <tbody>
-      <tr><td>Type I (Classic)</td><td>No peristalsis, minimal esophageal pressure</td></tr>
-      <tr><td>Type II</td><td>Aperistalsis with uniform pressurization (best response to treatment)</td></tr>
-      <tr><td>Type III</td><td>Spastic type with abnormal, premature contractions (worst prognosis)</td></tr>
-    </tbody>
-  </table>
-
-  <h3>🛠️ Treatment: Restoring the Gateway</h3>
-  <ul>
-    <li><strong>Medical Therapy:</strong> Nitrates or calcium channel blockers (limited, used in elderly)</li>
-    <li><strong>Botulinum Toxin Injection:</strong> Endoscopic relief, lasts ~6 months</li>
-    <li><strong>Pneumatic (Balloon) Dilatation:</strong> Endoscopic stretching of LES, effective but may need repeats; 2% perforation risk</li>
-    <li><strong>Heller’s Myotomy:</strong> Surgical cutting of LES muscle fibers, often combined with fundoplication; best long-term relief</li>
-    <li><strong>POEM (Per-Oral Endoscopic Myotomy):</strong> Endoscopic version of myotomy; less invasive, excellent for Type III achalasia</li>
-  </ul>
-
-  <h3>⚠️ Complications if Left Untreated</h3>
-  <ul>
-    <li>Megaesophagus (severely dilated esophagus)</li>
-    <li>Aspiration pneumonia</li>
-    <li>Malnutrition and weight loss</li>
-    <li>Increased risk of esophageal squamous cell cancer</li>
-  </ul>
-
-  <h3>👩‍⚕️ Our Clinic’s Achalasia Management Approach</h3>
-  <ul>
-    <li>✅ Symptom evaluation and detailed history</li>
-    <li>✅ Barium swallow and endoscopy on-site</li>
-    <li>✅ Referral for manometry, POEM, or Heller's surgery as needed</li>
-    <li>✅ Dietary support post-treatment (liquids → soft → solids)</li>
-    <li>✅ Long-term surveillance to detect complications early</li>
-  </ul>
-
-  <h3>📣 Public Tips & Patient Advice</h3>
-  <ul>
-    <li>Dysphagia to both solids and liquids early in disease is a red flag</li>
-    <li>Avoid lying down right after meals</li>
-    <li>Soft or blended foods may help ease swallowing</li>
-    <li>Do not mistake this condition for simple acid reflux</li>
-    <li>Modern procedures like POEM can restore normal eating — safely and effectively</li>
-  </ul>
-
-  <p><strong>Achalasia is rare but treatable. Early diagnosis and intervention make all the difference.</strong></p>
-</section>
-
-
-      <section className="quiz-section">
-        <h2>🧠 Quick Quiz — Achalasia Cardia</h2>
-
-        <div className="progress-bar-container">
-          <div className="progress-bar" style={{ width: `${progressPercentage}%` }}></div>
+      <GuideSection title="Typical Symptoms">
+        <div className="guide-table" role="region" aria-label="Typical Symptoms" tabIndex={0}>
+          <table>
+            <thead>
+              <tr><th>Symptom</th><th>Description</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Progressive dysphagia</td><td>Difficulty swallowing both solids and liquids</td></tr>
+              <tr><td>Regurgitation</td><td>Non-acidic, undigested food returns to the mouth</td></tr>
+              <tr><td>Chest pain</td><td>Burning or tightness behind the breastbone, especially after meals</td></tr>
+              <tr><td>Weight loss</td><td>Due to poor food intake over time</td></tr>
+              <tr><td>Nocturnal cough or aspiration</td><td>Food spills into the airway during sleep</td></tr>
+              <tr><td>Bad breath (halitosis)</td><td>Caused by food stasis in the esophagus</td></tr>
+            </tbody>
+          </table>
         </div>
+      </GuideSection>
 
-        {quizData.map((q, i) => (
-          <div key={i} className="quiz-question">
-            <p>{i + 1}. {q.question}</p>
-            <div className="options">
-              {q.options.map((opt, idx) => (
-                <button
-                  key={idx}
-                  className={`option-button ${selectedAnswers[i] === opt ? 'selected' : ''}`}
-                  onClick={() => handleOptionClick(i, opt)}
-                  disabled={showResults}
-                >
-                  {opt}
-                </button>
-              ))}
-            </div>
-          </div>
-        ))}
+      <GuideSection title="Differential Diagnosis">
+        <div className="guide-table" role="region" aria-label="Differential Diagnosis" tabIndex={0}>
+          <table>
+            <thead>
+              <tr><th>Condition</th><th>Key Differentiator</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Esophageal cancer</td><td>Starts with solids, rapid weight loss, older age</td></tr>
+              <tr><td>GERD</td><td>Dominated by acid regurgitation and heartburn</td></tr>
+              <tr><td>Esophageal stricture</td><td>History of chronic reflux or chemical ingestion</td></tr>
+              <tr><td>Diffuse esophageal spasm</td><td>Chest pain more than dysphagia; corkscrew appearance on imaging</td></tr>
+              <tr><td>Pseudoachalasia</td><td>Caused by malignancy near gastroesophageal junction, common in elderly</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </GuideSection>
 
-        {!showResults && answeredCount === totalQuestions && (
-          <button className="submit-button" onClick={() => setShowResults(true)}>See Results</button>
-        )}
+      <GuideSection title="Diagnosis: Step-by-Step">
+        <ol>
+          <li><strong>Barium Swallow:</strong> “Bird’s beak” tapering of LES with dilated proximal esophagus</li>
+          <li><strong>Esophageal Manometry:</strong> No peristalsis, high LES pressure, incomplete LES relaxation (gold standard)</li>
+          <li><strong>Upper GI Endoscopy:</strong> Rules out pseudoachalasia or tumors, visualizes retained food in a dilated esophagus</li>
+        </ol>
+      </GuideSection>
 
-        {showResults && (
-          <div className="results-section">
-            <p>✅ Correct Answers: {results.correct}</p>
-            <p>❌ Wrong Answers: {results.wrong}</p>
+      <GuideSection title="Types of Achalasia (Chicago Classification)">
+        <div className="guide-table" role="region" aria-label="Types of Achalasia (Chicago Classification)" tabIndex={0}>
+          <table>
+            <thead>
+              <tr><th>Type</th><th>Features</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Type I (Classic)</td><td>No peristalsis, minimal esophageal pressure</td></tr>
+              <tr><td>Type II</td><td>Aperistalsis with uniform pressurization (best response to treatment)</td></tr>
+              <tr><td>Type III</td><td>Spastic type with abnormal, premature contractions (worst prognosis)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </GuideSection>
 
-            <div className="score-breakdown">
-              <h4>Detailed Score Breakdown</h4>
-              <ul>
-                {quizData.map((q, idx) => (
-                  <li key={idx}>
-                    <strong>Q{idx + 1}:</strong> {q.question} —&nbsp;
-                    <span style={{ color: selectedAnswers[idx] === q.answer ? 'green' : 'red' }}>
-                      {selectedAnswers[idx] === q.answer ? 'Correct' : `Incorrect (Your Answer: ${selectedAnswers[idx]})`}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+      <GuideSection title="Treatment: Restoring the Gateway">
+        <ul>
+          <li><strong>Medical Therapy:</strong> Nitrates or calcium channel blockers (limited, used in elderly)</li>
+          <li><strong>Botulinum Toxin Injection:</strong> Endoscopic relief, lasts ~6 months</li>
+          <li><strong>Pneumatic (Balloon) Dilatation:</strong> Endoscopic stretching of LES, effective but may need repeats; 2% perforation risk</li>
+          <li><strong>Heller’s Myotomy:</strong> Surgical cutting of LES muscle fibers, often combined with fundoplication; best long-term relief</li>
+          <li><strong>POEM (Per-Oral Endoscopic Myotomy):</strong> Endoscopic version of myotomy; less invasive, excellent for Type III achalasia</li>
+        </ul>
+      </GuideSection>
 
-            <div className="results-buttons">
-              <button className="try-again-button" onClick={handleTryAgain}>Try Again</button>
-            </div>
-          </div>
-        )}
-      </section>
-    </div>
+      <GuideSection title="Complications if Left Untreated">
+        <ul>
+          <li>Megaesophagus (severely dilated esophagus)</li>
+          <li>Aspiration pneumonia</li>
+          <li>Malnutrition and weight loss</li>
+          <li>Increased risk of esophageal squamous cell cancer</li>
+        </ul>
+      </GuideSection>
+
+      <GuideSection title="Our Clinic’s Achalasia Management Approach">
+        <ul>
+          <li>Symptom evaluation and detailed history</li>
+          <li>Barium swallow and endoscopy on-site</li>
+          <li>Referral for manometry, POEM, or Heller's surgery as needed</li>
+          <li>Dietary support post-treatment (liquids → soft → solids)</li>
+          <li>Long-term surveillance to detect complications early</li>
+        </ul>
+      </GuideSection>
+
+      <GuideSection title="Public Tips & Patient Advice">
+        <ul>
+          <li>Dysphagia to both solids and liquids early in disease is a red flag</li>
+          <li>Avoid lying down right after meals</li>
+          <li>Soft or blended foods may help ease swallowing</li>
+          <li>Do not mistake this condition for simple acid reflux</li>
+          <li>Modern procedures like POEM can restore normal eating — safely and effectively</li>
+        </ul>
+
+        <p><strong>Achalasia is rare but treatable. Early diagnosis and intervention make all the difference.</strong></p>
+      </GuideSection>
+    </TreatmentGuide>
   );
-};
-
-export default AchalasiaCardia;
+}

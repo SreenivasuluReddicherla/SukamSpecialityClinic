@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import './RP1InfertilityInsights.css';
+import React from "react";
+import TreatmentGuide, { GuideSection } from "./TreatmentGuide";
 
 const quizData = [
   {
@@ -144,215 +144,133 @@ const quizData = [
   }
 ];
 
-const IntraPostpartumCare = () => {
-  const [selectedAnswers, setSelectedAnswers] = useState({});
-  const [showResults, setShowResults] = useState(false);
-
-  const handleOptionClick = (questionIndex, option) => {
-    setSelectedAnswers({
-      ...selectedAnswers,
-      [questionIndex]: option
-    });
-  };
-
-  const calculateResults = () => {
-    let correct = 0;
-    quizData.forEach((q, i) => {
-      if (selectedAnswers[i] === q.answer) correct++;
-    });
-    return {
-      correct,
-      wrong: quizData.length - correct
-    };
-  };
-
-  const handleTryAgain = () => {
-    setSelectedAnswers({});
-    setShowResults(false);
-  };
-
-  const results = calculateResults();
-  const totalQuestions = quizData.length;
-  const answeredCount = Object.keys(selectedAnswers).length;
-  const progressPercentage = (answeredCount / totalQuestions) * 100;
-
+export default function IntraPostpartumCare() {
   return (
-    <div className="infertility-container">
-      <h1>🤱 Intra and Postpartum Care</h1>
-      <p className="lead">“Caring beyond the crib and into recovery.”</p>
+    <TreatmentGuide title="Intra and Postpartum Care" questions={quizData}>
+      <GuideSection title="What Is Intrapartum and Postpartum Care?">
+        <p>
+          <strong>Intrapartum Care</strong> refers to medical and emotional support during labor and delivery.<br />
+          <strong>Postpartum Care</strong> refers to care after the baby is born, including recovery, breastfeeding, physical and emotional well-being of the mother, and baby care.
+        </p>
+        <p>
+          At Sukam, we combine advanced monitoring, personalized care, and emotional support from labor room to postnatal discharge and beyond.
+        </p>
+      </GuideSection>
 
-      <section className="info-section">
-  <h3>👶 What Is Intrapartum and Postpartum Care?</h3>
-  <p>
-    <strong>Intrapartum Care</strong> refers to medical and emotional support during labor and delivery.<br />
-    <strong>Postpartum Care</strong> refers to care after the baby is born, including recovery, breastfeeding, physical and emotional well-being of the mother, and baby care.
-  </p>
-  <p>
-    At Sukam, we combine advanced monitoring, personalized care, and emotional support from labor room to postnatal discharge and beyond.
-  </p>
+      <GuideSection title="Intrapartum Care – Monitoring During Labor">
+        <ul>
+          <li><strong>Contractions:</strong> Strength, frequency, duration (via CTG)</li>
+          <li><strong>Fetal Heart Rate:</strong> CTG/Doppler to monitor baby’s response to labor</li>
+          <li><strong>Cervical Dilation:</strong> Internal exams to check progress from 0 to 10 cm</li>
+          <li><strong>Amniotic Fluid:</strong> Color, quantity, rupture status</li>
+          <li><strong>Pain & Emotional Support:</strong> Breathing, positions, and relief methods</li>
+        </ul>
+        <p>
+          We follow WHO-recommended labor protocols and tailor care to each mother's birthing plan and comfort.
+        </p>
+      </GuideSection>
 
-  <h3>⏳ Intrapartum Care – Monitoring During Labor</h3>
-  <ul>
-    <li><strong>Contractions:</strong> Strength, frequency, duration (via CTG)</li>
-    <li><strong>Fetal Heart Rate:</strong> CTG/Doppler to monitor baby’s response to labor</li>
-    <li><strong>Cervical Dilation:</strong> Internal exams to check progress from 0 to 10 cm</li>
-    <li><strong>Amniotic Fluid:</strong> Color, quantity, rupture status</li>
-    <li><strong>Pain & Emotional Support:</strong> Breathing, positions, and relief methods</li>
-  </ul>
-  <p>
-    We follow WHO-recommended labor protocols and tailor care to each mother's birthing plan and comfort.
-  </p>
+      <GuideSection title="Pain Management Options During Labor">
+        <ul>
+          <li><strong>Non-medical comfort:</strong> Birthing ball, warm compress, breathing, partner support</li>
+          <li><strong>Medical options:</strong> IV pain medications, Epidural, Local anesthesia</li>
+        </ul>
+        <p>You are free to choose or refuse pain relief — we respect your preferences.</p>
+      </GuideSection>
 
-  <h3>💊 Pain Management Options During Labor</h3>
-  <ul>
-    <li><strong>Non-medical comfort:</strong> Birthing ball, warm compress, breathing, partner support</li>
-    <li><strong>Medical options:</strong> IV pain medications, Epidural, Local anesthesia</li>
-  </ul>
-  <p>You are free to choose or refuse pain relief — we respect your preferences.</p>
+      <GuideSection title="Stages of Labor – What to Expect">
+        <ul>
+          <li><strong>Stage 1 – Early & Active Labor:</strong> Cervix dilates to 10 cm; contractions begin (6–12 hrs)</li>
+          <li><strong>Stage 2 – Pushing & Delivery:</strong> Baby descends; lasts 30 min–2 hrs</li>
+          <li><strong>Stage 3 – Placenta Delivery:</strong> Delivered within 5–30 min; bleeding monitored</li>
+        </ul>
+        <p>All deliveries are performed under aseptic conditions with skilled OB-GYN and neonatal teams.</p>
+      </GuideSection>
 
-  <h3>📈 Stages of Labor – What to Expect</h3>
-  <ul>
-    <li><strong>Stage 1 – Early & Active Labor:</strong> Cervix dilates to 10 cm; contractions begin (6–12 hrs)</li>
-    <li><strong>Stage 2 – Pushing & Delivery:</strong> Baby descends; lasts 30 min–2 hrs</li>
-    <li><strong>Stage 3 – Placenta Delivery:</strong> Delivered within 5–30 min; bleeding monitored</li>
-  </ul>
-  <p>All deliveries are performed under aseptic conditions with skilled OB-GYN and neonatal teams.</p>
+      <GuideSection title="Immediate Newborn Care">
+        <ul>
+          <li>Skin-to-skin contact immediately after birth</li>
+          <li>Umbilical cord clamping and cutting</li>
+          <li>Apgar score evaluation</li>
+          <li>Initiation of early breastfeeding</li>
+          <li>Baby kept warm under a radiant warmer</li>
+        </ul>
+        <p><strong>Golden Hour:</strong> First hour after birth supports bonding, warmth, and feeding initiation.</p>
+      </GuideSection>
 
-  <h3>👶 Immediate Newborn Care</h3>
-  <ul>
-    <li>Skin-to-skin contact immediately after birth</li>
-    <li>Umbilical cord clamping and cutting</li>
-    <li>Apgar score evaluation</li>
-    <li>Initiation of early breastfeeding</li>
-    <li>Baby kept warm under a radiant warmer</li>
-  </ul>
-  <p><strong>Golden Hour:</strong> First hour after birth supports bonding, warmth, and feeding initiation.</p>
+      <GuideSection title="Postpartum Care – First 24 Hours">
+        <ul>
+          <li>Monitoring for bleeding (PPH)</li>
+          <li>Uterine contraction and shrinkage</li>
+          <li>Vitals: BP, pulse, temperature</li>
+          <li>Urination and bladder function</li>
+          <li>Wound care (episiotomy or cesarean)</li>
+          <li>Breastfeeding support and pain management</li>
+        </ul>
+        <p>⚠️ Early warning signs like fever or bleeding are addressed by our expert postpartum nurses immediately.</p>
+      </GuideSection>
 
-  <h3>🕐 Postpartum Care – First 24 Hours</h3>
-  <ul>
-    <li>Monitoring for bleeding (PPH)</li>
-    <li>Uterine contraction and shrinkage</li>
-    <li>Vitals: BP, pulse, temperature</li>
-    <li>Urination and bladder function</li>
-    <li>Wound care (episiotomy or cesarean)</li>
-    <li>Breastfeeding support and pain management</li>
-  </ul>
-  <p>⚠️ Early warning signs like fever or bleeding are addressed by our expert postpartum nurses immediately.</p>
+      <GuideSection title="Recovery After Normal & Cesarean Delivery">
+        <ul>
+          <li><strong>After Vaginal Birth:</strong> Mild pain, bleeding (lochia), encouraged to walk and feed early</li>
+          <li><strong>After C-section:</strong> 3–5 day stay, pain control, early walking, stitch care</li>
+        </ul>
+        <p>We offer scar care, physiotherapy, and lactation counseling post-delivery.</p>
+      </GuideSection>
 
-  <h3>🚼 Recovery After Normal & Cesarean Delivery</h3>
-  <ul>
-    <li><strong>After Vaginal Birth:</strong> Mild pain, bleeding (lochia), encouraged to walk and feed early</li>
-    <li><strong>After C-section:</strong> 3–5 day stay, pain control, early walking, stitch care</li>
-  </ul>
-  <p>We offer scar care, physiotherapy, and lactation counseling post-delivery.</p>
+      <GuideSection title="Nutrition and Rest in Postpartum">
+        <ul>
+          <li><strong>Nutrition:</strong> High-protein meals, iron/calcium, plenty of fluids, cultural postpartum foods</li>
+          <li><strong>Rest:</strong> Nap when baby sleeps, gentle walking, avoid lifting and stress</li>
+        </ul>
+        <p>Family support and sleep play a crucial role in a smooth recovery.</p>
+      </GuideSection>
 
-  <h3>🥗 Nutrition and Rest in Postpartum</h3>
-  <ul>
-    <li><strong>Nutrition:</strong> High-protein meals, iron/calcium, plenty of fluids, cultural postpartum foods</li>
-    <li><strong>Rest:</strong> Nap when baby sleeps, gentle walking, avoid lifting and stress</li>
-  </ul>
-  <p>Family support and sleep play a crucial role in a smooth recovery.</p>
+      <GuideSection title="Breastfeeding & Baby Bonding">
+        <ul>
+          <li>Lactation counseling for latch, position, and expression</li>
+          <li>Help with engorgement, cracked nipples</li>
+          <li>Rooming-in for on-demand breastfeeding</li>
+        </ul>
+        <p>
+          Breastfeeding benefits both baby (immunity) and mother (uterine recovery, bonding, weight loss).
+        </p>
+      </GuideSection>
 
-  <h3>🤱 Breastfeeding & Baby Bonding</h3>
-  <ul>
-    <li>Lactation counseling for latch, position, and expression</li>
-    <li>Help with engorgement, cracked nipples</li>
-    <li>Rooming-in for on-demand breastfeeding</li>
-  </ul>
-  <p>
-    Breastfeeding benefits both baby (immunity) and mother (uterine recovery, bonding, weight loss).
-  </p>
+      <GuideSection title="Mental Health and Emotional Support">
+        <ul>
+          <li><strong>Baby blues:</strong> Common tearfulness, fatigue, mood swings (in 80%)</li>
+          <li><strong>Postpartum depression:</strong> Occurs in 10–15%, needs support</li>
+        </ul>
+        <p>
+          At Sukam, we offer screenings, partner education, counseling, and mindfulness support.
+        </p>
+      </GuideSection>
 
-  <h3>🧠 Mental Health and Emotional Support</h3>
-  <ul>
-    <li><strong>Baby blues:</strong> Common tearfulness, fatigue, mood swings (in 80%)</li>
-    <li><strong>Postpartum depression:</strong> Occurs in 10–15%, needs support</li>
-  </ul>
-  <p>
-    At Sukam, we offer screenings, partner education, counseling, and mindfulness support.
-  </p>
+      <GuideSection title="Postpartum Checkups & Family Planning">
+        <ul>
+          <li>6-week checkup: Uterus, stitches, mood, breasts, contraception</li>
+          <li>Contraception options: Condoms, Copper-T, Progesterone-only pills, LAM, IUDs</li>
+        </ul>
+        <p>
+          ⏳ <strong>Ideal pregnancy gap:</strong> 12–18 months for better outcomes.
+        </p>
+      </GuideSection>
 
-  <h3>🩺 Postpartum Checkups & Family Planning</h3>
-  <ul>
-    <li>6-week checkup: Uterus, stitches, mood, breasts, contraception</li>
-    <li>Contraception options: Condoms, Copper-T, Progesterone-only pills, LAM, IUDs</li>
-  </ul>
-  <p>
-    ⏳ <strong>Ideal pregnancy gap:</strong> 12–18 months for better outcomes.
-  </p>
-
-  <h3>🏥 Sukam’s Postpartum Support – We Stay With You</h3>
-  <ul>
-    <li>Postnatal ward with expert nurses</li>
-    <li>Lactation and infant feeding guidance</li>
-    <li>Postnatal physiotherapy for pain relief</li>
-    <li>Mental health screening & therapy</li>
-    <li>Discharge kit with mother & baby care guide</li>
-    <li>Post-discharge helpline</li>
-    <li>Workshops for bathing, swaddling, and breastfeeding</li>
-  </ul>
-  <p>
-    Whether it’s your first baby or fifth, Sukam is here for you — from the first contraction to your baby’s first cuddle at home.
-  </p>
-</section>
-
-
-      <section className="quiz-section">
-        <h2>🧠 Postpartum Care Quiz — Are You Ready?</h2>
-
-        <div className="progress-bar-container">
-          <div className="progress-bar" style={{ width: `${progressPercentage}%` }}></div>
-        </div>
-
-        {quizData.map((q, i) => (
-          <div key={i} className="quiz-question">
-            <p>{i + 1}. {q.question}</p>
-            <div className="options">
-              {q.options.map((opt, idx) => (
-                <button
-                  key={idx}
-                  className={`option-button ${selectedAnswers[i] === opt ? 'selected' : ''}`}
-                  onClick={() => handleOptionClick(i, opt)}
-                  disabled={showResults}
-                >
-                  {opt}
-                </button>
-              ))}
-            </div>
-          </div>
-        ))}
-
-        {!showResults && answeredCount === totalQuestions && (
-          <button className="submit-button" onClick={() => setShowResults(true)}>See Results</button>
-        )}
-
-        {showResults && (
-          <div className="results-section">
-            <p>✅ Correct Answers: {results.correct}</p>
-            <p>❌ Wrong Answers: {results.wrong}</p>
-
-            <div className="score-breakdown">
-              <h4>Detailed Score Breakdown</h4>
-              <ul>
-                {quizData.map((q, idx) => (
-                  <li key={idx}>
-                    <strong>Q{idx + 1}:</strong> {q.question} —&nbsp;
-                    <span style={{ color: selectedAnswers[idx] === q.answer ? 'green' : 'red' }}>
-                      {selectedAnswers[idx] === q.answer ? 'Correct' : 'Incorrect'} (Your Answer: {selectedAnswers[idx]})
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="results-buttons">
-              <button className="try-again-button" onClick={handleTryAgain}>Try Again</button>
-            </div>
-          </div>
-        )}
-      </section>
-    </div>
+      <GuideSection title="Sukam’s Postpartum Support – We Stay With You">
+        <ul>
+          <li>Postnatal ward with expert nurses</li>
+          <li>Lactation and infant feeding guidance</li>
+          <li>Postnatal physiotherapy for pain relief</li>
+          <li>Mental health screening & therapy</li>
+          <li>Discharge kit with mother & baby care guide</li>
+          <li>Post-discharge helpline</li>
+          <li>Workshops for bathing, swaddling, and breastfeeding</li>
+        </ul>
+        <p>
+          Whether it’s your first baby or fifth, Sukam is here for you — from the first contraction to your baby’s first cuddle at home.
+        </p>
+      </GuideSection>
+    </TreatmentGuide>
   );
-};
-
-export default IntraPostpartumCare;
+}

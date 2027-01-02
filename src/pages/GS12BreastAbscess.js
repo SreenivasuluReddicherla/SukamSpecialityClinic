@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import './RP1InfertilityInsights.css';
+import React from "react";
+import TreatmentGuide, { GuideSection } from "./TreatmentGuide";
 
 const quizData = [
   {
@@ -204,209 +204,133 @@ const quizData = [
   }
 ];
 
-const BreastAbscess = () => {
-  const [selectedAnswers, setSelectedAnswers] = useState({});
-  const [showResults, setShowResults] = useState(false);
-
-  const handleOptionClick = (questionIndex, option) => {
-    setSelectedAnswers({
-      ...selectedAnswers,
-      [questionIndex]: option
-    });
-  };
-
-  const calculateResults = () => {
-    let correct = 0;
-    quizData.forEach((q, i) => {
-      if (selectedAnswers[i] === q.answer) correct++;
-    });
-    return {
-      correct,
-      wrong: quizData.length - correct
-    };
-  };
-
-  const handleTryAgain = () => {
-    setSelectedAnswers({});
-    setShowResults(false);
-  };
-
-  const results = calculateResults();
-  const totalQuestions = quizData.length;
-  const answeredCount = Object.keys(selectedAnswers).length;
-  const progressPercentage = (answeredCount / totalQuestions) * 100;
-
+export default function BreastAbscess() {
   return (
-    <div className="infertility-container">
-      <h1>🟠 Breast Abscess</h1>
-      <p className="lead">“A painful boil that needs a quick fix.”</p>
+    <TreatmentGuide title="Breast Abscess" questions={quizData}>
+      <GuideSection title="What Is a Breast Abscess?">
+        <p>
+          A breast abscess is a painful, pus-filled infection in the breast tissue. It usually develops from untreated mastitis or a blocked milk duct,
+          most commonly in breastfeeding women. However, it may also affect non-lactating women with risk factors like smoking, diabetes, or immune suppression.
+        </p>
+      </GuideSection>
 
-      <section className="info-section">
-  <h3>💢 What Is a Breast Abscess?</h3>
-  <p>
-    A breast abscess is a painful, pus-filled infection in the breast tissue. It usually develops from untreated mastitis or a blocked milk duct,
-    most commonly in breastfeeding women. However, it may also affect non-lactating women with risk factors like smoking, diabetes, or immune suppression.
-  </p>
+      <GuideSection title="What Causes a Breast Abscess?">
+        <ul>
+          <li>Blocked milk duct → Milk stasis</li>
+          <li>Untreated mastitis (inflammation) turns infectious</li>
+          <li>Bacteria entering through cracked nipples</li>
+          <li>Poor breastfeeding technique</li>
+          <li>Smoking or diabetes in non-lactating women</li>
+        </ul>
+        <p><strong>Most common organism:</strong> <em>Staphylococcus aureus</em></p>
+      </GuideSection>
 
-  <h3>🧬 What Causes a Breast Abscess?</h3>
-  <ul>
-    <li>Blocked milk duct → Milk stasis</li>
-    <li>Untreated mastitis (inflammation) turns infectious</li>
-    <li>Bacteria entering through cracked nipples</li>
-    <li>Poor breastfeeding technique</li>
-    <li>Smoking or diabetes in non-lactating women</li>
-  </ul>
-  <p><strong>Most common organism:</strong> <em>Staphylococcus aureus</em></p>
-
-  <h3>🩺 Who Is at Risk?</h3>
-  <table>
-    <thead>
-      <tr><th>Group</th><th>Why?</th></tr>
-    </thead>
-    <tbody>
-      <tr><td>Breastfeeding mothers</td><td>Milk stasis, cracked nipples, blocked ducts</td></tr>
-      <tr><td>Smokers</td><td>Weakened immune defenses in ducts</td></tr>
-      <tr><td>Diabetic or immunocompromised</td><td>Delayed healing, increased infection risk</td></tr>
-      <tr><td>Women with nipple piercings/trauma</td><td>Entry point for bacterial infection</td></tr>
-    </tbody>
-  </table>
-
-  <h3>🔍 Common Symptoms of Breast Abscess</h3>
-  <ul>
-    <li>Localized pain, swelling, and warmth</li>
-    <li>Red, firm lump that may enlarge</li>
-    <li>Fever, chills, and body aches</li>
-    <li>Nipple discharge (possibly pus or blood)</li>
-    <li>Pain or difficulty while breastfeeding</li>
-    <li>Fatigue, feeling unwell</li>
-  </ul>
-
-  <h3>🧪 Diagnosis at Our Clinic</h3>
-  <ul>
-    <li>✅ <strong>Clinical Breast Exam:</strong> Tenderness, skin changes, lump characteristics</li>
-    <li>✅ <strong>Ultrasound:</strong> Confirms fluid collection and rules out cyst or mastitis</li>
-    <li>✅ <strong>Pus Culture:</strong> Tailors antibiotic treatment (if drainage performed)</li>
-    <li>✅ <strong>Blood Tests:</strong> CBC, CRP if fever/severe infection suspected</li>
-  </ul>
-
-  <h3>💊 Treatment Options</h3>
-  <table>
-    <thead>
-      <tr><th>Approach</th><th>Description</th></tr>
-    </thead>
-    <tbody>
-      <tr><td>Antibiotics</td><td>Broad-spectrum initially; adjusted per culture report</td></tr>
-      <tr><td>Drainage</td><td>Needle aspiration (small abscess) or I&D surgery (large or ruptured abscess)</td></tr>
-      <tr><td>Pain relief</td><td>Paracetamol, ibuprofen</td></tr>
-      <tr><td>Lactation support</td><td>Continue breastfeeding from unaffected breast; express milk from affected side</td></tr>
-      <tr><td>Wound care</td><td>Daily dressing and hygiene counseling</td></tr>
-    </tbody>
-  </table>
-
-  <h3>🔪 When Is Surgery Required?</h3>
-  <ul>
-    <li>Abscess &gt;3 cm or rupturing</li>
-    <li>Not resolving with aspiration</li>
-    <li>Extensive necrosis or fistula formation</li>
-    <li>Multiple recurrences</li>
-  </ul>
-
-  <h3>🤱 Breastfeeding Guidance</h3>
-  <ul>
-    <li>Continue breastfeeding from the other breast</li>
-    <li>Express milk from the infected side to prevent engorgement</li>
-    <li>Maintain nipple hygiene</li>
-    <li>Consult lactation expert if breastfeeding becomes painful</li>
-  </ul>
-
-  <h3>⚠️ Complications If Left Untreated</h3>
-  <ul>
-    <li>Spread of infection to surrounding tissue</li>
-    <li>Chronic abscess or fistula formation</li>
-    <li>Sepsis (in rare, severe cases)</li>
-    <li>Scarring or cosmetic distortion of breast</li>
-  </ul>
-
-  <h3>🧐 Myths vs. Facts</h3>
-  <table>
-    <thead>
-      <tr><th>Myth</th><th>Fact</th></tr>
-    </thead>
-    <tbody>
-      <tr><td>Only breastfeeding women get abscesses</td><td>Can occur in non-lactating women too</td></tr>
-      <tr><td>You must stop breastfeeding</td><td>Breastfeeding is usually continued with care</td></tr>
-      <tr><td>All breast lumps are cancer</td><td>Abscesses are infections, not tumors</td></tr>
-      <tr><td>Surgery always leaves a scar</td><td>Minimal scarring possible with expert care</td></tr>
-    </tbody>
-  </table>
-
-  <h3>🏥 How We Manage Breast Abscess at Sukam Speciality and Fertility Clinic</h3>
-  <ul>
-    <li>✅ Rapid diagnosis with bedside ultrasound</li>
-    <li>✅ On-the-spot aspiration or minor surgical drainage</li>
-    <li>✅ Early antibiotic therapy tailored to the infection</li>
-    <li>✅ Wound dressing support and at-home guidance</li>
-    <li>✅ Lactation support and pain relief</li>
-    <li>✅ Follow-up to ensure healing and cosmetic care</li>
-  </ul>
-</section>
-
-      <section className="quiz-section">
-        <h2>🧠 Quick Quiz — Breast Abscess</h2>
-
-        <div className="progress-bar-container">
-          <div className="progress-bar" style={{ width: `${progressPercentage}%` }}></div>
+      <GuideSection title="Who Is at Risk?">
+        <div className="guide-table" role="region" aria-label="Who Is at Risk?" tabIndex={0}>
+          <table>
+            <thead>
+              <tr><th>Group</th><th>Why?</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Breastfeeding mothers</td><td>Milk stasis, cracked nipples, blocked ducts</td></tr>
+              <tr><td>Smokers</td><td>Weakened immune defenses in ducts</td></tr>
+              <tr><td>Diabetic or immunocompromised</td><td>Delayed healing, increased infection risk</td></tr>
+              <tr><td>Women with nipple piercings/trauma</td><td>Entry point for bacterial infection</td></tr>
+            </tbody>
+          </table>
         </div>
+      </GuideSection>
 
-        {quizData.map((q, i) => (
-          <div key={i} className="quiz-question">
-            <p>{i + 1}. {q.question}</p>
-            <div className="options">
-              {q.options.map((opt, idx) => (
-                <button
-                  key={idx}
-                  className={`option-button ${selectedAnswers[i] === opt ? 'selected' : ''}`}
-                  onClick={() => handleOptionClick(i, opt)}
-                  disabled={showResults}
-                >
-                  {opt}
-                </button>
-              ))}
-            </div>
-          </div>
-        ))}
+      <GuideSection title="Common Symptoms of Breast Abscess">
+        <ul>
+          <li>Localized pain, swelling, and warmth</li>
+          <li>Red, firm lump that may enlarge</li>
+          <li>Fever, chills, and body aches</li>
+          <li>Nipple discharge (possibly pus or blood)</li>
+          <li>Pain or difficulty while breastfeeding</li>
+          <li>Fatigue, feeling unwell</li>
+        </ul>
+      </GuideSection>
 
-        {!showResults && answeredCount === totalQuestions && (
-          <button className="submit-button" onClick={() => setShowResults(true)}>See Results</button>
-        )}
+      <GuideSection title="Diagnosis at Our Clinic">
+        <ul>
+          <li><strong>Clinical Breast Exam:</strong> Tenderness, skin changes, lump characteristics</li>
+          <li><strong>Ultrasound:</strong> Confirms fluid collection and rules out cyst or mastitis</li>
+          <li><strong>Pus Culture:</strong> Tailors antibiotic treatment (if drainage performed)</li>
+          <li><strong>Blood Tests:</strong> CBC, CRP if fever/severe infection suspected</li>
+        </ul>
+      </GuideSection>
 
-        {showResults && (
-          <div className="results-section">
-            <p>✅ Correct Answers: {results.correct}</p>
-            <p>❌ Wrong Answers: {results.wrong}</p>
+      <GuideSection title="Treatment Options">
+        <div className="guide-table" role="region" aria-label="Treatment Options" tabIndex={0}>
+          <table>
+            <thead>
+              <tr><th>Approach</th><th>Description</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Antibiotics</td><td>Broad-spectrum initially; adjusted per culture report</td></tr>
+              <tr><td>Drainage</td><td>Needle aspiration (small abscess) or I&D surgery (large or ruptured abscess)</td></tr>
+              <tr><td>Pain relief</td><td>Paracetamol, ibuprofen</td></tr>
+              <tr><td>Lactation support</td><td>Continue breastfeeding from unaffected breast; express milk from affected side</td></tr>
+              <tr><td>Wound care</td><td>Daily dressing and hygiene counseling</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </GuideSection>
 
-            <div className="score-breakdown">
-              <h4>Detailed Score Breakdown</h4>
-              <ul>
-                {quizData.map((q, idx) => (
-                  <li key={idx}>
-                    <strong>Q{idx + 1}:</strong> {q.question} —&nbsp;
-                    <span style={{ color: selectedAnswers[idx] === q.answer ? 'green' : 'red' }}>
-                      {selectedAnswers[idx] === q.answer ? 'Correct' : 'Incorrect'} (Your Answer: {selectedAnswers[idx]})
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+      <GuideSection title="When Is Surgery Required?">
+        <ul>
+          <li>Abscess &gt;3 cm or rupturing</li>
+          <li>Not resolving with aspiration</li>
+          <li>Extensive necrosis or fistula formation</li>
+          <li>Multiple recurrences</li>
+        </ul>
+      </GuideSection>
 
-            <div className="results-buttons">
-              <button className="try-again-button" onClick={handleTryAgain}>Try Again</button>
-            </div>
-          </div>
-        )}
-      </section>
-    </div>
+      <GuideSection title="Breastfeeding Guidance">
+        <ul>
+          <li>Continue breastfeeding from the other breast</li>
+          <li>Express milk from the infected side to prevent engorgement</li>
+          <li>Maintain nipple hygiene</li>
+          <li>Consult lactation expert if breastfeeding becomes painful</li>
+        </ul>
+      </GuideSection>
+
+      <GuideSection title="Complications If Left Untreated">
+        <ul>
+          <li>Spread of infection to surrounding tissue</li>
+          <li>Chronic abscess or fistula formation</li>
+          <li>Sepsis (in rare, severe cases)</li>
+          <li>Scarring or cosmetic distortion of breast</li>
+        </ul>
+      </GuideSection>
+
+      <GuideSection title="Myths vs. Facts">
+        <div className="guide-table" role="region" aria-label="Myths vs. Facts" tabIndex={0}>
+          <table>
+            <thead>
+              <tr><th>Myth</th><th>Fact</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Only breastfeeding women get abscesses</td><td>Can occur in non-lactating women too</td></tr>
+              <tr><td>You must stop breastfeeding</td><td>Breastfeeding is usually continued with care</td></tr>
+              <tr><td>All breast lumps are cancer</td><td>Abscesses are infections, not tumors</td></tr>
+              <tr><td>Surgery always leaves a scar</td><td>Minimal scarring possible with expert care</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </GuideSection>
+
+      <GuideSection title="How We Manage Breast Abscess at Sukam Speciality and Fertility Clinic">
+        <ul>
+          <li>Rapid diagnosis with bedside ultrasound</li>
+          <li>On-the-spot aspiration or minor surgical drainage</li>
+          <li>Early antibiotic therapy tailored to the infection</li>
+          <li>Wound dressing support and at-home guidance</li>
+          <li>Lactation support and pain relief</li>
+          <li>Follow-up to ensure healing and cosmetic care</li>
+        </ul>
+      </GuideSection>
+    </TreatmentGuide>
   );
-};
-
-export default BreastAbscess;
+}

@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import './RP1InfertilityInsights.css';
+import React from "react";
+import TreatmentGuide, { GuideSection } from "./TreatmentGuide";
 
 const quizData = [
   {
@@ -104,249 +104,170 @@ const quizData = [
   }
 ];
 
-const GallStoneDisease = () => {
-  const [selectedAnswers, setSelectedAnswers] = useState({});
-  const [showResults, setShowResults] = useState(false);
-
-  const handleOptionClick = (questionIndex, option) => {
-    setSelectedAnswers({
-      ...selectedAnswers,
-      [questionIndex]: option
-    });
-  };
-
-  const calculateResults = () => {
-    let correct = 0;
-    quizData.forEach((q, i) => {
-      if (selectedAnswers[i] === q.answer) correct++;
-    });
-    return {
-      correct,
-      wrong: quizData.length - correct
-    };
-  };
-
-  const handleTryAgain = () => {
-    setSelectedAnswers({});
-    setShowResults(false);
-  };
-
-  const results = calculateResults();
-  const totalQuestions = quizData.length;
-  const answeredCount = Object.keys(selectedAnswers).length;
-  const progressPercentage = (answeredCount / totalQuestions) * 100;
-
+export default function GallStoneDisease() {
   return (
-    <div className="infertility-container">
-      <h1>🟠 Gall Stone Disease</h1>
-      <p className="lead">“Hard stones, sharp pain, soft groans.”</p>
+    <TreatmentGuide title="Gall Stone Disease" questions={quizData}>
+      <GuideSection title="A Common but Misunderstood Problem">
+        <p>
+          Gallstone disease affects millions — yet many suffer in silence or ignore early signs. These hardened deposits formed inside the gallbladder may remain silent or trigger pain, inflammation, jaundice, or even life-threatening pancreatitis. They're not just a digestive inconvenience — they can become emergencies.
+        </p>
+      </GuideSection>
 
-      <section className="info-section">
-  <h3>🪨 A Common but Misunderstood Problem</h3>
-  <p>
-    Gallstone disease affects millions — yet many suffer in silence or ignore early signs. These hardened deposits formed inside the gallbladder may remain silent or trigger pain, inflammation, jaundice, or even life-threatening pancreatitis. They're not just a digestive inconvenience — they can become emergencies.
-  </p>
+      <GuideSection title="How Do Gallstones Form?">
+        <p>
+          The gallbladder stores bile, a digestive fluid made by the liver. When bile components — cholesterol, bile salts, and pigments — become imbalanced, solid crystals form and clump into stones.
+        </p>
+        <ul>
+          <li>🟡 <strong>Cholesterol Stones</strong> – Most common, yellow-green</li>
+          <li>⚫ <strong>Pigment Stones</strong> – Black/brown, formed from excess bilirubin</li>
+          <li>🌀 <strong>Mixed Stones</strong> – Combination of cholesterol and pigment</li>
+        </ul>
+      </GuideSection>
 
-  <h3>🧪 How Do Gallstones Form?</h3>
-  <p>
-    The gallbladder stores bile, a digestive fluid made by the liver. When bile components — cholesterol, bile salts, and pigments — become imbalanced, solid crystals form and clump into stones.
-  </p>
-  <ul>
-    <li>🟡 <strong>Cholesterol Stones</strong> – Most common, yellow-green</li>
-    <li>⚫ <strong>Pigment Stones</strong> – Black/brown, formed from excess bilirubin</li>
-    <li>🌀 <strong>Mixed Stones</strong> – Combination of cholesterol and pigment</li>
-  </ul>
+      <GuideSection title="Who’s at Risk?">
+        <p>Classic memory aid: <strong>5 F’s – Fat, Forty, Female, Fertile, Fair-skinned</strong></p>
+        <ul>
+          <li>Women (especially pregnancy or post-pregnancy)</li>
+          <li>Age above 40 years</li>
+          <li>Obesity or rapid weight loss</li>
+          <li>Sedentary lifestyle</li>
+          <li>Diabetes or insulin resistance</li>
+          <li>High-fat, low-fiber diet</li>
+          <li>Family history of gallstones</li>
+          <li>Oral contraceptive or estrogen therapy</li>
+        </ul>
+      </GuideSection>
 
-  <h3>⚠️ Who’s at Risk?</h3>
-  <p>Classic memory aid: <strong>5 F’s – Fat, Forty, Female, Fertile, Fair-skinned</strong></p>
-  <ul>
-    <li>Women (especially pregnancy or post-pregnancy)</li>
-    <li>Age above 40 years</li>
-    <li>Obesity or rapid weight loss</li>
-    <li>Sedentary lifestyle</li>
-    <li>Diabetes or insulin resistance</li>
-    <li>High-fat, low-fiber diet</li>
-    <li>Family history of gallstones</li>
-    <li>Oral contraceptive or estrogen therapy</li>
-  </ul>
+      <GuideSection title="How It Strikes: Signs You Can’t Ignore">
+        <ul>
+          <li>Sudden pain in the upper right abdomen (often post-meal)</li>
+          <li>Pain radiating to right shoulder blade or back</li>
+          <li>Nausea, vomiting, bloating</li>
+          <li>Fever with chills (if infection)</li>
+          <li>Yellow eyes or dark urine (if bile duct involved)</li>
+        </ul>
+        <p>
+          A classic "gallbladder attack" lasts 30 minutes to several hours — don’t wait it out if it recurs.
+        </p>
+      </GuideSection>
 
-  <h3>📍 How It Strikes: Signs You Can’t Ignore</h3>
-  <ul>
-    <li>Sudden pain in the upper right abdomen (often post-meal)</li>
-    <li>Pain radiating to right shoulder blade or back</li>
-    <li>Nausea, vomiting, bloating</li>
-    <li>Fever with chills (if infection)</li>
-    <li>Yellow eyes or dark urine (if bile duct involved)</li>
-  </ul>
-  <p>
-    A classic "gallbladder attack" lasts 30 minutes to several hours — don’t wait it out if it recurs.
-  </p>
-
-  <h3>🔥 When It Gets Serious</h3>
-  <table>
-    <thead>
-      <tr>
-        <th>Complication</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><strong>Cholecystitis</strong></td>
-        <td>Gallbladder inflammation with fever, tenderness</td>
-      </tr>
-      <tr>
-        <td><strong>Choledocholithiasis</strong></td>
-        <td>Stone in bile duct — causes jaundice, needs urgent ERCP</td>
-      </tr>
-      <tr>
-        <td><strong>Pancreatitis</strong></td>
-        <td>Blocked pancreatic duct — medical emergency</td>
-      </tr>
-      <tr>
-        <td><strong>Empyema</strong></td>
-        <td>Pus in gallbladder — needs emergency surgery</td>
-      </tr>
-      <tr>
-        <td><strong>Gallbladder perforation</strong></td>
-        <td>Rupture — rare but life-threatening</td>
-      </tr>
-    </tbody>
-  </table>
-
-  <h3>🩻 How It’s Diagnosed</h3>
-  <ul>
-    <li>Abdominal ultrasound – first and most accurate test</li>
-    <li>Liver function tests – check bilirubin, ALP, AST/ALT</li>
-    <li>MRCP – if bile duct involvement is suspected</li>
-    <li>CT scan – if complications suspected</li>
-    <li>ERCP – for bile duct stone removal and stenting</li>
-  </ul>
-
-  <h3>🛠️ How Is It Treated?</h3>
-  <h4>✅ Asymptomatic Stones</h4>
-  <ul>
-    <li>No surgery needed in most cases</li>
-    <li>Monitoring if patient is high-risk or symptomatic in future</li>
-  </ul>
-
-  <h4>✅ Symptomatic Gallstones</h4>
-  <ul>
-    <li><strong>Laparoscopic cholecystectomy</strong> – 30–60 minute keyhole surgery</li>
-    <li>Open surgery – reserved for severe or complicated cases</li>
-  </ul>
-
-  <h4>✅ Bile Duct Stones</h4>
-  <ul>
-    <li><strong>ERCP</strong> – For removal before or after gallbladder surgery</li>
-  </ul>
-
-  <h3>🏥 What We Offer at Sukam Specialty Clinic</h3>
-  <ul>
-    <li>✅ Bedside ultrasound + LFT for all suspected gallstone cases</li>
-    <li>✅ Symptom classification – silent vs active disease</li>
-    <li>✅ Pre-op optimization: sugar control, infection screen, anesthesia clearance</li>
-    <li>✅ Rapid referral for <strong>laparoscopic day-care surgery</strong></li>
-    <li>✅ Post-op dietary and lifestyle counseling</li>
-  </ul>
-
-  <h3>🧘‍♀️ Life After Gallbladder Removal</h3>
-  <ul>
-    <li>Most people live normally without a gallbladder</li>
-    <li>Bile flows directly from liver to intestine</li>
-    <li>Mild bloating or loose stools may occur initially</li>
-    <li>Advised: avoid binge eating oily/spicy foods long-term</li>
-  </ul>
-
-  <h3>🔍 Myths vs. Facts</h3>
-  <table>
-    <thead>
-      <tr>
-        <th>Myth</th>
-        <th>Fact</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>Home remedies dissolve gallstones</td>
-        <td>Only very tiny cholesterol stones may dissolve — surgery is definitive</td>
-      </tr>
-      <tr>
-        <td>Surgery is risky and leaves scars</td>
-        <td>Laparoscopic surgery is minimally invasive and safe</td>
-      </tr>
-      <tr>
-        <td>Gallstones can be flushed by diet</td>
-        <td>No scientific evidence supports this claim</td>
-      </tr>
-      <tr>
-        <td>Stones come back after removal</td>
-        <td>No — gallbladder is removed, so recurrence is not possible</td>
-      </tr>
-      <tr>
-        <td>Wait until the pain is unbearable</td>
-        <td>Delaying can cause complications — early surgery is safer</td>
-      </tr>
-    </tbody>
-  </table>
-</section>
-
-      <section className="quiz-section">
-        <h2>🧠 Quick Quiz — Gall Stone Disease</h2>
-
-        <div className="progress-bar-container">
-          <div className="progress-bar" style={{ width: `${progressPercentage}%` }}></div>
+      <GuideSection title="When It Gets Serious">
+        <div className="guide-table" role="region" aria-label="When It Gets Serious" tabIndex={0}>
+          <table>
+            <thead>
+              <tr>
+                <th>Complication</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Cholecystitis</strong></td>
+                <td>Gallbladder inflammation with fever, tenderness</td>
+              </tr>
+              <tr>
+                <td><strong>Choledocholithiasis</strong></td>
+                <td>Stone in bile duct — causes jaundice, needs urgent ERCP</td>
+              </tr>
+              <tr>
+                <td><strong>Pancreatitis</strong></td>
+                <td>Blocked pancreatic duct — medical emergency</td>
+              </tr>
+              <tr>
+                <td><strong>Empyema</strong></td>
+                <td>Pus in gallbladder — needs emergency surgery</td>
+              </tr>
+              <tr>
+                <td><strong>Gallbladder perforation</strong></td>
+                <td>Rupture — rare but life-threatening</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
+      </GuideSection>
 
-        {quizData.map((q, i) => (
-          <div key={i} className="quiz-question">
-            <p>{i + 1}. {q.question}</p>
-            <div className="options">
-              {q.options.map((opt, idx) => (
-                <button
-                  key={idx}
-                  className={`option-button ${selectedAnswers[i] === opt ? 'selected' : ''}`}
-                  onClick={() => handleOptionClick(i, opt)}
-                  disabled={showResults}
-                >
-                  {opt}
-                </button>
-              ))}
-            </div>
-          </div>
-        ))}
+      <GuideSection title="How It’s Diagnosed">
+        <ul>
+          <li>Abdominal ultrasound – first and most accurate test</li>
+          <li>Liver function tests – check bilirubin, ALP, AST/ALT</li>
+          <li>MRCP – if bile duct involvement is suspected</li>
+          <li>CT scan – if complications suspected</li>
+          <li>ERCP – for bile duct stone removal and stenting</li>
+        </ul>
+      </GuideSection>
 
-        {!showResults && answeredCount === totalQuestions && (
-          <button className="submit-button" onClick={() => setShowResults(true)}>See Results</button>
-        )}
+      <GuideSection title="How Is It Treated?">
+        <h3>Asymptomatic Stones</h3>
+        <ul>
+          <li>No surgery needed in most cases</li>
+          <li>Monitoring if patient is high-risk or symptomatic in future</li>
+        </ul>
 
-        {showResults && (
-          <div className="results-section">
-            <p>✅ Correct Answers: {results.correct}</p>
-            <p>❌ Wrong Answers: {results.wrong}</p>
+        <h3>Symptomatic Gallstones</h3>
+        <ul>
+          <li><strong>Laparoscopic cholecystectomy</strong> – 30–60 minute keyhole surgery</li>
+          <li>Open surgery – reserved for severe or complicated cases</li>
+        </ul>
 
-            <div className="score-breakdown">
-              <h4>Detailed Score Breakdown</h4>
-              <ul>
-                {quizData.map((q, idx) => (
-                  <li key={idx}>
-                    <strong>Q{idx + 1}:</strong> {q.question} —&nbsp;
-                    <span style={{ color: selectedAnswers[idx] === q.answer ? 'green' : 'red' }}>
-                      {selectedAnswers[idx] === q.answer ? 'Correct' : `Incorrect (Your Answer: ${selectedAnswers[idx]})`}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+        <h3>Bile Duct Stones</h3>
+        <ul>
+          <li><strong>ERCP</strong> – For removal before or after gallbladder surgery</li>
+        </ul>
+      </GuideSection>
 
-            <div className="results-buttons">
-              <button className="try-again-button" onClick={handleTryAgain}>Try Again</button>
-            </div>
-          </div>
-        )}
-      </section>
-    </div>
+      <GuideSection title="What We Offer at Sukam Specialty Clinic">
+        <ul>
+          <li>Bedside ultrasound + LFT for all suspected gallstone cases</li>
+          <li>Symptom classification – silent vs active disease</li>
+          <li>Pre-op optimization: sugar control, infection screen, anesthesia clearance</li>
+          <li>Rapid referral for <strong>laparoscopic day-care surgery</strong></li>
+          <li>Post-op dietary and lifestyle counseling</li>
+        </ul>
+      </GuideSection>
+
+      <GuideSection title="Life After Gallbladder Removal">
+        <ul>
+          <li>Most people live normally without a gallbladder</li>
+          <li>Bile flows directly from liver to intestine</li>
+          <li>Mild bloating or loose stools may occur initially</li>
+          <li>Advised: avoid binge eating oily/spicy foods long-term</li>
+        </ul>
+      </GuideSection>
+
+      <GuideSection title="Myths vs. Facts">
+        <div className="guide-table" role="region" aria-label="Myths vs. Facts" tabIndex={0}>
+          <table>
+            <thead>
+              <tr>
+                <th>Myth</th>
+                <th>Fact</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Home remedies dissolve gallstones</td>
+                <td>Only very tiny cholesterol stones may dissolve — surgery is definitive</td>
+              </tr>
+              <tr>
+                <td>Surgery is risky and leaves scars</td>
+                <td>Laparoscopic surgery is minimally invasive and safe</td>
+              </tr>
+              <tr>
+                <td>Gallstones can be flushed by diet</td>
+                <td>No scientific evidence supports this claim</td>
+              </tr>
+              <tr>
+                <td>Stones come back after removal</td>
+                <td>No — gallbladder is removed, so recurrence is not possible</td>
+              </tr>
+              <tr>
+                <td>Wait until the pain is unbearable</td>
+                <td>Delaying can cause complications — early surgery is safer</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </GuideSection>
+    </TreatmentGuide>
   );
-};
-
-export default GallStoneDisease;
+}

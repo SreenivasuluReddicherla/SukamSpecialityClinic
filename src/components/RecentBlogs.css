@@ -38,19 +38,22 @@
   align-items: stretch;
   padding: 0;
   gap: 0;
-  background: #eaf7fb;
+  background: linear-gradient(#fdf6f4 54%, #ffedf3);
   border-radius: 22px;
   overflow: hidden;
 }
 .journal-story:first-child img {
   width: 100%;
   aspect-ratio: 2;
-  object-position: 83% center;
+  object-fit: contain;
+  margin-top: 12px;
   border-radius: 0;
   flex: 1;
   min-height: 0;
 }
 .journal-story:first-child div { padding: clamp(20px, 2vw, 34px); }
+.journal-story .journal-summary { font-size: 1.04rem; line-height: 1.6; margin: 12px 0; color: #344e62; }
+.journal-story:nth-child(2) img { object-position: center 20%; }
 .journal-story:first-child h3 { font-size: clamp(1.45rem, 2.1vw, 2.1rem); line-height: 1.18; }
 .journal-story strong { display: inline-flex; gap: 10px; align-items: center; color: var(--clinic-link); margin-top: 22px; }
 @media (max-width: 860px) {

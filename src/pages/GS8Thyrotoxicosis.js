@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import './RP1InfertilityInsights.css';
+import React from "react";
+import TreatmentGuide, { GuideSection } from "./TreatmentGuide";
 
 const quizData = [
   {
@@ -204,202 +204,128 @@ const quizData = [
   }
 ];
 
-const Thyrotoxicosis = () => {
-  const [selectedAnswers, setSelectedAnswers] = useState({});
-  const [showResults, setShowResults] = useState(false);
-
-  const handleOptionClick = (questionIndex, option) => {
-    setSelectedAnswers({ ...selectedAnswers, [questionIndex]: option });
-  };
-
-  const calculateResults = () => {
-    let correct = 0;
-    quizData.forEach((q, i) => {
-      if (selectedAnswers[i] === q.answer) correct++;
-    });
-    return { correct, wrong: quizData.length - correct };
-  };
-
-  const handleTryAgain = () => {
-    setSelectedAnswers({});
-    setShowResults(false);
-  };
-
-  const results = calculateResults();
-  const totalQuestions = quizData.length;
-  const answeredCount = Object.keys(selectedAnswers).length;
-  const progressPercentage = (answeredCount / totalQuestions) * 100;
-
+export default function Thyrotoxicosis() {
   return (
-    <div className="infertility-container">
-      <h1>🟠 Thyrotoxicosis</h1>
-      <p className="lead">“Thyroid in overdrive, body on edge.”</p>
+    <TreatmentGuide title="Thyrotoxicosis" questions={quizData}>
+      <GuideSection title="What Is Thyrotoxicosis?">
+        <p>
+          Thyrotoxicosis is a condition where the blood has excess thyroid hormones, causing the body’s metabolism to run in overdrive.
+          While often caused by hyperthyroidism (overactive thyroid), it can also result from inflammation, medication, or hormone overuse.
+        </p>
+        <p>
+          <strong>Note:</strong> Hyperthyroidism is one cause of thyrotoxicosis. Thyrotoxicosis describes the clinical state of excess hormones, regardless of source.
+        </p>
+      </GuideSection>
 
-      <section className="info-section">
-  <h3>🔥 What Is Thyrotoxicosis?</h3>
-  <p>
-    Thyrotoxicosis is a condition where the blood has excess thyroid hormones, causing the body’s metabolism to run in overdrive.
-    While often caused by hyperthyroidism (overactive thyroid), it can also result from inflammation, medication, or hormone overuse.
-  </p>
-  <p>
-    <strong>Note:</strong> Hyperthyroidism is one cause of thyrotoxicosis. Thyrotoxicosis describes the clinical state of excess hormones, regardless of source.
-  </p>
+      <GuideSection title="Why It Matters">
+        <ul>
+          <li>Heart rhythm abnormalities (e.g., atrial fibrillation)</li>
+          <li>Osteoporosis and muscle wasting</li>
+          <li>Weight loss despite good appetite</li>
+          <li>Menstrual irregularities and infertility</li>
+          <li>Thyroid storm – a rare, life-threatening emergency</li>
+        </ul>
+      </GuideSection>
 
-  <h3>⚠️ Why It Matters</h3>
-  <ul>
-    <li>Heart rhythm abnormalities (e.g., atrial fibrillation)</li>
-    <li>Osteoporosis and muscle wasting</li>
-    <li>Weight loss despite good appetite</li>
-    <li>Menstrual irregularities and infertility</li>
-    <li>Thyroid storm – a rare, life-threatening emergency</li>
-  </ul>
-
-  <h3>🧠 Common Symptoms</h3>
-  <table>
-    <thead>
-      <tr><th>System Affected</th><th>Symptoms</th></tr>
-    </thead>
-    <tbody>
-      <tr><td>Metabolic</td><td>Weight loss, heat intolerance</td></tr>
-      <tr><td>Cardiac</td><td>Palpitations, rapid heartbeat</td></tr>
-      <tr><td>Neurologic</td><td>Anxiety, restlessness, insomnia, tremors</td></tr>
-      <tr><td>Gastrointestinal</td><td>Frequent stools, diarrhea</td></tr>
-      <tr><td>Skin & Hair</td><td>Hair thinning, excessive sweating</td></tr>
-      <tr><td>Reproductive</td><td>Irregular periods, decreased libido</td></tr>
-      <tr><td>Ocular (Graves')</td><td>Bulging eyes, dry or gritty sensation</td></tr>
-    </tbody>
-  </table>
-
-  <h3>📌 Common Causes of Thyrotoxicosis</h3>
-  <ul>
-    <li>Graves’ disease – autoimmune overactivity of thyroid</li>
-    <li>Toxic multinodular goiter or toxic adenoma</li>
-    <li>Subacute or silent thyroiditis (inflammation)</li>
-    <li>Excess iodine intake (e.g., amiodarone, contrast dyes)</li>
-    <li>Overuse of thyroxine medication (TSH suppression)</li>
-    <li>Rarely, hormone-secreting thyroid cancer</li>
-  </ul>
-
-  <h3>🔬 How It’s Diagnosed</h3>
-  <ul>
-    <li>✅ <strong>TSH, T3, T4:</strong> Low TSH, high T3/T4 confirm diagnosis</li>
-    <li>✅ <strong>Anti-TSH receptor antibody:</strong> Confirms Graves’ disease</li>
-    <li>✅ <strong>Ultrasound Neck:</strong> Detects nodules, vascularity</li>
-    <li>✅ <strong>Thyroid Scan (Scintigraphy):</strong> Distinguishes diffuse vs. nodular activity</li>
-    <li>✅ <strong>Anti-TPO antibodies:</strong> Suggest autoimmune thyroiditis</li>
-  </ul>
-
-  <h3>💊 Treatment Options</h3>
-  <ul>
-    <li>🔹 <strong>Medications:</strong>
-      <ul>
-        <li>Antithyroid drugs (methimazole, carbimazole)</li>
-        <li>Beta-blockers (propranolol) to control symptoms</li>
-      </ul>
-    </li>
-    <li>🔹 <strong>Radioactive Iodine Therapy:</strong> Used to shrink overactive thyroid tissue</li>
-    <li>🔹 <strong>Surgery (Thyroidectomy):</strong> For large goiters, recurrent disease, or poor medication tolerance</li>
-  </ul>
-
-  <h3>👁️ Graves’ Eye Disease (Thyroid Orbitopathy)</h3>
-  <ul>
-    <li>Bulging or protruding eyes</li>
-    <li>Redness, watering, double vision</li>
-    <li>Dry, gritty sensation</li>
-    <li>Ophthalmology referral may be required</li>
-  </ul>
-
-  <h3>🚨 Complications If Untreated</h3>
-  <ul>
-    <li>Heart failure, arrhythmias</li>
-    <li>Osteoporosis and fractures</li>
-    <li>Muscle weakness, fatigue</li>
-    <li>Infertility or miscarriage</li>
-    <li>Thyroid storm (fever, coma, shock)</li>
-  </ul>
-
-  <h3>🧐 Myths vs. Facts</h3>
-  <table>
-    <thead>
-      <tr><th>Myth</th><th>Fact</th></tr>
-    </thead>
-    <tbody>
-      <tr><td>Only women get thyrotoxicosis</td><td>More common in women but affects men too</td></tr>
-      <tr><td>Weight loss is healthy</td><td>In thyrotoxicosis, it’s dangerous and muscle-wasting</td></tr>
-      <tr><td>Can be treated with diet alone</td><td>Medical therapy is usually required</td></tr>
-      <tr><td>Low TSH always means treatment</td><td>Needs evaluation with T3/T4 and symptoms</td></tr>
-    </tbody>
-  </table>
-
-  <h3>🏥 Our Approach to Thyrotoxicosis at Sukam Speciality and Fertility Clinic</h3>
-  <ol>
-    <li><strong>Detailed Consultation:</strong> History, vitals, thyroid size, eye exam</li>
-    <li><strong>On-Site Thyroid Profile:</strong> TSH, T3, T4, antibodies with rapid reports</li>
-    <li><strong>Ultrasound Evaluation:</strong> To assess gland size, nodules, and blood flow</li>
-    <li><strong>Specialist Referrals:</strong> Cardiology for palpitations; ophthalmology if eye signs</li>
-    <li><strong>Custom Treatment Plan:</strong> Medications, RAI, or surgery tailored to need</li>
-    <li><strong>Follow-Up Every 4–8 Weeks:</strong> For dose adjustments and progress</li>
-    <li><strong>Lifestyle Counseling:</strong> Sleep, hydration, diet, and stress control</li>
-  </ol>
-</section>
-
-
-      <section className="quiz-section">
-        <h2>🧠 Thyrotoxicosis Quiz — Test Your Knowledge!</h2>
-
-        <div className="progress-bar-container">
-          <div className="progress-bar" style={{ width: `${progressPercentage}%` }}></div>
+      <GuideSection title="Common Symptoms">
+        <div className="guide-table" role="region" aria-label="Common Symptoms" tabIndex={0}>
+          <table>
+            <thead>
+              <tr><th>System Affected</th><th>Symptoms</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Metabolic</td><td>Weight loss, heat intolerance</td></tr>
+              <tr><td>Cardiac</td><td>Palpitations, rapid heartbeat</td></tr>
+              <tr><td>Neurologic</td><td>Anxiety, restlessness, insomnia, tremors</td></tr>
+              <tr><td>Gastrointestinal</td><td>Frequent stools, diarrhea</td></tr>
+              <tr><td>Skin & Hair</td><td>Hair thinning, excessive sweating</td></tr>
+              <tr><td>Reproductive</td><td>Irregular periods, decreased libido</td></tr>
+              <tr><td>Ocular (Graves')</td><td>Bulging eyes, dry or gritty sensation</td></tr>
+            </tbody>
+          </table>
         </div>
+      </GuideSection>
 
-        {quizData.map((q, i) => (
-          <div key={i} className="quiz-question">
-            <p>{i + 1}. {q.question}</p>
-            <div className="options">
-              {q.options.map((opt, idx) => (
-                <button
-                  key={idx}
-                  className={`option-button ${selectedAnswers[i] === opt ? 'selected' : ''}`}
-                  onClick={() => handleOptionClick(i, opt)}
-                  disabled={showResults}
-                >
-                  {opt}
-                </button>
-              ))}
-            </div>
-          </div>
-        ))}
+      <GuideSection title="Common Causes of Thyrotoxicosis">
+        <ul>
+          <li>Graves’ disease – autoimmune overactivity of thyroid</li>
+          <li>Toxic multinodular goiter or toxic adenoma</li>
+          <li>Subacute or silent thyroiditis (inflammation)</li>
+          <li>Excess iodine intake (e.g., amiodarone, contrast dyes)</li>
+          <li>Overuse of thyroxine medication (TSH suppression)</li>
+          <li>Rarely, hormone-secreting thyroid cancer</li>
+        </ul>
+      </GuideSection>
 
-        {!showResults && answeredCount === totalQuestions && (
-          <button className="submit-button" onClick={() => setShowResults(true)}>See Results</button>
-        )}
+      <GuideSection title="How It’s Diagnosed">
+        <ul>
+          <li><strong>TSH, T3, T4:</strong> Low TSH, high T3/T4 confirm diagnosis</li>
+          <li><strong>Anti-TSH receptor antibody:</strong> Confirms Graves’ disease</li>
+          <li><strong>Ultrasound Neck:</strong> Detects nodules, vascularity</li>
+          <li><strong>Thyroid Scan (Scintigraphy):</strong> Distinguishes diffuse vs. nodular activity</li>
+          <li><strong>Anti-TPO antibodies:</strong> Suggest autoimmune thyroiditis</li>
+        </ul>
+      </GuideSection>
 
-        {showResults && (
-          <div className="results-section">
-            <p>✅ Correct Answers: {results.correct}</p>
-            <p>❌ Wrong Answers: {results.wrong}</p>
+      <GuideSection title="Treatment Options">
+        <ul>
+          <li><strong>Medications:</strong>
+            <ul>
+              <li>Antithyroid drugs (methimazole, carbimazole)</li>
+              <li>Beta-blockers (propranolol) to control symptoms</li>
+            </ul>
+          </li>
+          <li><strong>Radioactive Iodine Therapy:</strong> Used to shrink overactive thyroid tissue</li>
+          <li><strong>Surgery (Thyroidectomy):</strong> For large goiters, recurrent disease, or poor medication tolerance</li>
+        </ul>
+      </GuideSection>
 
-            <div className="score-breakdown">
-              <h4>Detailed Score Breakdown</h4>
-              <ul>
-                {quizData.map((q, idx) => (
-                  <li key={idx}>
-                    <strong>Q{idx + 1}:</strong> {q.question} —&nbsp;
-                    <span style={{ color: selectedAnswers[idx] === q.answer ? 'green' : 'red' }}>
-                      {selectedAnswers[idx] === q.answer ? 'Correct' : 'Incorrect'} (Your Answer: {selectedAnswers[idx]})
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+      <GuideSection title="Graves’ Eye Disease (Thyroid Orbitopathy)">
+        <ul>
+          <li>Bulging or protruding eyes</li>
+          <li>Redness, watering, double vision</li>
+          <li>Dry, gritty sensation</li>
+          <li>Ophthalmology referral may be required</li>
+        </ul>
+      </GuideSection>
 
-            <div className="results-buttons">
-              <button className="try-again-button" onClick={handleTryAgain}>Try Again</button>
-            </div>
-          </div>
-        )}
-      </section>
-    </div>
+      <GuideSection title="Complications If Untreated">
+        <ul>
+          <li>Heart failure, arrhythmias</li>
+          <li>Osteoporosis and fractures</li>
+          <li>Muscle weakness, fatigue</li>
+          <li>Infertility or miscarriage</li>
+          <li>Thyroid storm (fever, coma, shock)</li>
+        </ul>
+      </GuideSection>
+
+      <GuideSection title="Myths vs. Facts">
+        <div className="guide-table" role="region" aria-label="Myths vs. Facts" tabIndex={0}>
+          <table>
+            <thead>
+              <tr><th>Myth</th><th>Fact</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Only women get thyrotoxicosis</td><td>More common in women but affects men too</td></tr>
+              <tr><td>Weight loss is healthy</td><td>In thyrotoxicosis, it’s dangerous and muscle-wasting</td></tr>
+              <tr><td>Can be treated with diet alone</td><td>Medical therapy is usually required</td></tr>
+              <tr><td>Low TSH always means treatment</td><td>Needs evaluation with T3/T4 and symptoms</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </GuideSection>
+
+      <GuideSection title="Our Approach to Thyrotoxicosis at Sukam Speciality and Fertility Clinic">
+        <ol>
+          <li><strong>Detailed Consultation:</strong> History, vitals, thyroid size, eye exam</li>
+          <li><strong>On-Site Thyroid Profile:</strong> TSH, T3, T4, antibodies with rapid reports</li>
+          <li><strong>Ultrasound Evaluation:</strong> To assess gland size, nodules, and blood flow</li>
+          <li><strong>Specialist Referrals:</strong> Cardiology for palpitations; ophthalmology if eye signs</li>
+          <li><strong>Custom Treatment Plan:</strong> Medications, RAI, or surgery tailored to need</li>
+          <li><strong>Follow-Up Every 4–8 Weeks:</strong> For dose adjustments and progress</li>
+          <li><strong>Lifestyle Counseling:</strong> Sleep, hydration, diet, and stress control</li>
+        </ol>
+      </GuideSection>
+    </TreatmentGuide>
   );
-};
-
-export default Thyrotoxicosis;
+}

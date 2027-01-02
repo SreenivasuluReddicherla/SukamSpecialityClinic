@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import './RP1InfertilityInsights.css';
+import React from "react";
+import TreatmentGuide, { GuideSection } from "./TreatmentGuide";
 
 const quizData = [
   {
@@ -104,182 +104,97 @@ const quizData = [
   }
 ];
 
-
-const MenarcheToMenopause = () => {
-  const [selectedAnswers, setSelectedAnswers] = useState({});
-  const [showResults, setShowResults] = useState(false);
-
-  const handleOptionClick = (questionIndex, option) => {
-    setSelectedAnswers({
-      ...selectedAnswers,
-      [questionIndex]: option
-    });
-  };
-
-  const calculateResults = () => {
-    let correct = 0;
-    quizData.forEach((q, i) => {
-      if (selectedAnswers[i] === q.answer) correct++;
-    });
-    return {
-      correct,
-      wrong: quizData.length - correct
-    };
-  };
-
-  const handleTryAgain = () => {
-    setSelectedAnswers({});
-    setShowResults(false);
-  };
-
-  const results = calculateResults();
-  const totalQuestions = quizData.length;
-  const answeredCount = Object.keys(selectedAnswers).length;
-  const progressPercentage = (answeredCount / totalQuestions) * 100;
-
+export default function MenarcheToMenopause() {
   return (
-    <div className="infertility-container">
-      <h1>🌿 Menarche to Menopausal Care</h1>
-      <p className="lead">“From first flow to final pause – complete care.”</p>
+    <TreatmentGuide title="Menarche to Menopausal Care" questions={quizData}>
+      <GuideSection title="Introduction — Celebrating the Journey of Womanhood">
+        <p>
+          The journey from menarche to menopause is one of the most remarkable biological and emotional transformations
+          a woman undergoes. Spanning nearly four decades of hormonal, physical, reproductive, emotional, and societal shifts,
+          this path defines much more than just fertility. It is the rhythm of a woman’s body, echoing resilience, cycles, growth, and wisdom.
+        </p>
+        <p>
+          At <strong>Sukam Speciality Clinic and Fertility Centre</strong>, we celebrate every phase—from the first period to the graceful arrival of menopause—
+          with care, compassion, education, and clinical precision.
+        </p>
+      </GuideSection>
 
-      <section className="info-section">
-  <h3>🎀 Introduction — Celebrating the Journey of Womanhood</h3>
-  <p>
-    The journey from menarche to menopause is one of the most remarkable biological and emotional transformations 
-    a woman undergoes. Spanning nearly four decades of hormonal, physical, reproductive, emotional, and societal shifts, 
-    this path defines much more than just fertility. It is the rhythm of a woman’s body, echoing resilience, cycles, growth, and wisdom.
-  </p>
-  <p>
-    At <strong>Sukam Speciality Clinic and Fertility Centre</strong>, we celebrate every phase—from the first period to the graceful arrival of menopause—
-    with care, compassion, education, and clinical precision.
-  </p>
+      <GuideSection title="Menarche — More Than Just the First Period">
+        <ul>
+          <li><strong>Typical age:</strong> 9–15 years</li>
+          <li><strong>Signals:</strong> Hormonal surge, breast growth, body hair, mood shifts</li>
+          <li><strong>Experience:</strong> Confusion, curiosity, cultural emotions</li>
+        </ul>
+        <p><strong>Sukam Support:</strong> Period education kits, hygiene guides, parent-teen workshops</p>
+      </GuideSection>
 
-  <h3>🩸 Menarche — More Than Just the First Period</h3>
-  <ul>
-    <li><strong>Typical age:</strong> 9–15 years</li>
-    <li><strong>Signals:</strong> Hormonal surge, breast growth, body hair, mood shifts</li>
-    <li><strong>Experience:</strong> Confusion, curiosity, cultural emotions</li>
-  </ul>
-  <p><strong>Sukam Support:</strong> Period education kits, hygiene guides, parent-teen workshops</p>
+      <GuideSection title="Navigating Adolescence — Hormones in High Gear">
+        <ul>
+          <li><strong>Challenges:</strong> Painful periods, social discomfort, hormonal acne</li>
+          <li><strong>Teen PCOD Signs:</strong> Weight gain, facial hair, acne</li>
+          <li><strong>Tools:</strong> Menstrual tracking apps, gyne consults, lifestyle kits</li>
+        </ul>
+      </GuideSection>
 
-  <h3>🌿 Navigating Adolescence — Hormones in High Gear</h3>
-  <ul>
-    <li><strong>Challenges:</strong> Painful periods, social discomfort, hormonal acne</li>
-    <li><strong>Teen PCOD Signs:</strong> Weight gain, facial hair, acne</li>
-    <li><strong>Tools:</strong> Menstrual tracking apps, gyne consults, lifestyle kits</li>
-  </ul>
+      <GuideSection title="Reproductive Bloom — 20s to 30s">
+        <ul>
+          <li><strong>Priorities:</strong> Fertility awareness, ovulation tracking</li>
+          <li><strong>Concerns:</strong> PCOS, fibroids, endometriosis, PMDD</li>
+          <li><strong>Our Role:</strong> Fertility workshops, wellness planning, conception guidance</li>
+        </ul>
+      </GuideSection>
 
-  <h3>🌼 Reproductive Bloom — 20s to 30s</h3>
-  <ul>
-    <li><strong>Priorities:</strong> Fertility awareness, ovulation tracking</li>
-    <li><strong>Concerns:</strong> PCOS, fibroids, endometriosis, PMDD</li>
-    <li><strong>Our Role:</strong> Fertility workshops, wellness planning, conception guidance</li>
-  </ul>
+      <GuideSection title="Contraception — Informed Choices, Confident Steps">
+        <ul>
+          <li><strong>Short-term:</strong> Condoms, pills</li>
+          <li><strong>Long-term:</strong> IUDs, implants</li>
+          <li><strong>Natural:</strong> Rhythm, mucus tracking</li>
+        </ul>
+        <p><strong>Sukam Offers:</strong> Life-stage contraceptive counseling, postpartum options, open Q&A lines</p>
+      </GuideSection>
 
-  <h3>🛡️ Contraception — Informed Choices, Confident Steps</h3>
-  <ul>
-    <li><strong>Short-term:</strong> Condoms, pills</li>
-    <li><strong>Long-term:</strong> IUDs, implants</li>
-    <li><strong>Natural:</strong> Rhythm, mucus tracking</li>
-  </ul>
-  <p><strong>Sukam Offers:</strong> Life-stage contraceptive counseling, postpartum options, open Q&A lines</p>
+      <GuideSection title="Planning for Pregnancy — Creating the Right Soil">
+        <ul>
+          <li><strong>Tests:</strong> Thyroid, hemoglobin, sugar, rubella, hepatitis, varicella</li>
+          <li><strong>Prepping:</strong> Folic acid, medication reviews, emotional readiness</li>
+          <li><strong>Sukam Services:</strong> Preconception cleanse, fertility mapping, couple consults</li>
+        </ul>
+      </GuideSection>
 
-  <h3>🌱 Planning for Pregnancy — Creating the Right Soil</h3>
-  <ul>
-    <li><strong>Tests:</strong> Thyroid, hemoglobin, sugar, rubella, hepatitis, varicella</li>
-    <li><strong>Prepping:</strong> Folic acid, medication reviews, emotional readiness</li>
-    <li><strong>Sukam Services:</strong> Preconception cleanse, fertility mapping, couple consults</li>
-  </ul>
+      <GuideSection title="Pregnancy — When the Body Becomes a Universe">
+        <ul>
+          <li><strong>First Trimester:</strong> Fatigue, nausea, emotional swings</li>
+          <li><strong>Second:</strong> Stability, appetite, glow</li>
+          <li><strong>Third:</strong> Heaviness, pressure, nesting</li>
+        </ul>
+        <p><strong>We Offer:</strong> Trimester yoga, nutrition, emotional & clinical support</p>
+      </GuideSection>
 
-  <h3>🤰 Pregnancy — When the Body Becomes a Universe</h3>
-  <ul>
-    <li><strong>First Trimester:</strong> Fatigue, nausea, emotional swings</li>
-    <li><strong>Second:</strong> Stability, appetite, glow</li>
-    <li><strong>Third:</strong> Heaviness, pressure, nesting</li>
-  </ul>
-  <p><strong>We Offer:</strong> Trimester yoga, nutrition, emotional & clinical support</p>
+      <GuideSection title="The Fourth Trimester — Rediscovering the Self Post-Birth">
+        <ul>
+          <li><strong>Issues:</strong> Lochia, engorgement, sleep loss, identity shifts</li>
+          <li><strong>Hormones:</strong> Estrogen drop, prolactin rise</li>
+          <li><strong>Care:</strong> Lactation help, PPD screening, pelvic healing</li>
+        </ul>
+      </GuideSection>
 
-  <h3>👶 The Fourth Trimester — Rediscovering the Self Post-Birth</h3>
-  <ul>
-    <li><strong>Issues:</strong> Lochia, engorgement, sleep loss, identity shifts</li>
-    <li><strong>Hormones:</strong> Estrogen drop, prolactin rise</li>
-    <li><strong>Care:</strong> Lactation help, PPD screening, pelvic healing</li>
-  </ul>
+      <GuideSection title="Perimenopause — When the Symphony Slows">
+        <ul>
+          <li><strong>Symptoms:</strong> Irregular cycles, hot flashes, anxiety</li>
+          <li><strong>Checks:</strong> Thyroid, endometrial scan</li>
+          <li><strong>Sukam Plan:</strong> Lifestyle reset, hormone balance, bone health</li>
+        </ul>
+      </GuideSection>
 
-  <h3>🔥 Perimenopause — When the Symphony Slows</h3>
-  <ul>
-    <li><strong>Symptoms:</strong> Irregular cycles, hot flashes, anxiety</li>
-    <li><strong>Checks:</strong> Thyroid, endometrial scan</li>
-    <li><strong>Sukam Plan:</strong> Lifestyle reset, hormone balance, bone health</li>
-  </ul>
+      <GuideSection title="Menopause — Closing One Chapter, Opening Another">
+        <ul>
+          <li><strong>Changes:</strong> Dryness, weight gain, skin thinning, urgency</li>
+          <li><strong>Risks:</strong> Osteoporosis, heart disease</li>
+          <li><strong>Support:</strong> HRT options, vaginal care, strength training, dietary help</li>
+        </ul>
 
-  <h3>🧘‍♀️ Menopause — Closing One Chapter, Opening Another</h3>
-  <ul>
-    <li><strong>Changes:</strong> Dryness, weight gain, skin thinning, urgency</li>
-    <li><strong>Risks:</strong> Osteoporosis, heart disease</li>
-    <li><strong>Support:</strong> HRT options, vaginal care, strength training, dietary help</li>
-  </ul>
-
-  <p><strong>From menarche to menopause, Sukam walks beside every woman — with empathy, expertise, and empowerment.</strong></p>
-</section>
-
-
-      <section className="quiz-section">
-        <h2>🧠 Menarche to Menopause Quiz — How Well Do You Know Your Cycle?</h2>
-
-        <div className="progress-bar-container">
-          <div className="progress-bar" style={{ width: `${progressPercentage}%` }}></div>
-        </div>
-
-        {quizData.map((q, i) => (
-          <div key={i} className="quiz-question">
-            <p>{i + 1}. {q.question}</p>
-            <div className="options">
-              {q.options.map((opt, idx) => (
-                <button
-                  key={idx}
-                  className={`option-button ${selectedAnswers[i] === opt ? 'selected' : ''}`}
-                  onClick={() => handleOptionClick(i, opt)}
-                  disabled={showResults}
-                >
-                  {opt}
-                </button>
-              ))}
-            </div>
-          </div>
-        ))}
-
-        {!showResults && answeredCount === totalQuestions && (
-          <button className="submit-button" onClick={() => setShowResults(true)}>See Results</button>
-        )}
-
-        {showResults && (
-          <div className="results-section">
-            <p>✅ Correct Answers: {results.correct}</p>
-            <p>❌ Wrong Answers: {results.wrong}</p>
-
-            <div className="score-breakdown">
-              <h4>Detailed Score Breakdown</h4>
-              <ul>
-                {quizData.map((q, idx) => (
-                  <li key={idx}>
-                    <strong>Q{idx + 1}:</strong> {q.question} —&nbsp;
-                    <span style={{ color: selectedAnswers[idx] === q.answer ? 'green' : 'red' }}>
-                      {selectedAnswers[idx] === q.answer ? 'Correct' : 'Incorrect'} (Your Answer: {selectedAnswers[idx]})
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="results-buttons">
-              <button className="try-again-button" onClick={handleTryAgain}>Try Again</button>
-            </div>
-          </div>
-        )}
-      </section>
-    </div>
+        <p><strong>From menarche to menopause, Sukam walks beside every woman — with empathy, expertise, and empowerment.</strong></p>
+      </GuideSection>
+    </TreatmentGuide>
   );
-};
-
-export default MenarcheToMenopause;
+}

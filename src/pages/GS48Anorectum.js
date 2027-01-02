@@ -1,6 +1,5 @@
-
-import React, { useState } from 'react';
-import './RP1InfertilityInsights.css';
+import React from "react";
+import TreatmentGuide, { GuideSection } from "./TreatmentGuide";
 
 const quizData = [
   {
@@ -160,72 +159,41 @@ const quizData = [
   }
 ];
 
-const Anorectum = () => {
-  const [selectedAnswers, setSelectedAnswers] = useState({});
-  const [showResults, setShowResults] = useState(false);
-
-  const handleOptionClick = (questionIndex, option) => {
-    setSelectedAnswers({
-      ...selectedAnswers,
-      [questionIndex]: option
-    });
-  };
-
-  const calculateResults = () => {
-    let correct = 0;
-    quizData.forEach((q, i) => {
-      if (selectedAnswers[i] === q.answer) correct++;
-    });
-    return {
-      correct,
-      wrong: quizData.length - correct
-    };
-  };
-
-  const handleTryAgain = () => {
-    setSelectedAnswers({});
-    setShowResults(false);
-  };
-
-  const results = calculateResults();
-  const totalQuestions = quizData.length;
-  const answeredCount = Object.keys(selectedAnswers).length;
-  const progressPercentage = (answeredCount / totalQuestions) * 100;
-
+export default function Anorectum() {
   return (
-    <div className="infertility-container">
-      <h1>Carcinoma Anorectum (Anal and Rectal Cancer)</h1>
-      <p className="lead">“A disease that often hides behind routine symptoms—timely diagnosis can make all the 
-difference.”</p>
-
-      <section className="info-section">
-        <h3>📌 Overview</h3>
+    <TreatmentGuide title="Carcinoma Anorectum (Anal and Rectal Cancer)" questions={quizData}>
+      <GuideSection title="Overview">
         <p>
           Carcinoma of the anorectal region involves malignancies arising from the anal canal and the lowermost rectum.
           These cancers can be difficult to diagnose early because their symptoms often overlap with benign conditions like hemorrhoids or fissures.
           While rectal cancers are mostly adenocarcinomas, anal cancers are usually squamous cell carcinomas and require different treatment approaches.
         </p>
+      </GuideSection>
 
-        <h3>📖 Anatomical and Histological Classification</h3>
-        <table>
-          <thead>
-            <tr><th>Type</th><th>Description</th><th>Histology</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>Rectal Cancer</td><td>From rectal mucosa (distal 12–15 cm of colon)</td><td>Adenocarcinoma</td></tr>
-            <tr><td>Anal Canal Cancer</td><td>Below dentate line to anal verge</td><td>Squamous cell carcinoma</td></tr>
-            <tr><td>Anal Margin Cancer</td><td>Perianal skin</td><td>SCC, Basal cell carcinoma</td></tr>
-            <tr><td>Cloacogenic Carcinoma</td><td>From transitional epithelium</td><td>Rare subtype</td></tr>
-          </tbody>
-        </table>
+      <GuideSection title="Anatomical and Histological Classification">
+        <div className="guide-table" role="region" aria-label="Anatomical and Histological Classification" tabIndex={0}>
+          <table>
+            <thead>
+              <tr><th>Type</th><th>Description</th><th>Histology</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Rectal Cancer</td><td>From rectal mucosa (distal 12–15 cm of colon)</td><td>Adenocarcinoma</td></tr>
+              <tr><td>Anal Canal Cancer</td><td>Below dentate line to anal verge</td><td>Squamous cell carcinoma</td></tr>
+              <tr><td>Anal Margin Cancer</td><td>Perianal skin</td><td>SCC, Basal cell carcinoma</td></tr>
+              <tr><td>Cloacogenic Carcinoma</td><td>From transitional epithelium</td><td>Rare subtype</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </GuideSection>
 
-        <h3>📊 Epidemiology</h3>
+      <GuideSection title="Epidemiology">
         <ul>
           <li>Rectal cancer is more common than anal cancer.</li>
           <li>Anal cancer comprises only 2–3% of colorectal cancers, but incidence is rising due to HPV.</li>
         </ul>
+      </GuideSection>
 
-        <h3>⚠️ Risk Factors</h3>
+      <GuideSection title="Risk Factors">
         <ul>
           <li>HPV infection (especially HPV-16)</li>
           <li>Smoking, immunosuppression (e.g., HIV)</li>
@@ -234,8 +202,9 @@ difference.”</p>
           <li>Low fiber, high-fat diet</li>
           <li>Family history of colorectal cancer</li>
         </ul>
+      </GuideSection>
 
-        <h3>🚨 Common Symptoms</h3>
+      <GuideSection title="Common Symptoms">
         <p><strong>Rectal Cancer:</strong></p>
         <ul>
           <li>Bleeding per rectum</li>
@@ -249,8 +218,9 @@ difference.”</p>
           <li>Fistula or wart-like growth</li>
           <li>Anal itching or discharge</li>
         </ul>
+      </GuideSection>
 
-        <h3>🔬 Investigations</h3>
+      <GuideSection title="Investigations">
         <ul>
           <li>Digital Rectal Exam (DRE)</li>
           <li>Proctoscopy / Anoscopy + Biopsy</li>
@@ -258,20 +228,24 @@ difference.”</p>
           <li>MRI pelvis (staging), CT CAP (metastasis)</li>
           <li>High-resolution anoscopy for anal lesions</li>
         </ul>
+      </GuideSection>
 
-        <h3>🧬 Histological Differences</h3>
-        <table>
-          <thead>
-            <tr><th>Feature</th><th>Rectal Cancer</th><th>Anal Cancer</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>Origin</td><td>Colonic-type mucosa</td><td>Squamous epithelium</td></tr>
-            <tr><td>Histology</td><td>Adenocarcinoma</td><td>Squamous cell carcinoma</td></tr>
-            <tr><td>Marker</td><td>CEA</td><td>p16 (HPV-related)</td></tr>
-          </tbody>
-        </table>
+      <GuideSection title="Histological Differences">
+        <div className="guide-table" role="region" aria-label="Histological Differences" tabIndex={0}>
+          <table>
+            <thead>
+              <tr><th>Feature</th><th>Rectal Cancer</th><th>Anal Cancer</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Origin</td><td>Colonic-type mucosa</td><td>Squamous epithelium</td></tr>
+              <tr><td>Histology</td><td>Adenocarcinoma</td><td>Squamous cell carcinoma</td></tr>
+              <tr><td>Marker</td><td>CEA</td><td>p16 (HPV-related)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </GuideSection>
 
-        <h3>🧾 Staging</h3>
+      <GuideSection title="Staging">
         <p><strong>Rectal Cancer:</strong> TNM-based staging</p>
         <p><strong>Anal Cancer:</strong> AJCC staging</p>
         <ul>
@@ -281,8 +255,9 @@ difference.”</p>
           <li>N: perirectal, inguinal, or iliac nodes</li>
           <li>M: metastasis</li>
         </ul>
+      </GuideSection>
 
-        <h3>💊 Treatment Strategy</h3>
+      <GuideSection title="Treatment Strategy">
         <p><strong>Rectal Cancer:</strong></p>
         <ul>
           <li>Early: Low Anterior Resection (LAR) or Abdominoperineal Resection (APR)</li>
@@ -295,8 +270,9 @@ difference.”</p>
           <li>Persistent or recurrent: Salvage APR</li>
           <li>Metastatic: Chemotherapy ± immunotherapy</li>
         </ul>
+      </GuideSection>
 
-        <h3>🔁 Post-Treatment Surveillance</h3>
+      <GuideSection title="Post-Treatment Surveillance">
         <ul>
           <li>DRE: Every 3–6 months</li>
           <li>Proctoscopy/Anoscopy: Every 6–12 months</li>
@@ -304,8 +280,9 @@ difference.”</p>
           <li>Imaging yearly for advanced disease</li>
           <li>HPV screening in high-risk survivors</li>
         </ul>
+      </GuideSection>
 
-        <h3>📈 Prognosis</h3>
+      <GuideSection title="Prognosis">
         <ul>
           <li>Early rectal cancer: &gt;80%</li>
           <li>Locally advanced: 50–70%</li>
@@ -313,8 +290,9 @@ difference.”</p>
           <li>Metastatic: &lt;20%</li>
         </ul>
         <p><em>HPV-positive anal cancer has better outcomes with treatment.</em></p>
+      </GuideSection>
 
-        <h3>✅ Prevention Tips</h3>
+      <GuideSection title="Prevention Tips">
         <ul>
           <li>HPV vaccination</li>
           <li>Safe sexual practices</li>
@@ -322,8 +300,9 @@ difference.”</p>
           <li>Routine evaluation of rectal bleeding</li>
           <li>Early screening in high-risk individuals (e.g., HIV, transplant recipients)</li>
         </ul>
+      </GuideSection>
 
-        <h3>🏥 At Our Clinic – Sukam Speciality Care</h3>
+      <GuideSection title="At Our Clinic – Sukam Speciality Care">
         <ul>
           <li>On-site proctoscopy, DRE, and biopsy</li>
           <li>HPV screening and anal wart evaluation</li>
@@ -332,64 +311,7 @@ difference.”</p>
           <li>Survivorship care & pelvic rehab</li>
           <li>Psychosocial support for cancer patients</li>
         </ul>
-      </section>
-
-      <section className="quiz-section">
-        <h2>🧠 Quick Quiz — Perianal Abscess</h2>
-
-        <div className="progress-bar-container">
-          <div className="progress-bar" style={{ width: `${progressPercentage}%` }}></div>
-        </div>
-
-        {quizData.map((q, i) => (
-          <div key={i} className="quiz-question">
-            <p>{i + 1}. {q.question}</p>
-            <div className="options">
-              {q.options.map((opt, idx) => (
-                <button
-                  key={idx}
-                  className={`option-button ${selectedAnswers[i] === opt ? 'selected' : ''}`}
-                  onClick={() => handleOptionClick(i, opt)}
-                  disabled={showResults}
-                >
-                  {opt}
-                </button>
-              ))}
-            </div>
-          </div>
-        ))}
-
-        {!showResults && answeredCount === totalQuestions && (
-          <button className="submit-button" onClick={() => setShowResults(true)}>See Results</button>
-        )}
-
-        {showResults && (
-          <div className="results-section">
-            <p>✅ Correct Answers: {results.correct}</p>
-            <p>❌ Wrong Answers: {results.wrong}</p>
-
-            <div className="score-breakdown">
-              <h4>Detailed Score Breakdown</h4>
-              <ul>
-                {quizData.map((q, idx) => (
-                  <li key={idx}>
-                    <strong>Q{idx + 1}:</strong> {q.question} —&nbsp;
-                    <span style={{ color: selectedAnswers[idx] === q.answer ? 'green' : 'red' }}>
-                      {selectedAnswers[idx] === q.answer ? 'Correct' : `Incorrect (Your Answer: ${selectedAnswers[idx]})`}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="results-buttons">
-              <button className="try-again-button" onClick={handleTryAgain}>Try Again</button>
-            </div>
-          </div>
-        )}
-      </section>
-    </div>
+      </GuideSection>
+    </TreatmentGuide>
   );
-};
-
-export default Anorectum;
+}

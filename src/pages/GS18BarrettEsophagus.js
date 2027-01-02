@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import './RP1InfertilityInsights.css';
+import React from "react";
+import TreatmentGuide, { GuideSection } from "./TreatmentGuide";
 
 const quizData = [
   {
@@ -204,228 +204,152 @@ const quizData = [
   }
 ];
 
-
-const BarrettEsophagus = () => {
-  const [selectedAnswers, setSelectedAnswers] = useState({});
-  const [showResults, setShowResults] = useState(false);
-
-  const handleOptionClick = (questionIndex, option) => {
-    setSelectedAnswers({ ...selectedAnswers, [questionIndex]: option });
-  };
-
-  const calculateResults = () => {
-    let correct = 0;
-    quizData.forEach((q, i) => {
-      if (selectedAnswers[i] === q.answer) correct++;
-    });
-    return {
-      correct,
-      wrong: quizData.length - correct
-    };
-  };
-
-  const handleTryAgain = () => {
-    setSelectedAnswers({});
-    setShowResults(false);
-  };
-
-  const results = calculateResults();
-  const totalQuestions = quizData.length;
-  const answeredCount = Object.keys(selectedAnswers).length;
-  const progressPercentage = (answeredCount / totalQuestions) * 100;
-
+export default function BarrettEsophagus() {
   return (
-    <div className="infertility-container">
-      <h1>🟠 Barrett’s Esophagus</h1>
-      <p className="lead">“A dangerous twist in chronic reflux.”</p>
+    <TreatmentGuide title="Barrett’s Esophagus" questions={quizData}>
+      <GuideSection title="What Is Barrett’s Oesophagus?">
+        <p>
+          Barrett’s Oesophagus is a condition where the normal squamous lining of the lower esophagus is replaced by a columnar (intestinal-type) lining—called intestinal metaplasia. This transformation is the body’s response to chronic acid reflux but comes with increased cancer risk.
+        </p>
+      </GuideSection>
 
-      <section className="info-section">
-  <h3>🩺 What Is Barrett’s Oesophagus?</h3>
-  <p>
-    Barrett’s Oesophagus is a condition where the normal squamous lining of the lower esophagus is replaced by a columnar (intestinal-type) lining—called intestinal metaplasia. This transformation is the body’s response to chronic acid reflux but comes with increased cancer risk.
-  </p>
+      <GuideSection title="Why Does It Happen?">
+        <p>Barrett’s develops as a complication of long-standing GERD. Continuous acid and bile exposure cause cellular change in the esophageal lining.</p>
+        <p><strong>Major Risk Factors:</strong></p>
+        <ul>
+          <li>Chronic GERD (&gt;5 years)</li>
+          <li>Obesity (especially abdominal fat)</li>
+          <li>Age &gt; 50</li>
+          <li>Male gender</li>
+          <li>White ethnicity</li>
+          <li>Smoking and alcohol use</li>
+          <li>Family history of esophageal adenocarcinoma</li>
+        </ul>
+      </GuideSection>
 
-  <h3>❓ Why Does It Happen?</h3>
-  <p>Barrett’s develops as a complication of long-standing GERD. Continuous acid and bile exposure cause cellular change in the esophageal lining.</p>
-  <p><strong>Major Risk Factors:</strong></p>
-  <ul>
-    <li>Chronic GERD (&gt;5 years)</li>
-    <li>Obesity (especially abdominal fat)</li>
-    <li>Age &gt; 50</li>
-    <li>Male gender</li>
-    <li>White ethnicity</li>
-    <li>Smoking and alcohol use</li>
-    <li>Family history of esophageal adenocarcinoma</li>
-  </ul>
+      <GuideSection title="Signs and Symptoms">
+        <p>Often asymptomatic and discovered during routine endoscopy. However, symptoms may include:</p>
+        <ul>
+          <li>Persistent heartburn or acid regurgitation</li>
+          <li>Chest discomfort</li>
+          <li>Difficulty or pain while swallowing</li>
+          <li>Chronic cough or hoarseness</li>
+          <li>Rarely, GI bleeding or iron-deficiency anemia</li>
+        </ul>
+      </GuideSection>
 
-  <h3>📌 Signs and Symptoms</h3>
-  <p>Often asymptomatic and discovered during routine endoscopy. However, symptoms may include:</p>
-  <ul>
-    <li>Persistent heartburn or acid regurgitation</li>
-    <li>Chest discomfort</li>
-    <li>Difficulty or pain while swallowing</li>
-    <li>Chronic cough or hoarseness</li>
-    <li>Rarely, GI bleeding or iron-deficiency anemia</li>
-  </ul>
+      <GuideSection title="How Is Barrett’s Diagnosed?">
+        <ol>
+          <li><strong>Upper GI Endoscopy (OGD):</strong> Red, velvety columnar mucosa replacing pink squamous lining</li>
+          <li><strong>Biopsy & Histopathology:</strong> Confirms intestinal metaplasia; graded as:
+            <ul>
+              <li>Non-dysplastic Barrett’s</li>
+              <li>Low-grade dysplasia (LGD)</li>
+              <li>High-grade dysplasia (HGD)</li>
+              <li>Early adenocarcinoma</li>
+            </ul>
+          </li>
+          <li><strong>Surveillance Protocol:</strong> Endoscopic monitoring based on biopsy results</li>
+        </ol>
+      </GuideSection>
 
-  <h3>🧪 How Is Barrett’s Diagnosed?</h3>
-  <ol>
-    <li><strong>Upper GI Endoscopy (OGD):</strong> Red, velvety columnar mucosa replacing pink squamous lining</li>
-    <li><strong>Biopsy & Histopathology:</strong> Confirms intestinal metaplasia; graded as:
-      <ul>
-        <li>Non-dysplastic Barrett’s</li>
-        <li>Low-grade dysplasia (LGD)</li>
-        <li>High-grade dysplasia (HGD)</li>
-        <li>Early adenocarcinoma</li>
-      </ul>
-    </li>
-    <li><strong>Surveillance Protocol:</strong> Endoscopic monitoring based on biopsy results</li>
-  </ol>
-
-  <h3>📊 Barrett’s vs Cancer Risk</h3>
-  <table>
-    <thead>
-      <tr><th>Condition</th><th>Cancer Risk</th></tr>
-    </thead>
-    <tbody>
-      <tr><td>Non-dysplastic Barrett’s</td><td>~0.3% per year</td></tr>
-      <tr><td>Low-grade dysplasia</td><td>~0.5–1% per year</td></tr>
-      <tr><td>High-grade dysplasia</td><td>5–10% per year</td></tr>
-      <tr><td>Post-ablation Barrett’s</td><td>Very low (with follow-up)</td></tr>
-    </tbody>
-  </table>
-
-  <h3>💊 How Is Barrett’s Oesophagus Managed?</h3>
-  <ul>
-    <li><strong>1. Aggressive GERD Control:</strong>
-      <ul>
-        <li>Proton Pump Inhibitors (PPIs) like pantoprazole or esomeprazole</li>
-        <li>Weight loss, smoking/alcohol cessation, dietary changes</li>
-        <li>Head-end elevation, avoid late-night meals</li>
-      </ul>
-    </li>
-    <li><strong>2. Surveillance Endoscopy:</strong>
-      <table>
-        <thead>
-          <tr><th>Barrett’s Type</th><th>Follow-Up</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Non-dysplastic</td><td>Every 3–5 years</td></tr>
-          <tr><td>Low-grade dysplasia</td><td>Every 6–12 months or consider ablation</td></tr>
-          <tr><td>High-grade dysplasia</td><td>Immediate endoscopic therapy or surgery</td></tr>
-        </tbody>
-      </table>
-    </li>
-    <li><strong>3. Endoscopic Therapies for Dysplasia:</strong>
-      <ul>
-        <li>Radiofrequency Ablation (RFA)</li>
-        <li>Endoscopic Mucosal Resection (EMR)</li>
-        <li>Cryotherapy</li>
-        <li>Esophagectomy (rare, in cancerous cases)</li>
-      </ul>
-    </li>
-  </ul>
-
-  <h3>⚠️ What If Left Untreated?</h3>
-  <ul>
-    <li>Progression to esophageal adenocarcinoma</li>
-    <li>Strictures or ulcers in the esophagus</li>
-    <li>Bleeding or food impaction</li>
-    <li>Loss of esophageal motility over time</li>
-  </ul>
-
-  <h3>📘 Barrett’s vs GERD vs Esophageal Cancer</h3>
-  <table>
-    <thead>
-      <tr><th>Feature</th><th>GERD</th><th>Barrett’s</th><th>Cancer</th></tr>
-    </thead>
-    <tbody>
-      <tr><td>Reflux symptoms</td><td>Yes</td><td>Often</td><td>Sometimes</td></tr>
-      <tr><td>Cellular change</td><td>No</td><td>Yes (metaplasia)</td><td>Yes (malignant)</td></tr>
-      <tr><td>Curable</td><td>Yes</td><td>Manageable</td><td>Stage dependent</td></tr>
-      <tr><td>Endoscopy</td><td>Optional</td><td>Required</td><td>Essential</td></tr>
-      <tr><td>Risk of cancer</td><td>Low</td><td>Elevated</td><td>Present</td></tr>
-    </tbody>
-  </table>
-
-  <h3>🏥 Our Clinic’s Barrett’s Oesophagus Care</h3>
-  <ul>
-    <li>✅ Routine endoscopy for GERD patients</li>
-    <li>✅ On-site biopsy and dysplasia grading</li>
-    <li>✅ Customized PPI therapy and dietary plans</li>
-    <li>✅ Endoscopic ablation or mucosal resection when required</li>
-    <li>✅ GI oncology collaboration for advanced cases</li>
-    <li>✅ Bilingual handouts and lifestyle coaching for long-term care</li>
-  </ul>
-
-  <h3>📢 Public Awareness Tips</h3>
-  <ul>
-    <li>Heartburn lasting more than 5 years? Get checked.</li>
-    <li>Barrett’s Oesophagus is silent but serious — screen early.</li>
-    <li>Endoscopy saves lives by detecting cancer risk in time.</li>
-    <li>With surveillance and treatment, progression can be prevented.</li>
-  </ul>
-
-  <p><strong>Barrett’s Oesophagus isn’t the end—it’s a wake-up call. Screen, treat, and protect your future.</strong></p>
-</section>
-
-
-      <section className="quiz-section">
-        <h2>🧠 Quick Quiz — Barrett’s Esophagus</h2>
-
-        <div className="progress-bar-container">
-          <div className="progress-bar" style={{ width: `${progressPercentage}%` }}></div>
+      <GuideSection title="Barrett’s vs Cancer Risk">
+        <div className="guide-table" role="region" aria-label="Barrett’s vs Cancer Risk" tabIndex={0}>
+          <table>
+            <thead>
+              <tr><th>Condition</th><th>Cancer Risk</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Non-dysplastic Barrett’s</td><td>~0.3% per year</td></tr>
+              <tr><td>Low-grade dysplasia</td><td>~0.5–1% per year</td></tr>
+              <tr><td>High-grade dysplasia</td><td>5–10% per year</td></tr>
+              <tr><td>Post-ablation Barrett’s</td><td>Very low (with follow-up)</td></tr>
+            </tbody>
+          </table>
         </div>
+      </GuideSection>
 
-        {quizData.map((q, i) => (
-          <div key={i} className="quiz-question">
-            <p>{i + 1}. {q.question}</p>
-            <div className="options">
-              {q.options.map((opt, idx) => (
-                <button
-                  key={idx}
-                  className={`option-button ${selectedAnswers[i] === opt ? 'selected' : ''}`}
-                  onClick={() => handleOptionClick(i, opt)}
-                  disabled={showResults}
-                >
-                  {opt}
-                </button>
-              ))}
+      <GuideSection title="How Is Barrett’s Oesophagus Managed?">
+        <ul>
+          <li><strong>1. Aggressive GERD Control:</strong>
+            <ul>
+              <li>Proton Pump Inhibitors (PPIs) like pantoprazole or esomeprazole</li>
+              <li>Weight loss, smoking/alcohol cessation, dietary changes</li>
+              <li>Head-end elevation, avoid late-night meals</li>
+            </ul>
+          </li>
+          <li><strong>2. Surveillance Endoscopy:</strong>
+            <div className="guide-table" role="region" aria-label="How Is Barrett’s Oesophagus Managed?" tabIndex={0}>
+              <table>
+                <thead>
+                  <tr><th>Barrett’s Type</th><th>Follow-Up</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Non-dysplastic</td><td>Every 3–5 years</td></tr>
+                  <tr><td>Low-grade dysplasia</td><td>Every 6–12 months or consider ablation</td></tr>
+                  <tr><td>High-grade dysplasia</td><td>Immediate endoscopic therapy or surgery</td></tr>
+                </tbody>
+              </table>
             </div>
-          </div>
-        ))}
+          </li>
+          <li><strong>3. Endoscopic Therapies for Dysplasia:</strong>
+            <ul>
+              <li>Radiofrequency Ablation (RFA)</li>
+              <li>Endoscopic Mucosal Resection (EMR)</li>
+              <li>Cryotherapy</li>
+              <li>Esophagectomy (rare, in cancerous cases)</li>
+            </ul>
+          </li>
+        </ul>
+      </GuideSection>
 
-        {!showResults && answeredCount === totalQuestions && (
-          <button className="submit-button" onClick={() => setShowResults(true)}>See Results</button>
-        )}
+      <GuideSection title="What If Left Untreated?">
+        <ul>
+          <li>Progression to esophageal adenocarcinoma</li>
+          <li>Strictures or ulcers in the esophagus</li>
+          <li>Bleeding or food impaction</li>
+          <li>Loss of esophageal motility over time</li>
+        </ul>
+      </GuideSection>
 
-        {showResults && (
-          <div className="results-section">
-            <p>✅ Correct Answers: {results.correct}</p>
-            <p>❌ Wrong Answers: {results.wrong}</p>
+      <GuideSection title="Barrett’s vs GERD vs Esophageal Cancer">
+        <div className="guide-table" role="region" aria-label="Barrett’s vs GERD vs Esophageal Cancer" tabIndex={0}>
+          <table>
+            <thead>
+              <tr><th>Feature</th><th>GERD</th><th>Barrett’s</th><th>Cancer</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Reflux symptoms</td><td>Yes</td><td>Often</td><td>Sometimes</td></tr>
+              <tr><td>Cellular change</td><td>No</td><td>Yes (metaplasia)</td><td>Yes (malignant)</td></tr>
+              <tr><td>Curable</td><td>Yes</td><td>Manageable</td><td>Stage dependent</td></tr>
+              <tr><td>Endoscopy</td><td>Optional</td><td>Required</td><td>Essential</td></tr>
+              <tr><td>Risk of cancer</td><td>Low</td><td>Elevated</td><td>Present</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </GuideSection>
 
-            <div className="score-breakdown">
-              <h4>Detailed Score Breakdown</h4>
-              <ul>
-                {quizData.map((q, idx) => (
-                  <li key={idx}>
-                    <strong>Q{idx + 1}:</strong> {q.question} —&nbsp;
-                    <span style={{ color: selectedAnswers[idx] === q.answer ? 'green' : 'red' }}>
-                      {selectedAnswers[idx] === q.answer ? 'Correct' : `Incorrect (Your Answer: ${selectedAnswers[idx]})`}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+      <GuideSection title="Our Clinic’s Barrett’s Oesophagus Care">
+        <ul>
+          <li>Routine endoscopy for GERD patients</li>
+          <li>On-site biopsy and dysplasia grading</li>
+          <li>Customized PPI therapy and dietary plans</li>
+          <li>Endoscopic ablation or mucosal resection when required</li>
+          <li>GI oncology collaboration for advanced cases</li>
+          <li>Bilingual handouts and lifestyle coaching for long-term care</li>
+        </ul>
+      </GuideSection>
 
-            <div className="results-buttons">
-              <button className="try-again-button" onClick={handleTryAgain}>Try Again</button>
-            </div>
-          </div>
-        )}
-      </section>
-    </div>
+      <GuideSection title="Public Awareness Tips">
+        <ul>
+          <li>Heartburn lasting more than 5 years? Get checked.</li>
+          <li>Barrett’s Oesophagus is silent but serious — screen early.</li>
+          <li>Endoscopy saves lives by detecting cancer risk in time.</li>
+          <li>With surveillance and treatment, progression can be prevented.</li>
+        </ul>
+
+        <p><strong>Barrett’s Oesophagus isn’t the end—it’s a wake-up call. Screen, treat, and protect your future.</strong></p>
+      </GuideSection>
+    </TreatmentGuide>
   );
-};
-
-export default BarrettEsophagus;
+}

@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import './RP1InfertilityInsights.css';
+import React from "react";
+import TreatmentGuide, { GuideSection } from "./TreatmentGuide";
 
 const quizData = [
   {
@@ -204,230 +204,152 @@ const quizData = [
   }
 ];
 
-const ThyroidSwelling = () => {
-  const [selectedAnswers, setSelectedAnswers] = useState({});
-  const [showResults, setShowResults] = useState(false);
-
-  const handleOptionClick = (questionIndex, option) => {
-    setSelectedAnswers({
-      ...selectedAnswers,
-      [questionIndex]: option
-    });
-  };
-
-  const calculateResults = () => {
-    let correct = 0;
-    quizData.forEach((q, i) => {
-      if (selectedAnswers[i] === q.answer) correct++;
-    });
-    return {
-      correct,
-      wrong: quizData.length - correct
-    };
-  };
-
-  const handleTryAgain = () => {
-    setSelectedAnswers({});
-    setShowResults(false);
-  };
-
-  const results = calculateResults();
-  const totalQuestions = quizData.length;
-  const answeredCount = Object.keys(selectedAnswers).length;
-  const progressPercentage = (answeredCount / totalQuestions) * 100;
-
+export default function ThyroidSwelling() {
   return (
-    <div className="infertility-container">
-      <h1>🟠 Thyroid Swellings</h1>
-      <p className="lead">“A lump that may be more than a bump.”</p>
+    <TreatmentGuide title="Thyroid Swellings" questions={quizData}>
+      <GuideSection title="Overview">
+        <p>
+          Thyroid swellings—such as goiters and nodules—are common neck abnormalities, particularly in women.
+          While many are harmless, others may indicate hormonal issues, autoimmune diseases, or thyroid cancer.
+          Early evaluation improves outcomes and prevents complications.
+        </p>
+      </GuideSection>
 
-      <section className="info-section">
-  <h3>🦋 Overview</h3>
-  <p>
-    Thyroid swellings—such as goiters and nodules—are common neck abnormalities, particularly in women.
-    While many are harmless, others may indicate hormonal issues, autoimmune diseases, or thyroid cancer.
-    Early evaluation improves outcomes and prevents complications.
-  </p>
+      <GuideSection title="Understanding the Thyroid Gland">
+        <p>
+          The thyroid gland, located at the base of the neck, regulates:
+        </p>
+        <ul>
+          <li>Metabolism</li>
+          <li>Energy levels</li>
+          <li>Heart rate</li>
+          <li>Body temperature</li>
+          <li>Growth and development</li>
+        </ul>
+        <p>It functions via the hormones T3 and T4, regulated by TSH from the pituitary gland.</p>
+      </GuideSection>
 
-  <h3>🧠 Understanding the Thyroid Gland</h3>
-  <p>
-    The thyroid gland, located at the base of the neck, regulates:
-  </p>
-  <ul>
-    <li>Metabolism</li>
-    <li>Energy levels</li>
-    <li>Heart rate</li>
-    <li>Body temperature</li>
-    <li>Growth and development</li>
-  </ul>
-  <p>It functions via the hormones T3 and T4, regulated by TSH from the pituitary gland.</p>
-
-  <h3>📌 Types of Thyroid Swellings</h3>
-  <table>
-    <thead>
-      <tr><th>Type</th><th>Description</th></tr>
-    </thead>
-    <tbody>
-      <tr><td>Diffuse Goiter</td><td>Uniform gland enlargement (iodine deficiency or autoimmune)</td></tr>
-      <tr><td>Nodular Goiter</td><td>Presence of one or more nodules</td></tr>
-      <tr><td>Solitary Thyroid Nodule (STN)</td><td>A single nodule—needs malignancy evaluation</td></tr>
-      <tr><td>Multinodular Goiter (MNG)</td><td>Multiple nodules—usually benign</td></tr>
-      <tr><td>Thyroid Cyst</td><td>Fluid-filled, often benign</td></tr>
-      <tr><td>Thyroid Cancer</td><td>Painless, hard lump, may affect voice or lymph nodes</td></tr>
-    </tbody>
-  </table>
-
-  <h3>⚠️ Causes of Thyroid Enlargement</h3>
-  <ul>
-    <li>Iodine deficiency</li>
-    <li>Hashimoto’s Thyroiditis (hypothyroidism)</li>
-    <li>Graves’ Disease (hyperthyroidism)</li>
-    <li>Benign nodules</li>
-    <li>Thyroid cancer (various types)</li>
-    <li>Subacute or postpartum thyroiditis</li>
-    <li>Drugs like lithium or amiodarone</li>
-  </ul>
-
-  <h3>🩺 Symptoms to Watch For</h3>
-  <h4>Local Symptoms:</h4>
-  <ul>
-    <li>Visible neck swelling or lump that moves when swallowing</li>
-    <li>Tightness or pressure in the neck</li>
-    <li>Voice change or hoarseness</li>
-    <li>Difficulty swallowing or breathing</li>
-  </ul>
-
-  <h4>Systemic Symptoms:</h4>
-  <table>
-    <thead>
-      <tr><th>Hyperthyroidism</th><th>Hypothyroidism</th></tr>
-    </thead>
-    <tbody>
-      <tr><td>Rapid heartbeat</td><td>Slow pulse</td></tr>
-      <tr><td>Weight loss with good appetite</td><td>Weight gain</td></tr>
-      <tr><td>Heat intolerance</td><td>Cold intolerance</td></tr>
-      <tr><td>Anxiety, tremors</td><td>Depression, sluggishness</td></tr>
-      <tr><td>Excessive sweating</td><td>Dry skin, hair fall</td></tr>
-    </tbody>
-  </table>
-
-  <h3>🔬 Diagnostic Evaluation</h3>
-  <ul>
-    <li>✅ <strong>Thyroid Function Tests (T3, T4, TSH):</strong> Check hormone levels</li>
-    <li>✅ <strong>Anti-thyroid Antibodies:</strong> Detect autoimmune thyroiditis</li>
-    <li>✅ <strong>Ultrasound Neck:</strong> Evaluate nodules, cysts, vascularity</li>
-    <li>✅ <strong>FNAC:</strong> Fine Needle Aspiration to assess for cancer</li>
-    <li>✅ <strong>Thyroid Scintigraphy:</strong> Hot vs. cold nodules</li>
-    <li>✅ <strong>CT/MRI:</strong> For large goiters with airway compression</li>
-  </ul>
-
-  <h3>💊 Treatment Options</h3>
-  <ul>
-    <li>🔹 <strong>Observation:</strong> For small, benign, non-symptomatic nodules</li>
-    <li>🔹 <strong>Medications:</strong> 
-      <ul>
-        <li>Levothyroxine for hypothyroidism</li>
-        <li>Antithyroid drugs for hyperthyroidism</li>
-        <li>Iodine supplements where deficient</li>
-      </ul>
-    </li>
-    <li>🔹 <strong>Minimally Invasive Options:</strong> Alcohol injection, RFA for benign nodules</li>
-    <li>🔹 <strong>Surgery:</strong> Indicated for large, cancerous, or compressive nodules</li>
-    <li>🔹 <strong>Radioactive Iodine:</strong> For toxic goiters or post-cancer treatment</li>
-  </ul>
-
-  <h3>✅ Prevention & Self-Monitoring</h3>
-  <ul>
-    <li>Use iodized salt regularly</li>
-    <li>Screen if over 35, postpartum, or family history present</li>
-    <li>Watch for neck changes or fatigue</li>
-    <li>Avoid excessive soy and raw cabbage (in hypothyroid)</li>
-    <li>Incorporate yoga or meditation to manage stress</li>
-  </ul>
-
-  <h3>🧐 Myths vs. Facts</h3>
-  <table>
-    <thead>
-      <tr><th>Myth</th><th>Fact</th></tr>
-    </thead>
-    <tbody>
-      <tr><td>All thyroid swellings are cancer</td><td>Over 90% are benign</td></tr>
-      <tr><td>Only women get thyroid problems</td><td>Men can also develop nodules/cancer</td></tr>
-      <tr><td>Thyroid issues always show symptoms</td><td>Silent goiters/nodules are common</td></tr>
-      <tr><td>Normal hormones = harmless lump</td><td>Even euthyroid swellings can be cancer</td></tr>
-    </tbody>
-  </table>
-
-  <h3>🏥 Our Approach to Thyroid Swellings at Sukam Speciality and Fertility Clinic</h3>
-  <ol>
-    <li><strong>Detailed History & Neck Examination:</strong> Focused exam with family and menstrual history</li>
-    <li><strong>Same-Day Thyroid Profile:</strong> T3, T4, TSH with rapid reporting</li>
-    <li><strong>Specialist Ultrasound:</strong> High-res scan to assess risk</li>
-    <li><strong>FNAC:</strong> In-clinic sampling for cytological confirmation</li>
-    <li><strong>Multidisciplinary Review:</strong> ENT + Endocrinologist + Radiologist opinion</li>
-    <li><strong>Individualized Treatment Plan:</strong> Medication, RAI, or surgery as required</li>
-    <li><strong>Safe Surgical Options:</strong> Hemithyroidectomy, Total/Completion thyroidectomy with voice monitoring</li>
-    <li><strong>Post-Treatment Follow-up:</strong> Long-term hormonal and ultrasound monitoring</li>
-  </ol>
-</section>
-
-
-      <section className="quiz-section">
-        <h2>🧠 Thyroid Swellings Quiz — Test Your Knowledge!</h2>
-
-        <div className="progress-bar-container">
-          <div className="progress-bar" style={{ width: `${progressPercentage}%` }}></div>
+      <GuideSection title="Types of Thyroid Swellings">
+        <div className="guide-table" role="region" aria-label="Types of Thyroid Swellings" tabIndex={0}>
+          <table>
+            <thead>
+              <tr><th>Type</th><th>Description</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Diffuse Goiter</td><td>Uniform gland enlargement (iodine deficiency or autoimmune)</td></tr>
+              <tr><td>Nodular Goiter</td><td>Presence of one or more nodules</td></tr>
+              <tr><td>Solitary Thyroid Nodule (STN)</td><td>A single nodule—needs malignancy evaluation</td></tr>
+              <tr><td>Multinodular Goiter (MNG)</td><td>Multiple nodules—usually benign</td></tr>
+              <tr><td>Thyroid Cyst</td><td>Fluid-filled, often benign</td></tr>
+              <tr><td>Thyroid Cancer</td><td>Painless, hard lump, may affect voice or lymph nodes</td></tr>
+            </tbody>
+          </table>
         </div>
+      </GuideSection>
 
-        {quizData.map((q, i) => (
-          <div key={i} className="quiz-question">
-            <p>{i + 1}. {q.question}</p>
-            <div className="options">
-              {q.options.map((opt, idx) => (
-                <button
-                  key={idx}
-                  className={`option-button ${selectedAnswers[i] === opt ? 'selected' : ''}`}
-                  onClick={() => handleOptionClick(i, opt)}
-                  disabled={showResults}
-                >
-                  {opt}
-                </button>
-              ))}
-            </div>
-          </div>
-        ))}
+      <GuideSection title="Causes of Thyroid Enlargement">
+        <ul>
+          <li>Iodine deficiency</li>
+          <li>Hashimoto’s Thyroiditis (hypothyroidism)</li>
+          <li>Graves’ Disease (hyperthyroidism)</li>
+          <li>Benign nodules</li>
+          <li>Thyroid cancer (various types)</li>
+          <li>Subacute or postpartum thyroiditis</li>
+          <li>Drugs like lithium or amiodarone</li>
+        </ul>
+      </GuideSection>
 
-        {!showResults && answeredCount === totalQuestions && (
-          <button className="submit-button" onClick={() => setShowResults(true)}>See Results</button>
-        )}
+      <GuideSection title="Symptoms to Watch For">
+        <h3>Local Symptoms</h3>
+        <ul>
+          <li>Visible neck swelling or lump that moves when swallowing</li>
+          <li>Tightness or pressure in the neck</li>
+          <li>Voice change or hoarseness</li>
+          <li>Difficulty swallowing or breathing</li>
+        </ul>
 
-        {showResults && (
-          <div className="results-section">
-            <p>✅ Correct Answers: {results.correct}</p>
-            <p>❌ Wrong Answers: {results.wrong}</p>
+        <h3>Systemic Symptoms</h3>
+        <div className="guide-table" role="region" aria-label="Symptoms to Watch For" tabIndex={0}>
+          <table>
+            <thead>
+              <tr><th>Hyperthyroidism</th><th>Hypothyroidism</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Rapid heartbeat</td><td>Slow pulse</td></tr>
+              <tr><td>Weight loss with good appetite</td><td>Weight gain</td></tr>
+              <tr><td>Heat intolerance</td><td>Cold intolerance</td></tr>
+              <tr><td>Anxiety, tremors</td><td>Depression, sluggishness</td></tr>
+              <tr><td>Excessive sweating</td><td>Dry skin, hair fall</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </GuideSection>
 
-            <div className="score-breakdown">
-              <h4>Detailed Score Breakdown</h4>
-              <ul>
-                {quizData.map((q, idx) => (
-                  <li key={idx}>
-                    <strong>Q{idx + 1}:</strong> {q.question} —&nbsp;
-                    <span style={{ color: selectedAnswers[idx] === q.answer ? 'green' : 'red' }}>
-                      {selectedAnswers[idx] === q.answer ? 'Correct' : 'Incorrect'} (Your Answer: {selectedAnswers[idx]})
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+      <GuideSection title="Diagnostic Evaluation">
+        <ul>
+          <li><strong>Thyroid Function Tests (T3, T4, TSH):</strong> Check hormone levels</li>
+          <li><strong>Anti-thyroid Antibodies:</strong> Detect autoimmune thyroiditis</li>
+          <li><strong>Ultrasound Neck:</strong> Evaluate nodules, cysts, vascularity</li>
+          <li><strong>FNAC:</strong> Fine Needle Aspiration to assess for cancer</li>
+          <li><strong>Thyroid Scintigraphy:</strong> Hot vs. cold nodules</li>
+          <li><strong>CT/MRI:</strong> For large goiters with airway compression</li>
+        </ul>
+      </GuideSection>
 
-            <div className="results-buttons">
-              <button className="try-again-button" onClick={handleTryAgain}>Try Again</button>
-            </div>
-          </div>
-        )}
-      </section>
-    </div>
+      <GuideSection title="Treatment Options">
+        <ul>
+          <li><strong>Observation:</strong> For small, benign, non-symptomatic nodules</li>
+          <li><strong>Medications:</strong>
+            <ul>
+              <li>Levothyroxine for hypothyroidism</li>
+              <li>Antithyroid drugs for hyperthyroidism</li>
+              <li>Iodine supplements where deficient</li>
+            </ul>
+          </li>
+          <li><strong>Minimally Invasive Options:</strong> Alcohol injection, RFA for benign nodules</li>
+          <li><strong>Surgery:</strong> Indicated for large, cancerous, or compressive nodules</li>
+          <li><strong>Radioactive Iodine:</strong> For toxic goiters or post-cancer treatment</li>
+        </ul>
+      </GuideSection>
+
+      <GuideSection title="Prevention & Self-Monitoring">
+        <ul>
+          <li>Use iodized salt regularly</li>
+          <li>Screen if over 35, postpartum, or family history present</li>
+          <li>Watch for neck changes or fatigue</li>
+          <li>Avoid excessive soy and raw cabbage (in hypothyroid)</li>
+          <li>Incorporate yoga or meditation to manage stress</li>
+        </ul>
+      </GuideSection>
+
+      <GuideSection title="Myths vs. Facts">
+        <div className="guide-table" role="region" aria-label="Myths vs. Facts" tabIndex={0}>
+          <table>
+            <thead>
+              <tr><th>Myth</th><th>Fact</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>All thyroid swellings are cancer</td><td>Over 90% are benign</td></tr>
+              <tr><td>Only women get thyroid problems</td><td>Men can also develop nodules/cancer</td></tr>
+              <tr><td>Thyroid issues always show symptoms</td><td>Silent goiters/nodules are common</td></tr>
+              <tr><td>Normal hormones = harmless lump</td><td>Even euthyroid swellings can be cancer</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </GuideSection>
+
+      <GuideSection title="Our Approach to Thyroid Swellings at Sukam Speciality and Fertility Clinic">
+        <ol>
+          <li><strong>Detailed History & Neck Examination:</strong> Focused exam with family and menstrual history</li>
+          <li><strong>Same-Day Thyroid Profile:</strong> T3, T4, TSH with rapid reporting</li>
+          <li><strong>Specialist Ultrasound:</strong> High-res scan to assess risk</li>
+          <li><strong>FNAC:</strong> In-clinic sampling for cytological confirmation</li>
+          <li><strong>Multidisciplinary Review:</strong> ENT + Endocrinologist + Radiologist opinion</li>
+          <li><strong>Individualized Treatment Plan:</strong> Medication, RAI, or surgery as required</li>
+          <li><strong>Safe Surgical Options:</strong> Hemithyroidectomy, Total/Completion thyroidectomy with voice monitoring</li>
+          <li><strong>Post-Treatment Follow-up:</strong> Long-term hormonal and ultrasound monitoring</li>
+        </ol>
+      </GuideSection>
+    </TreatmentGuide>
   );
-};
-
-export default ThyroidSwelling;
+}

@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import './RP1InfertilityInsights.css';
+import React from "react";
+import TreatmentGuide, { GuideSection } from "./TreatmentGuide";
 
 const quizData = [
   {
@@ -204,229 +204,156 @@ const quizData = [
   }
 ];
 
-const NeckNodes = () => {
-  const [selectedAnswers, setSelectedAnswers] = useState({});
-  const [showResults, setShowResults] = useState(false);
-
-  const handleOptionClick = (questionIndex, option) => {
-    setSelectedAnswers({
-      ...selectedAnswers,
-      [questionIndex]: option
-    });
-  };
-
-  const calculateResults = () => {
-    let correct = 0;
-    quizData.forEach((q, i) => {
-      if (selectedAnswers[i] === q.answer) correct++;
-    });
-    return {
-      correct,
-      wrong: quizData.length - correct
-    };
-  };
-
-  const handleTryAgain = () => {
-    setSelectedAnswers({});
-    setShowResults(false);
-  };
-
-  const results = calculateResults();
-  const totalQuestions = quizData.length;
-  const answeredCount = Object.keys(selectedAnswers).length;
-  const progressPercentage = (answeredCount / totalQuestions) * 100;
-
+export default function NeckNodes() {
   return (
-    <div className="infertility-container">
-      <h1>🟠 Neck Nodes</h1>
-      <p className="lead">“Swollen glands with stories to tell.”</p>
+    <TreatmentGuide title="Neck Nodes" questions={quizData}>
+      <GuideSection title="What Are Neck Nodes?">
+        <p>
+          The term “neck nodes” refers to enlarged lymph nodes in the neck. Lymph nodes are small, bean-shaped immune organs that filter harmful substances and help fight infections.
+          When they become swollen or tender, it's usually due to infections, inflammation, or, less commonly, cancers.
+          While most neck swellings are benign and self-limiting, persistent, hard, or painless lymph node enlargements should be properly evaluated to rule out more serious conditions.
+        </p>
+      </GuideSection>
 
-      <section className="info-section">
-  <h3>🔍 What Are Neck Nodes?</h3>
-  <p>
-    The term “neck nodes” refers to enlarged lymph nodes in the neck. Lymph nodes are small, bean-shaped immune organs that filter harmful substances and help fight infections.
-    When they become swollen or tender, it's usually due to infections, inflammation, or, less commonly, cancers.
-    While most neck swellings are benign and self-limiting, persistent, hard, or painless lymph node enlargements should be properly evaluated to rule out more serious conditions.
-  </p>
+      <GuideSection title="Functions of Lymph Nodes">
+        <ul>
+          <li>Trap and destroy bacteria and viruses</li>
+          <li>Transport immune cells throughout the body</li>
+          <li>Filter lymph fluid before it returns to the bloodstream</li>
+        </ul>
+        <p>
+          There are over 300 lymph nodes in the head and neck region—classified into different levels (I to VII) based on their anatomical location.
+        </p>
+      </GuideSection>
 
-  <h3>🧬 Functions of Lymph Nodes</h3>
-  <ul>
-    <li>Trap and destroy bacteria and viruses</li>
-    <li>Transport immune cells throughout the body</li>
-    <li>Filter lymph fluid before it returns to the bloodstream</li>
-  </ul>
-  <p>
-    There are over 300 lymph nodes in the head and neck region—classified into different levels (I to VII) based on their anatomical location.
-  </p>
-
-  <h3>🦠 Common Causes of Neck Node Enlargement</h3>
-  <table>
-    <thead>
-      <tr><th>Type</th><th>Possible Causes</th></tr>
-    </thead>
-    <tbody>
-      <tr><td>Infectious</td><td>Viral (cold, flu, EBV), Bacterial (tonsillitis, TB), Fungal</td></tr>
-      <tr><td>Reactive/Inflammatory</td><td>Allergies, autoimmune diseases (like lupus)</td></tr>
-      <tr><td>Neoplastic (Cancerous)</td><td>Lymphoma, metastatic head & neck cancers, leukemia</td></tr>
-      <tr><td>Others</td><td>Sarcoidosis, medications, cat-scratch disease</td></tr>
-    </tbody>
-  </table>
-
-  <h3>⚠️ When to Worry About a Neck Node?</h3>
-  <table>
-    <thead>
-      <tr><th>Benign Signs</th><th>Concerning Signs</th></tr>
-    </thead>
-    <tbody>
-      <tr><td>Soft, tender, mobile</td><td>Hard, fixed, painless</td></tr>
-      <tr><td>Appears suddenly</td><td>Gradually enlarges over weeks</td></tr>
-      <tr><td>Redness or warmth</td><td>Associated with weight loss or night sweats</td></tr>
-      <tr><td>Resolves in 2–3 weeks</td><td>Persists beyond 3 weeks without change</td></tr>
-      <tr><td>Occurs during cold or infection</td><td>Found without clear cause or systemic symptoms</td></tr>
-    </tbody>
-  </table>
-
-  <h3>🤒 Symptoms That May Accompany Neck Nodes</h3>
-  <ul>
-    <li>Fever and chills</li>
-    <li>Sore throat or ear pain</li>
-    <li>Tooth or gum infections</li>
-    <li>Night sweats</li>
-    <li>Fatigue or weight loss</li>
-    <li>Hoarseness or voice change</li>
-    <li>Difficulty swallowing or breathing</li>
-  </ul>
-
-  <h3>🧪 How We Evaluate Neck Node Swellings</h3>
-  <p>At [Your Clinic Name], we take a stepwise and structured approach:</p>
-  <ol>
-    <li><strong>Detailed History and Physical Examination</strong><br />Node size, texture, mobility, and location are evaluated along with signs of infection or systemic illness.</li>
-    <li><strong>Blood Investigations</strong><br />CBC, ESR, CRP, tuberculosis tests (Mantoux/IGRA), autoimmune screening if required.</li>
-    <li><strong>Neck Ultrasound</strong><br />To assess size, vascularity, internal structure, and suspicious features.</li>
-    <li><strong>FNAC (Fine Needle Aspiration Cytology)</strong><br />Quick, minimally invasive test to check for infection or malignancy.</li>
-    <li><strong>Further Imaging</strong><br />CT/MRI if deeper or multiple suspicious nodes are found.</li>
-    <li><strong>Biopsy (if needed)</strong><br />Core/excisional biopsy if FNAC is inconclusive or suspicion is high.</li>
-  </ol>
-
-  <h3>📊 Possible Diagnoses Based on Evaluation</h3>
-  <table>
-    <thead>
-      <tr><th>Finding</th><th>Likely Diagnosis</th></tr>
-    </thead>
-    <tbody>
-      <tr><td>Tender, soft node + fever</td><td>Viral or bacterial infection</td></tr>
-      <tr><td>Hard, fixed node + weight loss</td><td>Metastatic cancer or lymphoma</td></tr>
-      <tr><td>Multiple enlarged nodes + fatigue</td><td>Infectious mononucleosis or leukemia</td></tr>
-      <tr><td>Matted lymph nodes + TB exposure</td><td>Tubercular lymphadenitis</td></tr>
-    </tbody>
-  </table>
-
-  <h3>💊 Treatment Depends on the Cause</h3>
-  <table>
-    <thead>
-      <tr><th>Diagnosis</th><th>Management</th></tr>
-    </thead>
-    <tbody>
-      <tr><td>Bacterial infection</td><td>Antibiotics and rest</td></tr>
-      <tr><td>Tuberculosis (TB)</td><td>Full 6-month ATT regimen</td></tr>
-      <tr><td>Viral cause</td><td>Supportive care only</td></tr>
-      <tr><td>Lymphoma or cancer</td><td>Referral to oncology for staging and treatment</td></tr>
-      <tr><td>Reactive nodes</td><td>Watchful waiting, treat underlying trigger</td></tr>
-    </tbody>
-  </table>
-
-  <h3>🏥 At Our Clinic: Neck Node Care Pathway</h3>
-  <p><strong>✅ Our 7-Step Approach:</strong></p>
-  <ol>
-    <li>Quick & compassionate history + exam</li>
-    <li>On-site blood tests and neck ultrasound</li>
-    <li>ENT, dental, and systemic cause evaluation</li>
-    <li>Same-day FNAC (if indicated)</li>
-    <li>TB screening, autoimmune panel if needed</li>
-    <li>Tailored treatment (antibiotics, referral, or follow-up)</li>
-    <li>Clear follow-up plan to re-evaluate non-resolving swellings</li>
-  </ol>
-  <p>We prioritize accurate diagnosis, timely referrals, and patient reassurance, minimizing unnecessary worry or delay.</p>
-
-  <h3>❗ Complications of Ignoring Persistent Neck Nodes</h3>
-  <ul>
-    <li>Spread of infection or abscess formation</li>
-    <li>Missed diagnosis of tuberculosis or lymphoma</li>
-    <li>Airway compression (rare)</li>
-    <li>Delay in cancer detection</li>
-  </ul>
-
-  <h3>🧠 Myths vs. Facts</h3>
-  <table>
-    <thead>
-      <tr><th>Myth</th><th>Fact</th></tr>
-    </thead>
-    <tbody>
-      <tr><td>Neck nodes always mean cancer</td><td>Over 90% are due to infection or benign causes</td></tr>
-      <tr><td>If one node is big, surgery is always needed</td><td>Most cases resolve without surgery</td></tr>
-      <tr><td>Antibiotics cure all neck swellings</td><td>Not effective for viral or autoimmune causes</td></tr>
-      <tr><td>You can ignore it if it doesn’t hurt</td><td>Painless nodes can still be serious</td></tr>
-    </tbody>
-  </table>
-</section>
-
-
-      <section className="quiz-section">
-        <h2>🧠 Neck Nodes Quiz — Test Your Knowledge!</h2>
-
-        <div className="progress-bar-container">
-          <div className="progress-bar" style={{ width: `${progressPercentage}%` }}></div>
+      <GuideSection title="Common Causes of Neck Node Enlargement">
+        <div className="guide-table" role="region" aria-label="Common Causes of Neck Node Enlargement" tabIndex={0}>
+          <table>
+            <thead>
+              <tr><th>Type</th><th>Possible Causes</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Infectious</td><td>Viral (cold, flu, EBV), Bacterial (tonsillitis, TB), Fungal</td></tr>
+              <tr><td>Reactive/Inflammatory</td><td>Allergies, autoimmune diseases (like lupus)</td></tr>
+              <tr><td>Neoplastic (Cancerous)</td><td>Lymphoma, metastatic head & neck cancers, leukemia</td></tr>
+              <tr><td>Others</td><td>Sarcoidosis, medications, cat-scratch disease</td></tr>
+            </tbody>
+          </table>
         </div>
+      </GuideSection>
 
-        {quizData.map((q, i) => (
-          <div key={i} className="quiz-question">
-            <p>{i + 1}. {q.question}</p>
-            <div className="options">
-              {q.options.map((opt, idx) => (
-                <button
-                  key={idx}
-                  className={`option-button ${selectedAnswers[i] === opt ? 'selected' : ''}`}
-                  onClick={() => handleOptionClick(i, opt)}
-                  disabled={showResults}
-                >
-                  {opt}
-                </button>
-              ))}
-            </div>
-          </div>
-        ))}
+      <GuideSection title="When to Worry About a Neck Node?">
+        <div className="guide-table" role="region" aria-label="When to Worry About a Neck Node?" tabIndex={0}>
+          <table>
+            <thead>
+              <tr><th>Benign Signs</th><th>Concerning Signs</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Soft, tender, mobile</td><td>Hard, fixed, painless</td></tr>
+              <tr><td>Appears suddenly</td><td>Gradually enlarges over weeks</td></tr>
+              <tr><td>Redness or warmth</td><td>Associated with weight loss or night sweats</td></tr>
+              <tr><td>Resolves in 2–3 weeks</td><td>Persists beyond 3 weeks without change</td></tr>
+              <tr><td>Occurs during cold or infection</td><td>Found without clear cause or systemic symptoms</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </GuideSection>
 
-        {!showResults && answeredCount === totalQuestions && (
-          <button className="submit-button" onClick={() => setShowResults(true)}>See Results</button>
-        )}
+      <GuideSection title="Symptoms That May Accompany Neck Nodes">
+        <ul>
+          <li>Fever and chills</li>
+          <li>Sore throat or ear pain</li>
+          <li>Tooth or gum infections</li>
+          <li>Night sweats</li>
+          <li>Fatigue or weight loss</li>
+          <li>Hoarseness or voice change</li>
+          <li>Difficulty swallowing or breathing</li>
+        </ul>
+      </GuideSection>
 
-        {showResults && (
-          <div className="results-section">
-            <p>✅ Correct Answers: {results.correct}</p>
-            <p>❌ Wrong Answers: {results.wrong}</p>
+      <GuideSection title="How We Evaluate Neck Node Swellings">
+        <p>At [Your Clinic Name], we take a stepwise and structured approach:</p>
+        <ol>
+          <li><strong>Detailed History and Physical Examination</strong><br />Node size, texture, mobility, and location are evaluated along with signs of infection or systemic illness.</li>
+          <li><strong>Blood Investigations</strong><br />CBC, ESR, CRP, tuberculosis tests (Mantoux/IGRA), autoimmune screening if required.</li>
+          <li><strong>Neck Ultrasound</strong><br />To assess size, vascularity, internal structure, and suspicious features.</li>
+          <li><strong>FNAC (Fine Needle Aspiration Cytology)</strong><br />Quick, minimally invasive test to check for infection or malignancy.</li>
+          <li><strong>Further Imaging</strong><br />CT/MRI if deeper or multiple suspicious nodes are found.</li>
+          <li><strong>Biopsy (if needed)</strong><br />Core/excisional biopsy if FNAC is inconclusive or suspicion is high.</li>
+        </ol>
+      </GuideSection>
 
-            <div className="score-breakdown">
-              <h4>Detailed Score Breakdown</h4>
-              <ul>
-                {quizData.map((q, idx) => (
-                  <li key={idx}>
-                    <strong>Q{idx + 1}:</strong> {q.question} —&nbsp;
-                    <span style={{ color: selectedAnswers[idx] === q.answer ? 'green' : 'red' }}>
-                      {selectedAnswers[idx] === q.answer ? 'Correct' : 'Incorrect'} (Your Answer: {selectedAnswers[idx]})
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+      <GuideSection title="Possible Diagnoses Based on Evaluation">
+        <div className="guide-table" role="region" aria-label="Possible Diagnoses Based on Evaluation" tabIndex={0}>
+          <table>
+            <thead>
+              <tr><th>Finding</th><th>Likely Diagnosis</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Tender, soft node + fever</td><td>Viral or bacterial infection</td></tr>
+              <tr><td>Hard, fixed node + weight loss</td><td>Metastatic cancer or lymphoma</td></tr>
+              <tr><td>Multiple enlarged nodes + fatigue</td><td>Infectious mononucleosis or leukemia</td></tr>
+              <tr><td>Matted lymph nodes + TB exposure</td><td>Tubercular lymphadenitis</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </GuideSection>
 
-            <div className="results-buttons">
-              <button className="try-again-button" onClick={handleTryAgain}>Try Again</button>
-            </div>
-          </div>
-        )}
-      </section>
-    </div>
+      <GuideSection title="Treatment Depends on the Cause">
+        <div className="guide-table" role="region" aria-label="Treatment Depends on the Cause" tabIndex={0}>
+          <table>
+            <thead>
+              <tr><th>Diagnosis</th><th>Management</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Bacterial infection</td><td>Antibiotics and rest</td></tr>
+              <tr><td>Tuberculosis (TB)</td><td>Full 6-month ATT regimen</td></tr>
+              <tr><td>Viral cause</td><td>Supportive care only</td></tr>
+              <tr><td>Lymphoma or cancer</td><td>Referral to oncology for staging and treatment</td></tr>
+              <tr><td>Reactive nodes</td><td>Watchful waiting, treat underlying trigger</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </GuideSection>
+
+      <GuideSection title="At Our Clinic: Neck Node Care Pathway">
+        <p><strong>Our 7-Step Approach:</strong></p>
+        <ol>
+          <li>Quick & compassionate history + exam</li>
+          <li>On-site blood tests and neck ultrasound</li>
+          <li>ENT, dental, and systemic cause evaluation</li>
+          <li>Same-day FNAC (if indicated)</li>
+          <li>TB screening, autoimmune panel if needed</li>
+          <li>Tailored treatment (antibiotics, referral, or follow-up)</li>
+          <li>Clear follow-up plan to re-evaluate non-resolving swellings</li>
+        </ol>
+        <p>We prioritize accurate diagnosis, timely referrals, and patient reassurance, minimizing unnecessary worry or delay.</p>
+      </GuideSection>
+
+      <GuideSection title="Complications of Ignoring Persistent Neck Nodes">
+        <ul>
+          <li>Spread of infection or abscess formation</li>
+          <li>Missed diagnosis of tuberculosis or lymphoma</li>
+          <li>Airway compression (rare)</li>
+          <li>Delay in cancer detection</li>
+        </ul>
+      </GuideSection>
+
+      <GuideSection title="Myths vs. Facts">
+        <div className="guide-table" role="region" aria-label="Myths vs. Facts" tabIndex={0}>
+          <table>
+            <thead>
+              <tr><th>Myth</th><th>Fact</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Neck nodes always mean cancer</td><td>Over 90% are due to infection or benign causes</td></tr>
+              <tr><td>If one node is big, surgery is always needed</td><td>Most cases resolve without surgery</td></tr>
+              <tr><td>Antibiotics cure all neck swellings</td><td>Not effective for viral or autoimmune causes</td></tr>
+              <tr><td>You can ignore it if it doesn’t hurt</td><td>Painless nodes can still be serious</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </GuideSection>
+    </TreatmentGuide>
   );
-};
-
-export default NeckNodes;
+}

@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import './RP1InfertilityInsights.css';
+import React from "react";
+import TreatmentGuide, { GuideSection } from "./TreatmentGuide";
 
 const quizData = [
   {
@@ -204,197 +204,113 @@ const quizData = [
   }
 ];
 
-
-const UpperGIBleed = () => {
-  const [selectedAnswers, setSelectedAnswers] = useState({});
-  const [showResults, setShowResults] = useState(false);
-
-  const handleOptionClick = (questionIndex, option) => {
-    setSelectedAnswers({
-      ...selectedAnswers,
-      [questionIndex]: option
-    });
-  };
-
-  const calculateResults = () => {
-    let correct = 0;
-    quizData.forEach((q, i) => {
-      if (selectedAnswers[i] === q.answer) correct++;
-    });
-    return {
-      correct,
-      wrong: quizData.length - correct
-    };
-  };
-
-  const handleTryAgain = () => {
-    setSelectedAnswers({});
-    setShowResults(false);
-  };
-
-  const results = calculateResults();
-  const totalQuestions = quizData.length;
-  const answeredCount = Object.keys(selectedAnswers).length;
-  const progressPercentage = (answeredCount / totalQuestions) * 100;
-
+export default function UpperGIBleed() {
   return (
-    <div className="infertility-container">
-      <h1>🟠 Upper GI Bleed</h1>
-      <p className="lead">“Blood from above, demanding urgent attention.”</p>
+    <TreatmentGuide title="Upper GI Bleed" questions={quizData}>
+      <GuideSection title="Where Does the Bleeding Come From?">
+        <p>
+          Upper GI bleeding refers to any bleeding originating from the esophagus, stomach, or duodenum (first part of the small intestine), located above the ligament of Treitz.
+        </p>
+        <p>The bleeding may be:</p>
+        <ul>
+          <li><strong>Obvious (visible):</strong> Vomiting blood or passing black stools</li>
+          <li><strong>Occult (hidden):</strong> Detected only by testing or through symptoms like fatigue or low hemoglobin</li>
+        </ul>
+      </GuideSection>
 
-      <section className="info-section">
-  <h3>🩸 Where Does the Bleeding Come From?</h3>
-  <p>
-    Upper GI bleeding refers to any bleeding originating from the esophagus, stomach, or duodenum (first part of the small intestine), located above the ligament of Treitz.
-  </p>
-  <p>
-    The bleeding may be:
-    <ul>
-      <li><strong>Obvious (visible):</strong> Vomiting blood or passing black stools</li>
-      <li><strong>Occult (hidden):</strong> Detected only by testing or through symptoms like fatigue or low hemoglobin</li>
-    </ul>
-  </p>
+      <GuideSection title="Signs That Warrant Immediate Attention">
+        <ul>
+          <li>Vomiting fresh red blood (hematemesis)</li>
+          <li>Black, tarry stools (melena)</li>
+          <li>Coffee-ground like vomitus</li>
+          <li>Sudden fatigue, dizziness, or fainting</li>
+          <li>Pale skin, rapid heartbeat, low blood pressure</li>
+        </ul>
+        <p>Chronic bleeding may only show as anemia or breathlessness—never ignore subtle signs.</p>
+      </GuideSection>
 
-  <h3>🚨 Signs That Warrant Immediate Attention</h3>
-  <ul>
-    <li>Vomiting fresh red blood (hematemesis)</li>
-    <li>Black, tarry stools (melena)</li>
-    <li>Coffee-ground like vomitus</li>
-    <li>Sudden fatigue, dizziness, or fainting</li>
-    <li>Pale skin, rapid heartbeat, low blood pressure</li>
-  </ul>
-  <p>Chronic bleeding may only show as anemia or breathlessness—never ignore subtle signs.</p>
-
-  <h3>📋 What Causes the Bleeding?</h3>
-  <table>
-    <thead>
-      <tr><th>Source</th><th>Examples</th></tr>
-    </thead>
-    <tbody>
-      <tr><td>Peptic Ulcers</td><td>Most common; caused by H. pylori or acid-related damage</td></tr>
-      <tr><td>Esophageal Varices</td><td>Due to liver cirrhosis and portal hypertension</td></tr>
-      <tr><td>Gastritis/Erosive Esophagitis</td><td>Often from alcohol, NSAIDs, or infections</td></tr>
-      <tr><td>Mallory-Weiss Tear</td><td>From violent vomiting or retching</td></tr>
-      <tr><td>Tumors</td><td>Stomach or esophageal cancers</td></tr>
-      <tr><td>Post-Surgical Bleeding</td><td>Following gastric surgery or endoscopy</td></tr>
-    </tbody>
-  </table>
-  <p><strong>Risk factors:</strong> NSAID overuse, alcohol, smoking</p>
-
-  <h3>🧪 How It Is Diagnosed</h3>
-  <ol>
-    <li><strong>Clinical Examination:</strong> Check for signs of shock, anemia, or liver disease</li>
-    <li><strong>Blood Tests:</strong> CBC, LFTs, RFTs, coagulation, blood group</li>
-    <li><strong>Upper GI Endoscopy:</strong> Gold standard for diagnosis and treatment</li>
-    <li><strong>CT Angiography:</strong> In cases where endoscopy fails to localize source</li>
-  </ol>
-
-  <h3>📹 What Happens During Endoscopy?</h3>
-  <ul>
-    <li>A flexible tube with a camera is passed through the mouth</li>
-    <li>Stomach and duodenum are visualized for ulcers or varices</li>
-    <li>Bleeding is controlled using clips, cautery, or injections</li>
-    <li>Biopsies are taken if tumors are suspected</li>
-  </ul>
-
-  <h3>🛑 Treatment Strategy – Stopping the Bleed</h3>
-  <ul>
-    <li>IV fluids and proton pump inhibitors (PPIs)</li>
-    <li>Blood transfusions for severe anemia</li>
-    <li>Endoscopic control using clips, cauterization, or adrenaline injection</li>
-    <li>Surgery (&lt;5% cases) when endoscopy fails</li>
-    <li>Antibiotics and beta-blockers for variceal bleeds</li>
-    <li>Portal pressure reduction medications (e.g., octreotide)</li>
-  </ul>
-
-  <h3>⚠️ Special Focus: Esophageal Varices</h3>
-  <p>
-    Dilated veins due to liver cirrhosis can rupture and cause severe bleeding. Urgent endoscopy with band ligation or sclerotherapy is life-saving. Long-term use of beta-blockers helps prevent rebleeding.
-  </p>
-
-  <h3>🛡️ Preventing Recurrence</h3>
-  <ul>
-    <li>H. pylori eradication in peptic ulcers</li>
-    <li>Long-term PPIs for NSAID users</li>
-    <li>Regular endoscopic surveillance for cirrhotic patients</li>
-    <li>Avoid alcohol, NSAIDs, and smoking</li>
-    <li>Maintain liver health with diet and compliance</li>
-  </ul>
-
-  <h3>❓ Patient FAQs</h3>
-  <ul>
-    <li><strong>Q:</strong> Can upper GI bleeding happen without pain?<br/><strong>A:</strong> Yes. Especially with varices or chronic ulcers.</li>
-    <li><strong>Q:</strong> Will I need hospitalization?<br/><strong>A:</strong> Most likely — for stabilization, diagnosis, and monitoring.</li>
-    <li><strong>Q:</strong> Is vomiting blood always serious?<br/><strong>A:</strong> Yes. Even one episode requires urgent care.</li>
-  </ul>
-
-  <h3>🏥 How We Handle It at Sukam Speciality Clinic</h3>
-  <ul>
-    <li>✅ Emergency stabilization protocols</li>
-    <li>✅ 24x7 upper GI endoscopy availability</li>
-    <li>✅ Onsite ICU and blood bank access</li>
-    <li>✅ Expert endoscopic and medical care</li>
-    <li>✅ Personalized aftercare to prevent recurrence</li>
-  </ul>
-  <p><strong>Your safety, stability, and recovery are our top priorities.</strong></p>
-</section>
-
-      <section className="quiz-section">
-        <h2>🧠 Upper GI Bleeding — Quick Quiz</h2>
-
-        <div className="progress-bar-container">
-          <div className="progress-bar" style={{ width: `${progressPercentage}%` }}></div>
+      <GuideSection title="What Causes the Bleeding?">
+        <div className="guide-table" role="region" aria-label="What Causes the Bleeding?" tabIndex={0}>
+          <table>
+            <thead>
+              <tr><th>Source</th><th>Examples</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Peptic Ulcers</td><td>Most common; caused by H. pylori or acid-related damage</td></tr>
+              <tr><td>Esophageal Varices</td><td>Due to liver cirrhosis and portal hypertension</td></tr>
+              <tr><td>Gastritis/Erosive Esophagitis</td><td>Often from alcohol, NSAIDs, or infections</td></tr>
+              <tr><td>Mallory-Weiss Tear</td><td>From violent vomiting or retching</td></tr>
+              <tr><td>Tumors</td><td>Stomach or esophageal cancers</td></tr>
+              <tr><td>Post-Surgical Bleeding</td><td>Following gastric surgery or endoscopy</td></tr>
+            </tbody>
+          </table>
         </div>
+        <p><strong>Risk factors:</strong> NSAID overuse, alcohol, smoking</p>
+      </GuideSection>
 
-        {quizData.map((q, i) => (
-          <div key={i} className="quiz-question">
-            <p>{i + 1}. {q.question}</p>
-            <div className="options">
-              {q.options.map((opt, idx) => (
-                <button
-                  key={idx}
-                  className={`option-button ${selectedAnswers[i] === opt ? 'selected' : ''}`}
-                  onClick={() => handleOptionClick(i, opt)}
-                  disabled={showResults}
-                >
-                  {opt}
-                </button>
-              ))}
-            </div>
-          </div>
-        ))}
+      <GuideSection title="How It Is Diagnosed">
+        <ol>
+          <li><strong>Clinical Examination:</strong> Check for signs of shock, anemia, or liver disease</li>
+          <li><strong>Blood Tests:</strong> CBC, LFTs, RFTs, coagulation, blood group</li>
+          <li><strong>Upper GI Endoscopy:</strong> Gold standard for diagnosis and treatment</li>
+          <li><strong>CT Angiography:</strong> In cases where endoscopy fails to localize source</li>
+        </ol>
+      </GuideSection>
 
-        {!showResults && answeredCount === totalQuestions && (
-          <button className="submit-button" onClick={() => setShowResults(true)}>See Results</button>
-        )}
+      <GuideSection title="What Happens During Endoscopy?">
+        <ul>
+          <li>A flexible tube with a camera is passed through the mouth</li>
+          <li>Stomach and duodenum are visualized for ulcers or varices</li>
+          <li>Bleeding is controlled using clips, cautery, or injections</li>
+          <li>Biopsies are taken if tumors are suspected</li>
+        </ul>
+      </GuideSection>
 
-        {showResults && (
-          <div className="results-section">
-            <p>✅ Correct Answers: {results.correct}</p>
-            <p>❌ Wrong Answers: {results.wrong}</p>
+      <GuideSection title="Treatment Strategy – Stopping the Bleed">
+        <ul>
+          <li>IV fluids and proton pump inhibitors (PPIs)</li>
+          <li>Blood transfusions for severe anemia</li>
+          <li>Endoscopic control using clips, cauterization, or adrenaline injection</li>
+          <li>Surgery (&lt;5% cases) when endoscopy fails</li>
+          <li>Antibiotics and beta-blockers for variceal bleeds</li>
+          <li>Portal pressure reduction medications (e.g., octreotide)</li>
+        </ul>
+      </GuideSection>
 
-            <div className="score-breakdown">
-              <h4>Detailed Score Breakdown</h4>
-              <ul>
-                {quizData.map((q, idx) => (
-                  <li key={idx}>
-                    <strong>Q{idx + 1}:</strong> {q.question} —&nbsp;
-                    <span style={{ color: selectedAnswers[idx] === q.answer ? 'green' : 'red' }}>
-                      {selectedAnswers[idx] === q.answer ? 'Correct' : 'Incorrect'} (Your Answer: {selectedAnswers[idx]})
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+      <GuideSection title="Special Focus: Esophageal Varices">
+        <p>
+          Dilated veins due to liver cirrhosis can rupture and cause severe bleeding. Urgent endoscopy with band ligation or sclerotherapy is life-saving. Long-term use of beta-blockers helps prevent rebleeding.
+        </p>
+      </GuideSection>
 
-            <div className="results-buttons">
-              <button className="try-again-button" onClick={handleTryAgain}>Try Again</button>
-            </div>
-          </div>
-        )}
-      </section>
-    </div>
+      <GuideSection title="Preventing Recurrence">
+        <ul>
+          <li>H. pylori eradication in peptic ulcers</li>
+          <li>Long-term PPIs for NSAID users</li>
+          <li>Regular endoscopic surveillance for cirrhotic patients</li>
+          <li>Avoid alcohol, NSAIDs, and smoking</li>
+          <li>Maintain liver health with diet and compliance</li>
+        </ul>
+      </GuideSection>
+
+      <GuideSection title="Patient FAQs">
+        <ul>
+          <li><strong>Q:</strong> Can upper GI bleeding happen without pain?<br/><strong>A:</strong> Yes. Especially with varices or chronic ulcers.</li>
+          <li><strong>Q:</strong> Will I need hospitalization?<br/><strong>A:</strong> Most likely — for stabilization, diagnosis, and monitoring.</li>
+          <li><strong>Q:</strong> Is vomiting blood always serious?<br/><strong>A:</strong> Yes. Even one episode requires urgent care.</li>
+        </ul>
+      </GuideSection>
+
+      <GuideSection title="How We Handle It at Sukam Speciality Clinic">
+        <ul>
+          <li>Emergency stabilization protocols</li>
+          <li>24x7 upper GI endoscopy availability</li>
+          <li>Onsite ICU and blood bank access</li>
+          <li>Expert endoscopic and medical care</li>
+          <li>Personalized aftercare to prevent recurrence</li>
+        </ul>
+        <p><strong>Your safety, stability, and recovery are our top priorities.</strong></p>
+      </GuideSection>
+    </TreatmentGuide>
   );
-};
-
-export default UpperGIBleed;
+}

@@ -279,20 +279,12 @@ export default function PromotionPage({ doctor }) {
   useEffect(() => {
     const previous = document.title;
     document.title = doctor ? doctor.name + " | " + clinic : clinic + " | Katriguppe, Bengaluru";
-    function showOnce() {
-      clearTimeout(timer);
-      window.removeEventListener("scroll", onScroll);
+    const timer = setTimeout(() => {
       if (!opened.current) openForm();
-    }
-    function onScroll() {
-      if (window.scrollY > 0) showOnce();
-    }
-    const timer = setTimeout(showOnce, 3);
-    window.addEventListener("scroll", onScroll, { passive: true });
+    }, 4000);
     return () => {
       document.title = previous;
       clearTimeout(timer);
-      window.removeEventListener("scroll", onScroll);
     };
   }, [doctor]);
 
@@ -307,7 +299,7 @@ export default function PromotionPage({ doctor }) {
             {gallery.map(([src, alt]) => <figure key={src}><img src={src} alt="" loading="lazy" /><figcaption>{alt}</figcaption></figure>)}
           </div>
         </section>
-        <div className="promo-block promo-book">
+        <div className="promo-block promo-book" onFocus={() => { opened.current = true; }}>
           <div className="promo-width">
             <SectionTitle eyebrow="Plan your visit">Request a <em>callback</em></SectionTitle>
             {form}

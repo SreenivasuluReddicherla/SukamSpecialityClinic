@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import './RP1InfertilityInsights.css';
+import React from "react";
+import TreatmentGuide, { GuideSection } from "./TreatmentGuide";
 
 const quizData = [
   {
@@ -174,205 +174,128 @@ const quizData = [
   }
 ];
 
-
-const MenstrualIrregularities = () => {
-  const [selectedAnswers, setSelectedAnswers] = useState({});
-  const [showResults, setShowResults] = useState(false);
-
-  const handleOptionClick = (questionIndex, option) => {
-    setSelectedAnswers({ ...selectedAnswers, [questionIndex]: option });
-  };
-
-  const calculateResults = () => {
-    let correct = 0;
-    quizData.forEach((q, i) => {
-      if (selectedAnswers[i] === q.answer) correct++;
-    });
-    return { correct, wrong: quizData.length - correct };
-  };
-
-  const handleTryAgain = () => {
-    setSelectedAnswers({});
-    setShowResults(false);
-  };
-
-  const results = calculateResults();
-  const totalQuestions = quizData.length;
-  const answeredCount = Object.keys(selectedAnswers).length;
-  const progressPercentage = (answeredCount / totalQuestions) * 100;
-
+export default function MenstrualIrregularities() {
   return (
-    <div className="infertility-container">
-      <h1>🔄 Menstrual Irregularities</h1>
-      <p className="lead">“When your monthly guest gets unpredictable.”</p>
+    <TreatmentGuide title="Menstrual Irregularities" questions={quizData}>
+      <GuideSection title="What Are Menstrual Irregularities?">
+        <p>
+          Menstrual irregularities refer to any deviation from a normal menstrual cycle. A typical cycle lasts 21–35 days, with bleeding for 2–7 days. Changes in frequency, flow, duration, or symptoms can signal an issue.
+        </p>
+        <p><strong>Types of Irregularities:</strong></p>
+        <ul>
+          <li>Amenorrhea: Absence of menstruation</li>
+          <li>Oligomenorrhea: Infrequent periods (interval &gt;35 days)</li>
+          <li>Polymenorrhea: Frequent periods (interval &lt;21 days)</li>
+          <li>Menorrhagia: Heavy or prolonged bleeding</li>
+          <li>Hypomenorrhea: Scanty periods</li>
+          <li>Metrorrhagia: Bleeding between periods</li>
+          <li>Dysmenorrhea: Painful periods</li>
+        </ul>
+      </GuideSection>
 
-      <section className="info-section">
-  <h3>🩸 What Are Menstrual Irregularities?</h3>
-  <p>
-    Menstrual irregularities refer to any deviation from a normal menstrual cycle. A typical cycle lasts 21–35 days, with bleeding for 2–7 days. Changes in frequency, flow, duration, or symptoms can signal an issue.
-  </p>
-  <p><strong>Types of Irregularities:</strong></p>
-  <ul>
-    <li>Amenorrhea: Absence of menstruation</li>
-    <li>Oligomenorrhea: Infrequent periods (interval &gt;35 days)</li>
-    <li>Polymenorrhea: Frequent periods (interval &lt;21 days)</li>
-    <li>Menorrhagia: Heavy or prolonged bleeding</li>
-    <li>Hypomenorrhea: Scanty periods</li>
-    <li>Metrorrhagia: Bleeding between periods</li>
-    <li>Dysmenorrhea: Painful periods</li>
-  </ul>
+      <GuideSection title="Causes of Menstrual Irregularities — Explained">
+        <p><strong>A. Hormonal Causes</strong></p>
+        <ul>
+          <li><strong>PCOS:</strong> Excess androgens disrupt ovulation, linked to acne, weight gain, and missed periods</li>
+          <li><strong>Thyroid Disorders:</strong> Both hyper/hypothyroidism can alter cycle regularity</li>
+          <li><strong>Hyperprolactinemia:</strong> Elevated prolactin suppresses ovulation</li>
+          <li><strong>Perimenopause:</strong> Hormonal shifts can lead to irregular cycles</li>
+          <li><strong>Adrenal Disorders:</strong> Conditions like Cushing’s disrupt hormone production</li>
+        </ul>
 
-  <h3>📚 Causes of Menstrual Irregularities — Explained</h3>
-  <p><strong>A. Hormonal Causes</strong></p>
-  <ul>
-    <li><strong>PCOS:</strong> Excess androgens disrupt ovulation, linked to acne, weight gain, and missed periods</li>
-    <li><strong>Thyroid Disorders:</strong> Both hyper/hypothyroidism can alter cycle regularity</li>
-    <li><strong>Hyperprolactinemia:</strong> Elevated prolactin suppresses ovulation</li>
-    <li><strong>Perimenopause:</strong> Hormonal shifts can lead to irregular cycles</li>
-    <li><strong>Adrenal Disorders:</strong> Conditions like Cushing’s disrupt hormone production</li>
-  </ul>
+        <p><strong>B. Structural Causes</strong></p>
+        <ul>
+          <li>Fibroids: Non-cancerous growths causing heavy flow & pain</li>
+          <li>Endometriosis: Endometrial-like tissue grows outside uterus</li>
+          <li>Adenomyosis: Endometrial tissue in uterine muscle wall</li>
+          <li>Polyps: Small growths in uterus causing spotting/bleeding</li>
+        </ul>
 
-  <p><strong>B. Structural Causes</strong></p>
-  <ul>
-    <li>Fibroids: Non-cancerous growths causing heavy flow & pain</li>
-    <li>Endometriosis: Endometrial-like tissue grows outside uterus</li>
-    <li>Adenomyosis: Endometrial tissue in uterine muscle wall</li>
-    <li>Polyps: Small growths in uterus causing spotting/bleeding</li>
-  </ul>
+        <p><strong>C. Lifestyle & Systemic Factors</strong></p>
+        <ul>
+          <li>Stress & Anxiety: Disrupts hormone release</li>
+          <li>Extreme Weight Changes: Affects hormonal balance</li>
+          <li>Excessive Exercise: Can cause amenorrhea in athletes</li>
+          <li>Eating Disorders: Suppress ovulation via fat/nutrient deficiency</li>
+          <li>Medications: Antipsychotics, hormonal pills may alter cycles</li>
+        </ul>
 
-  <p><strong>C. Lifestyle & Systemic Factors</strong></p>
-  <ul>
-    <li>Stress & Anxiety: Disrupts hormone release</li>
-    <li>Extreme Weight Changes: Affects hormonal balance</li>
-    <li>Excessive Exercise: Can cause amenorrhea in athletes</li>
-    <li>Eating Disorders: Suppress ovulation via fat/nutrient deficiency</li>
-    <li>Medications: Antipsychotics, hormonal pills may alter cycles</li>
-  </ul>
+        <p><strong>D. Other Medical Conditions</strong></p>
+        <ul>
+          <li>Diabetes: Uncontrolled sugar can disrupt hormones</li>
+          <li>Bleeding Disorders: Like Von Willebrand disease causing menorrhagia</li>
+          <li>Chronic Illness: Liver/kidney conditions alter hormone metabolism</li>
+        </ul>
+      </GuideSection>
 
-  <p><strong>D. Other Medical Conditions</strong></p>
-  <ul>
-    <li>Diabetes: Uncontrolled sugar can disrupt hormones</li>
-    <li>Bleeding Disorders: Like Von Willebrand disease causing menorrhagia</li>
-    <li>Chronic Illness: Liver/kidney conditions alter hormone metabolism</li>
-  </ul>
+      <GuideSection title="When to Be Concerned?">
+        <ul>
+          <li>Missed periods for over 3 months (not pregnant)</li>
+          <li>Bleeding longer than 7 days</li>
+          <li>Soaking &gt;1 pad/hour for several hours</li>
+          <li>Severe pain not relieved by medicine</li>
+          <li>Spotting after intercourse or between cycles</li>
+          <li>Irregular periods affecting fertility</li>
+        </ul>
+      </GuideSection>
 
-  <h3>⏳ When to Be Concerned?</h3>
-  <ul>
-    <li>Missed periods for over 3 months (not pregnant)</li>
-    <li>Bleeding longer than 7 days</li>
-    <li>Soaking &gt;1 pad/hour for several hours</li>
-    <li>Severe pain not relieved by medicine</li>
-    <li>Spotting after intercourse or between cycles</li>
-    <li>Irregular periods affecting fertility</li>
-  </ul>
+      <GuideSection title="Diagnosis & Evaluation at Sukam">
+        <ul>
+          <li>Detailed menstrual & medical history</li>
+          <li>Hormone tests: TSH, LH, FSH, prolactin, estrogen, progesterone</li>
+          <li>Ultrasound (pelvic or transvaginal)</li>
+          <li>Endometrial biopsy if needed</li>
+          <li>Hysteroscopy or saline infusion sonography</li>
+        </ul>
+      </GuideSection>
 
-  <h3>🧪 Diagnosis & Evaluation at Sukam</h3>
-  <ul>
-    <li>Detailed menstrual & medical history</li>
-    <li>Hormone tests: TSH, LH, FSH, prolactin, estrogen, progesterone</li>
-    <li>Ultrasound (pelvic or transvaginal)</li>
-    <li>Endometrial biopsy if needed</li>
-    <li>Hysteroscopy or saline infusion sonography</li>
-  </ul>
+      <GuideSection title="Treatment Options">
+        <ul>
+          <li><strong>PCOS:</strong> Weight loss, Metformin, hormone therapy</li>
+          <li><strong>Thyroid issues:</strong> Treated with Levothyroxine</li>
+          <li><strong>Fibroids:</strong> IUD, myomectomy as needed</li>
+          <li><strong>Perimenopause:</strong> Hormone therapy</li>
+          <li><strong>Lifestyle:</strong> Diet, stress, exercise modifications</li>
+          <li>Holistic options: Diet consult, Yoga, Ayurveda (if desired)</li>
+        </ul>
+      </GuideSection>
 
-  <h3>🧭 Treatment Options</h3>
-  <ul>
-    <li><strong>PCOS:</strong> Weight loss, Metformin, hormone therapy</li>
-    <li><strong>Thyroid issues:</strong> Treated with Levothyroxine</li>
-    <li><strong>Fibroids:</strong> IUD, myomectomy as needed</li>
-    <li><strong>Perimenopause:</strong> Hormone therapy</li>
-    <li><strong>Lifestyle:</strong> Diet, stress, exercise modifications</li>
-    <li>Holistic options: Diet consult, Yoga, Ayurveda (if desired)</li>
-  </ul>
+      <GuideSection title="Nutrition Tips for Menstrual Balance">
+        <ul>
+          <li>Iron: Spinach, red meat, lentils</li>
+          <li>Omega-3s: Flaxseed, walnuts, fish</li>
+          <li>B-complex: Eggs, whole grains</li>
+          <li>Magnesium: Avocado, banana, dark chocolate</li>
+          <li>Hydration: 2–3L/day reduces cramps & bloating</li>
+        </ul>
+      </GuideSection>
 
-  <h3>🍎 Nutrition Tips for Menstrual Balance</h3>
-  <ul>
-    <li>Iron: Spinach, red meat, lentils</li>
-    <li>Omega-3s: Flaxseed, walnuts, fish</li>
-    <li>B-complex: Eggs, whole grains</li>
-    <li>Magnesium: Avocado, banana, dark chocolate</li>
-    <li>Hydration: 2–3L/day reduces cramps & bloating</li>
-  </ul>
+      <GuideSection title="Holistic Tips We Encourage at Sukam">
+        <ul>
+          <li>Yoga: Malasana, Supta Baddha Konasana for pelvic flow</li>
+          <li>Abdominal massage between cycles</li>
+          <li>Journaling emotional release</li>
+          <li>Evening digital detox for hormonal balance</li>
+        </ul>
+      </GuideSection>
 
-  <h3>🧘‍♀️ Holistic Tips We Encourage at Sukam</h3>
-  <ul>
-    <li>Yoga: Malasana, Supta Baddha Konasana for pelvic flow</li>
-    <li>Abdominal massage between cycles</li>
-    <li>Journaling emotional release</li>
-    <li>Evening digital detox for hormonal balance</li>
-  </ul>
+      <GuideSection title="Myths vs. Facts">
+        <ul>
+          <li><strong>Myth:</strong> “Irregular periods are normal in teenagers.”<br /><strong>Fact:</strong> While common early in puberty, they should be tracked & evaluated.</li>
+          <li><strong>Myth:</strong> “Irregular cycles mean you can’t get pregnant.”<br /><strong>Fact:</strong> Ovulation can still occur; fertility evaluation is key.</li>
+          <li><strong>Myth:</strong> “Birth control causes infertility.”<br /><strong>Fact:</strong> Pills don’t affect long-term fertility after stopping.</li>
+          <li><strong>Myth:</strong> “Skipping periods is dangerous.”<br /><strong>Fact:</strong> Skipping periods is often medically guided and safe.</li>
+        </ul>
+      </GuideSection>
 
-  <h3>🧠 Myths vs. Facts</h3>
-  <ul>
-    <li><strong>❌ Myth:</strong> “Irregular periods are normal in teenagers.”<br /><strong>✅ Fact:</strong> While common early in puberty, they should be tracked & evaluated.</li>
-    <li><strong>❌ Myth:</strong> “Irregular cycles mean you can’t get pregnant.”<br /><strong>✅ Fact:</strong> Ovulation can still occur; fertility evaluation is key.</li>
-    <li><strong>❌ Myth:</strong> “Birth control causes infertility.”<br /><strong>✅ Fact:</strong> Pills don’t affect long-term fertility after stopping.</li>
-    <li><strong>❌ Myth:</strong> “Skipping periods is dangerous.”<br /><strong>✅ Fact:</strong> Skipping periods is often medically guided and safe.</li>
-  </ul>
-
-  <h3>👩‍⚕️ What You Can Expect at Sukam</h3>
-  <ul>
-    <li>Supportive, judgement-free consultation</li>
-    <li>Cycle tracking & symptom evaluation</li>
-    <li>Hormone mapping + ultrasound follow-ups</li>
-    <li>Medical, lifestyle & fertility-focused care</li>
-  </ul>
-</section>
-
-
-      <section className="quiz-section">
-        <h2>🧠 Menstrual Irregularities Quiz — Know Your Cycle!</h2>
-        <div className="progress-bar-container">
-          <div className="progress-bar" style={{ width: `${progressPercentage}%` }}></div>
-        </div>
-
-        {quizData.map((q, i) => (
-          <div key={i} className="quiz-question">
-            <p>{i + 1}. {q.question}</p>
-            <div className="options">
-              {q.options.map((opt, idx) => (
-                <button
-                  key={idx}
-                  className={`option-button ${selectedAnswers[i] === opt ? 'selected' : ''}`}
-                  onClick={() => handleOptionClick(i, opt)}
-                  disabled={showResults}
-                >
-                  {opt}
-                </button>
-              ))}
-            </div>
-          </div>
-        ))}
-
-        {!showResults && answeredCount === totalQuestions && (
-          <button className="submit-button" onClick={() => setShowResults(true)}>See Results</button>
-        )}
-
-        {showResults && (
-          <div className="results-section">
-            <p>✅ Correct Answers: {results.correct}</p>
-            <p>❌ Wrong Answers: {results.wrong}</p>
-            <div className="score-breakdown">
-              <h4>Detailed Score Breakdown</h4>
-              <ul>
-                {quizData.map((q, idx) => (
-                  <li key={idx}>
-                    <strong>Q{idx + 1}:</strong> {q.question} —&nbsp;
-                    <span style={{ color: selectedAnswers[idx] === q.answer ? 'green' : 'red' }}>
-                      {selectedAnswers[idx] === q.answer ? 'Correct' : 'Incorrect'} (Your Answer: {selectedAnswers[idx]})
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="results-buttons">
-              <button className="try-again-button" onClick={handleTryAgain}>Try Again</button>
-            </div>
-          </div>
-        )}
-      </section>
-    </div>
+      <GuideSection title="What You Can Expect at Sukam">
+        <ul>
+          <li>Supportive, judgement-free consultation</li>
+          <li>Cycle tracking & symptom evaluation</li>
+          <li>Hormone mapping + ultrasound follow-ups</li>
+          <li>Medical, lifestyle & fertility-focused care</li>
+        </ul>
+      </GuideSection>
+    </TreatmentGuide>
   );
-};
-
-export default MenstrualIrregularities;
+}

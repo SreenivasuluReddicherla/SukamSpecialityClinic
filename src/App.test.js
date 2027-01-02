@@ -1,10 +1,14 @@
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import AllBlogs from "./components/AllBlogs";
+import HighRiskPregnancyBlog from "./pages/blog6HighRiskPregnancy";
+import MenstrualHealthBlog from "./pages/blog5MenstrualHealth";
 import ScrollToTop from "./ScrollToTop";
 import Contact from "./components/Contact";
 import App from "./App";
 import Navbar from "./components/Navbar";
 import GeneralSurgery from "./pages/GeneralSurgery";
+import Hernia from "./pages/GS32Hernia";
+import EggFreezing from "./pages/RP7EggFreezing";
 import AboutUs from "./pages/AboutUs";
 import AppointmentPage from "./pages/AppointmentPage";
 import DoctorProfile from "./pages/DoctorProfile";
@@ -65,7 +69,8 @@ describe("promotional landing pages", () => {
     expect(document.querySelector("header, nav, aside, a, iframe")).toBeNull();
     expect(within(screen.getByRole("contentinfo")).getByText("Clinic timings")).toBeInTheDocument();
     expect(screen.getAllByRole("button")).toHaveLength(2);
-    act(() => jest.advanceTimersByTime(2));
+    fireEvent.scroll(window, { target: { scrollY: 100 } });
+    act(() => jest.advanceTimersByTime(3999));
     expect(dialog.showModal).not.toHaveBeenCalled();
     act(() => jest.advanceTimersByTime(1));
     expect(dialog.showModal).toHaveBeenCalledTimes(1);
@@ -80,12 +85,25 @@ describe("promotional landing pages", () => {
     expect(dialog.showModal).toHaveBeenCalledTimes(2);
   });
 
-  test("scrolling first opens the form and the inline copy keeps the doctor and draft", () => {
+  test("the clinic timer does not interrupt a manual booking", () => {
+    const dialog = openPage("clinic");
+    fireEvent.click(screen.getByRole("button", { name: "Book Appointment" }));
+    fireEvent.click(within(dialog).getByRole("button", { name: "Close form" }));
+    act(() => jest.advanceTimersByTime(4000));
+    expect(dialog.showModal).toHaveBeenCalledTimes(1);
+  });
+
+  test("the clinic timer leaves visitors typing in the bottom form alone", () => {
+    const dialog = openPage("clinic");
+    fireEvent.focus(within(screen.getByRole("main")).getByLabelText("Name"));
+    act(() => jest.advanceTimersByTime(4000));
+    expect(dialog.showModal).not.toHaveBeenCalled();
+  });
+
+  test("the delayed popup and inline copy share the doctor and draft", () => {
     const send = jest.spyOn(window, "open").mockImplementation(() => null);
     const dialog = openPage("dr-anitha-a-manoj");
-    fireEvent.scroll(window, { target: { scrollY: 50 } });
-    expect(dialog.showModal).toHaveBeenCalledTimes(1);
-    act(() => jest.advanceTimersByTime(3));
+    act(() => jest.advanceTimersByTime(4000));
     expect(dialog.showModal).toHaveBeenCalledTimes(1);
     const popup = within(dialog);
     fireEvent.change(popup.getByLabelText("Name"), { target: { value: "Test Name" } });
@@ -111,6 +129,73 @@ describe("promotional landing pages", () => {
     expect(url.searchParams.get("text")).toContain("Call language: Kannada");
     expect(url.searchParams.get("text")).toMatch(/Dr. Anitha A Manoj.*Test Name.*9876543210.*Monday & Tuesday\?/s);
   });
+});
+
+test("treatment guides have section links, larger text and a restartable quiz", () => {
+  render(<MemoryRouter initialEntries={["/hernia/"]}><Hernia /></MemoryRouter>);
+  expect(screen.getByRole("link", { name: "General Surgery" })).toHaveAttribute("href", "/services/surgery");
+  expect(screen.getByRole("link", { name: /Book an appointment/i })).toHaveAttribute(
+    "href", "/book-appointment?doctor=dr-manoj-karthik"
+  );
+  const links = within(screen.getByRole("navigation", { name: "On this page" })).getAllByRole("link");
+  links.forEach(link => expect(document.querySelector(link.hash)).toHaveTextContent(link.textContent));
+  fireEvent.click(screen.getByRole("button", { name: "Larger text" }));
+  expect(screen.getByRole("article")).toHaveClass("is-large");
+  fireEvent.click(screen.getByText(/Check your understanding/, { selector: "summary" }));
+  expect(screen.getByRole("button", { name: "Next" })).toBeDisabled();
+  const total = Number(screen.getByRole("progressbar").getAttribute("max"));
+  for (let index = 0; index < total; index++) {
+    fireEvent.click(screen.getAllByRole("radio")[0]);
+    fireEvent.click(screen.getByRole("button", { name: index === total - 1 ? "See results" : "Next" }));
+  }
+  expect(screen.getByText(new RegExp("of " + total + " correct$"))).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: "Try again" }));
+  expect(screen.getByRole("progressbar")).toHaveValue(0);
+});
+
+test("the fertility guide presents its sections together and can read through to the end", () => {
+  const synth = { speak: jest.fn(), pause: jest.fn(), resume: jest.fn(), cancel: jest.fn() };
+  window.speechSynthesis = synth;
+  window.SpeechSynthesisUtterance = class { constructor(text) { this.text = text; } };
+  try {
+    const { unmount } = render(<MemoryRouter initialEntries={["/EggFreezing"]}><EggFreezing /></MemoryRouter>);
+    const sections = screen.getByRole("article").querySelectorAll("section");
+    expect(sections.length).toBeGreaterThan(5);
+    expect(screen.getByLabelText("Jump to section").options).toHaveLength(sections.length + 2);
+    const click = name => fireEvent.click(screen.getByRole("button", { name }));
+    click("Listen");
+    const first = synth.speak.mock.calls[0][0];
+    expect(first.text).toEqual(sections[0].querySelector("h2").textContent);
+    click("Pause");
+    expect(synth.pause).toHaveBeenCalled();
+    click("Resume");
+    expect(synth.resume).toHaveBeenCalled();
+    click("Stop listening");
+    act(() => first.onend());
+    expect(synth.speak).toHaveBeenCalledTimes(1);
+    click("Listen");
+    expect(synth.speak).toHaveBeenCalledTimes(2);
+    act(() => {
+      for (let i = 1; i < synth.speak.mock.calls.length && i < 400; i++) {
+        synth.speak.mock.calls[i][0].onend();
+      }
+    });
+    const narration = synth.speak.mock.calls.map(([speech]) => speech.text).join(" ");
+    expect(narration).toContain(sections[sections.length - 1].querySelector("h2").textContent);
+    expect(narration).not.toContain("Check your understanding");
+    click("Listen");
+    unmount();
+    expect(synth.cancel).toHaveBeenCalledTimes(2);
+  } finally {
+    delete window.speechSynthesis;
+    delete window.SpeechSynthesisUtterance;
+  }
+});
+
+test("guides explain when reading aloud is unavailable", () => {
+  render(<MemoryRouter initialEntries={["/Hernia"]}><Hernia /></MemoryRouter>);
+  fireEvent.click(screen.getByRole("button", { name: "Listen" }));
+  expect(screen.getByRole("status")).toHaveTextContent("unavailable");
 });
 
 test("the homepage offers booking and places services directly after the banner", () => {
@@ -297,12 +382,34 @@ test("article search includes the full library and can be cleared", () => {
   render(<MemoryRouter><AllBlogs /></MemoryRouter>);
   const search = screen.getByRole("searchbox");
   expect(screen.getAllByRole("link")).toHaveLength(6);
+  fireEvent.click(screen.getByRole("button", { name: "Pregnancy" }));
+  expect(screen.getByRole("link")).toHaveAttribute("href", "/high-risk-pregnancy");
+  fireEvent.click(screen.getByRole("button", { name: "All topics" }));
   fireEvent.change(search, { target: { value: " IRREGULAR " } });
   expect(screen.getByRole("link")).toHaveAttribute("href", "/Blog1IrregularMenstruation");
   fireEvent.change(search, { target: { value: "no match" } });
   expect(screen.getByRole("status")).toHaveTextContent("No matching articles");
   fireEvent.change(search, { target: { value: "" } });
   expect(screen.getAllByRole("link")).toHaveLength(6);
+});
+
+test.each([
+  ["High-risk pregnancy", HighRiskPregnancyBlog, /when to call maternity care/i, 10],
+  ["Understanding menstrual health", MenstrualHealthBlog, /when to seek urgent help/i, 12],
+])("%s presents the client guide with its sources and reading controls", (title, Page, warning, count) => {
+  const { container } = render(<MemoryRouter><Page /></MemoryRouter>);
+  expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(title);
+  const menu = within(screen.getByRole("navigation", { name: "On this page" }));
+  const jump = menu.getByRole("link", { name: warning });
+  expect(container.querySelector(jump.hash)).toHaveTextContent(warning);
+  expect(screen.getByRole("button", { name: "Listen" })).toBeEnabled();
+  fireEvent.click(screen.getByRole("button", { name: "Larger text" }));
+  expect(screen.getByRole("article")).toHaveClass("is-large");
+  expect(screen.getByRole("link", { name: "Jump to warning signs" })).toHaveAttribute("href", jump.hash);
+  expect(container.querySelectorAll('.post-sources a[href^="https://"]')).toHaveLength(count);
+  expect(screen.getByRole("link", { name: "Book an appointment" })).toHaveAttribute(
+    "href", "/book-appointment?doctor=dr-anitha-a-manoj"
+  );
 });
 
 test("the homepage gallery previews five photos and links to the full gallery", () => {

@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import './RP1InfertilityInsights.css';
+import React from "react";
+import TreatmentGuide, { GuideSection } from "./TreatmentGuide";
 
 const quizData = [
   {
@@ -204,241 +204,168 @@ const quizData = [
   }
 ];
 
-const Dyspepsia = () => {
-  const [selectedAnswers, setSelectedAnswers] = useState({});
-  const [showResults, setShowResults] = useState(false);
-
-  const handleOptionClick = (questionIndex, option) => {
-    setSelectedAnswers({ ...selectedAnswers, [questionIndex]: option });
-  };
-
-  const calculateResults = () => {
-    let correct = 0;
-    quizData.forEach((q, i) => {
-      if (selectedAnswers[i] === q.answer) correct++;
-    });
-    return {
-      correct,
-      wrong: quizData.length - correct
-    };
-  };
-
-  const handleTryAgain = () => {
-    setSelectedAnswers({});
-    setShowResults(false);
-  };
-
-  const results = calculateResults();
-  const totalQuestions = quizData.length;
-  const answeredCount = Object.keys(selectedAnswers).length;
-  const progressPercentage = (answeredCount / totalQuestions) * 100;
-
+export default function Dyspepsia() {
   return (
-    <div className="infertility-container">
-      <h1>🟠 Dyspepsia</h1>
-      <p className="lead">“Bloating, burning, and meals that fight back.”</p>
+    <TreatmentGuide title="Dyspepsia" questions={quizData}>
+      <GuideSection title="What is Dyspepsia?">
+        <p>
+          Dyspepsia refers to persistent or recurrent discomfort or pain in the upper abdomen, commonly called "indigestion." It includes a spectrum of symptoms often triggered by meals or stress.
+        </p>
+      </GuideSection>
 
-      <section className="info-section">
-  <h3>💢 What is Dyspepsia?</h3>
-  <p>
-    Dyspepsia refers to persistent or recurrent discomfort or pain in the upper abdomen, commonly called "indigestion." It includes a spectrum of symptoms often triggered by meals or stress.
-  </p>
+      <GuideSection title="Core Symptoms">
+        <ul>
+          <li>Upper abdominal fullness or bloating</li>
+          <li>Early satiety (feeling full after small meals)</li>
+          <li>Burning or discomfort below the ribs</li>
+          <li>Nausea, belching, or occasional vomiting</li>
+          <li>Mild pain in the central upper abdomen</li>
+        </ul>
+      </GuideSection>
 
-  <h3>📌 Core Symptoms:</h3>
-  <ul>
-    <li>Upper abdominal fullness or bloating</li>
-    <li>Early satiety (feeling full after small meals)</li>
-    <li>Burning or discomfort below the ribs</li>
-    <li>Nausea, belching, or occasional vomiting</li>
-    <li>Mild pain in the central upper abdomen</li>
-  </ul>
+      <GuideSection title="Functional vs Organic Dyspepsia">
+        <div className="guide-table" role="region" aria-label="Functional vs Organic Dyspepsia" tabIndex={0}>
+          <table>
+            <thead>
+              <tr><th>Type</th><th>Explanation</th><th>Examples</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Functional (Non-ulcer)</td><td>Symptoms without visible disease on testing</td><td>Most common form</td></tr>
+              <tr><td>Organic</td><td>Symptoms due to an identifiable cause</td><td>Peptic ulcer, gastritis, H. pylori, cancer</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </GuideSection>
 
-  <h3>🔍 Functional vs Organic Dyspepsia</h3>
-  <table>
-    <thead>
-      <tr><th>Type</th><th>Explanation</th><th>Examples</th></tr>
-    </thead>
-    <tbody>
-      <tr><td>Functional (Non-ulcer)</td><td>Symptoms without visible disease on testing</td><td>Most common form</td></tr>
-      <tr><td>Organic</td><td>Symptoms due to an identifiable cause</td><td>Peptic ulcer, gastritis, H. pylori, cancer</td></tr>
-    </tbody>
-  </table>
+      <GuideSection title="Common Causes of Dyspepsia">
+        <p><strong>Functional Causes:</strong></p>
+        <ul>
+          <li>Visceral hypersensitivity</li>
+          <li>Stress, anxiety, or depression</li>
+          <li>Delayed gastric emptying</li>
+        </ul>
+        <p><strong>Organic Causes:</strong></p>
+        <ul>
+          <li>Peptic ulcer disease</li>
+          <li>H. pylori infection</li>
+          <li>GERD, gastritis, or duodenitis</li>
+          <li>Gallstones or pancreatitis</li>
+          <li>Gastric cancer (especially in older adults with weight loss)</li>
+        </ul>
+      </GuideSection>
 
-  <h3>🧬 Common Causes of Dyspepsia</h3>
-  <p><strong>Functional Causes:</strong></p>
-  <ul>
-    <li>Visceral hypersensitivity</li>
-    <li>Stress, anxiety, or depression</li>
-    <li>Delayed gastric emptying</li>
-  </ul>
-  <p><strong>Organic Causes:</strong></p>
-  <ul>
-    <li>Peptic ulcer disease</li>
-    <li>H. pylori infection</li>
-    <li>GERD, gastritis, or duodenitis</li>
-    <li>Gallstones or pancreatitis</li>
-    <li>Gastric cancer (especially in older adults with weight loss)</li>
-  </ul>
+      <GuideSection title="Dietary & Lifestyle Triggers">
+        <ul>
+          <li>Spicy, oily, or fried food</li>
+          <li>Overeating or eating too quickly</li>
+          <li>Caffeine, carbonated drinks, or alcohol</li>
+          <li>Smoking or irregular meals</li>
+          <li>Lying down immediately after eating</li>
+        </ul>
+      </GuideSection>
 
-  <h3>🍽️ Dietary & Lifestyle Triggers</h3>
-  <ul>
-    <li>Spicy, oily, or fried food</li>
-    <li>Overeating or eating too quickly</li>
-    <li>Caffeine, carbonated drinks, or alcohol</li>
-    <li>Smoking or irregular meals</li>
-    <li>Lying down immediately after eating</li>
-  </ul>
+      <GuideSection title="Red Flag Symptoms (Seek Immediate Care)">
+        <ul>
+          <li>New symptoms after age 45–50</li>
+          <li>Unintentional weight loss or fatigue</li>
+          <li>Persistent vomiting or nausea</li>
+          <li>Difficulty or pain while swallowing</li>
+          <li>Blood in vomit or black stools</li>
+          <li>Family history of GI cancers</li>
+        </ul>
+      </GuideSection>
 
-  <h3>🚨 Red Flag Symptoms (Seek Immediate Care)</h3>
-  <ul>
-    <li>New symptoms after age 45–50</li>
-    <li>Unintentional weight loss or fatigue</li>
-    <li>Persistent vomiting or nausea</li>
-    <li>Difficulty or pain while swallowing</li>
-    <li>Blood in vomit or black stools</li>
-    <li>Family history of GI cancers</li>
-  </ul>
+      <GuideSection title="Diagnosis & Evaluation">
+        <ol>
+          <li><strong>Clinical History:</strong> Symptoms, food triggers, medication use</li>
+          <li><strong>Tests:</strong>
+            <ul>
+              <li>Upper GI Endoscopy – ulcers, gastritis, cancer</li>
+              <li>H. pylori – urea breath test, stool antigen, biopsy</li>
+              <li>Ultrasound – gallstones, liver, pancreas</li>
+              <li>Blood tests – CBC, LFTs, amylase</li>
+              <li>Stool test – occult blood, parasites</li>
+            </ul>
+          </li>
+        </ol>
+      </GuideSection>
 
-  <h3>🧪 Diagnosis & Evaluation</h3>
-  <ol>
-    <li><strong>Clinical History:</strong> Symptoms, food triggers, medication use</li>
-    <li><strong>Tests:</strong>
-      <ul>
-        <li>Upper GI Endoscopy – ulcers, gastritis, cancer</li>
-        <li>H. pylori – urea breath test, stool antigen, biopsy</li>
-        <li>Ultrasound – gallstones, liver, pancreas</li>
-        <li>Blood tests – CBC, LFTs, amylase</li>
-        <li>Stool test – occult blood, parasites</li>
-      </ul>
-    </li>
-  </ol>
+      <GuideSection title="Treatment Approach">
+        <ol>
+          <li><strong>Lifestyle & Diet Changes:</strong>
+            <ul>
+              <li>Eat small, frequent meals</li>
+              <li>Avoid spicy, acidic, and greasy foods</li>
+              <li>No eating 2 hours before bed</li>
+              <li>Quit alcohol and smoking</li>
+              <li>Incorporate yoga, stress management</li>
+            </ul>
+          </li>
+          <li><strong>Medications:</strong>
+            <div className="guide-table" role="region" aria-label="Treatment Approach" tabIndex={0}>
+              <table>
+                <thead>
+                  <tr><th>Drug Class</th><th>Use</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Antacids</td><td>Immediate symptom relief</td></tr>
+                  <tr><td>PPIs (omeprazole, esomeprazole)</td><td>Long-term acid suppression</td></tr>
+                  <tr><td>H2 blockers</td><td>Less used now, but helpful</td></tr>
+                  <tr><td>Prokinetics</td><td>Improve motility (e.g. domperidone, levosulpiride)</td></tr>
+                  <tr><td>Antibiotics</td><td>H. pylori eradication (triple therapy)</td></tr>
+                  <tr><td>Low-dose antidepressants</td><td>Helpful in functional dyspepsia with anxiety</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </li>
+          <li><strong>H. pylori Eradication:</strong> 14-day triple therapy (PPI + clarithromycin + amoxicillin/metronidazole)</li>
+        </ol>
+      </GuideSection>
 
-  <h3>💊 Treatment Approach</h3>
-  <ol>
-    <li><strong>Lifestyle & Diet Changes:</strong>
-      <ul>
-        <li>Eat small, frequent meals</li>
-        <li>Avoid spicy, acidic, and greasy foods</li>
-        <li>No eating 2 hours before bed</li>
-        <li>Quit alcohol and smoking</li>
-        <li>Incorporate yoga, stress management</li>
-      </ul>
-    </li>
-    <li><strong>Medications:</strong>
-      <table>
-        <thead>
-          <tr><th>Drug Class</th><th>Use</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Antacids</td><td>Immediate symptom relief</td></tr>
-          <tr><td>PPIs (omeprazole, esomeprazole)</td><td>Long-term acid suppression</td></tr>
-          <tr><td>H2 blockers</td><td>Less used now, but helpful</td></tr>
-          <tr><td>Prokinetics</td><td>Improve motility (e.g. domperidone, levosulpiride)</td></tr>
-          <tr><td>Antibiotics</td><td>H. pylori eradication (triple therapy)</td></tr>
-          <tr><td>Low-dose antidepressants</td><td>Helpful in functional dyspepsia with anxiety</td></tr>
-        </tbody>
-      </table>
-    </li>
-    <li><strong>H. pylori Eradication:</strong> 14-day triple therapy (PPI + clarithromycin + amoxicillin/metronidazole)</li>
-  </ol>
+      <GuideSection title="Holistic Remedies">
+        <ul>
+          <li>Peppermint oil capsules – reduces spasms</li>
+          <li>Ginger, fennel, ajwain – soothe digestion</li>
+          <li>Acupressure or yoga – stress-linked symptom relief</li>
+        </ul>
+      </GuideSection>
 
-  <h3>🌿 Holistic Remedies</h3>
-  <ul>
-    <li>Peppermint oil capsules – reduces spasms</li>
-    <li>Ginger, fennel, ajwain – soothe digestion</li>
-    <li>Acupressure or yoga – stress-linked symptom relief</li>
-  </ul>
+      <GuideSection title="When to Refer to a Specialist">
+        <ul>
+          <li>Red flag symptoms or poor response to medication</li>
+          <li>Recurrent or severe dyspepsia</li>
+          <li>Elderly with weight loss or vomiting</li>
+          <li>Suspicion of cancer or ulcers</li>
+        </ul>
+      </GuideSection>
 
-  <h3>📌 When to Refer to a Specialist</h3>
-  <ul>
-    <li>Red flag symptoms or poor response to medication</li>
-    <li>Recurrent or severe dyspepsia</li>
-    <li>Elderly with weight loss or vomiting</li>
-    <li>Suspicion of cancer or ulcers</li>
-  </ul>
+      <GuideSection title="How We Handle Dyspepsia at Our Clinic">
+        <ul>
+          <li>Detailed symptom and diet analysis</li>
+          <li>On-site H. pylori test and medication start</li>
+          <li>Endoscopy within 72 hours for alarm cases</li>
+          <li>Long-term acid suppression when needed</li>
+          <li>GI health education and multilingual diet charts</li>
+        </ul>
+      </GuideSection>
 
-  <h3>🏥 How We Handle Dyspepsia at Our Clinic</h3>
-  <ul>
-    <li>✅ Detailed symptom and diet analysis</li>
-    <li>✅ On-site H. pylori test and medication start</li>
-    <li>✅ Endoscopy within 72 hours for alarm cases</li>
-    <li>✅ Long-term acid suppression when needed</li>
-    <li>✅ GI health education and multilingual diet charts</li>
-  </ul>
-
-  <h3>🧠 Myths vs Facts</h3>
-  <table>
-    <thead>
-      <tr><th>Myth</th><th>Fact</th></tr>
-    </thead>
-    <tbody>
-      <tr><td>“Dyspepsia always means ulcer”</td><td>No, most cases are functional</td></tr>
-      <tr><td>“Only spicy food causes indigestion”</td><td>Late meals, stress, posture also matter</td></tr>
-      <tr><td>“It’s harmless”</td><td>May mask early ulcers or even cancer</td></tr>
-      <tr><td>“If antacids help, no need to see a doctor”</td><td>Wrong—persistent symptoms need evaluation</td></tr>
-    </tbody>
-  </table>
-
-  <p><strong>If your stomach speaks, don’t silence it with guesswork. Let’s treat the root cause together.</strong></p>
-</section>
-
-
-      <section className="quiz-section">
-        <h2>🧠 Quick Quiz — Dyspepsia</h2>
-
-        <div className="progress-bar-container">
-          <div className="progress-bar" style={{ width: `${progressPercentage}%` }}></div>
+      <GuideSection title="Myths vs Facts">
+        <div className="guide-table" role="region" aria-label="Myths vs Facts" tabIndex={0}>
+          <table>
+            <thead>
+              <tr><th>Myth</th><th>Fact</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>“Dyspepsia always means ulcer”</td><td>No, most cases are functional</td></tr>
+              <tr><td>“Only spicy food causes indigestion”</td><td>Late meals, stress, posture also matter</td></tr>
+              <tr><td>“It’s harmless”</td><td>May mask early ulcers or even cancer</td></tr>
+              <tr><td>“If antacids help, no need to see a doctor”</td><td>Wrong—persistent symptoms need evaluation</td></tr>
+            </tbody>
+          </table>
         </div>
 
-        {quizData.map((q, i) => (
-          <div key={i} className="quiz-question">
-            <p>{i + 1}. {q.question}</p>
-            <div className="options">
-              {q.options.map((opt, idx) => (
-                <button
-                  key={idx}
-                  className={`option-button ${selectedAnswers[i] === opt ? 'selected' : ''}`}
-                  onClick={() => handleOptionClick(i, opt)}
-                  disabled={showResults}
-                >
-                  {opt}
-                </button>
-              ))}
-            </div>
-          </div>
-        ))}
-
-        {!showResults && answeredCount === totalQuestions && (
-          <button className="submit-button" onClick={() => setShowResults(true)}>See Results</button>
-        )}
-
-        {showResults && (
-          <div className="results-section">
-            <p>✅ Correct Answers: {results.correct}</p>
-            <p>❌ Wrong Answers: {results.wrong}</p>
-
-            <div className="score-breakdown">
-              <h4>Detailed Score Breakdown</h4>
-              <ul>
-                {quizData.map((q, idx) => (
-                  <li key={idx}>
-                    <strong>Q{idx + 1}:</strong> {q.question} —&nbsp;
-                    <span style={{ color: selectedAnswers[idx] === q.answer ? 'green' : 'red' }}>
-                      {selectedAnswers[idx] === q.answer ? 'Correct' : `Incorrect (Your Answer: ${selectedAnswers[idx]})`}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="results-buttons">
-              <button className="try-again-button" onClick={handleTryAgain}>Try Again</button>
-            </div>
-          </div>
-        )}
-      </section>
-    </div>
+        <p><strong>If your stomach speaks, don’t silence it with guesswork. Let’s treat the root cause together.</strong></p>
+      </GuideSection>
+    </TreatmentGuide>
   );
-};
-
-export default Dyspepsia;
+}

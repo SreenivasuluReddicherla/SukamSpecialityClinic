@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import './RP1InfertilityInsights.css';
+import React from "react";
+import TreatmentGuide, { GuideSection } from "./TreatmentGuide";
 
 const quizData = [
   {
@@ -204,219 +204,142 @@ const quizData = [
   }
 ];
 
-const Fibroadenoma = () => {
-  const [selectedAnswers, setSelectedAnswers] = useState({});
-  const [showResults, setShowResults] = useState(false);
-
-  const handleOptionClick = (questionIndex, option) => {
-    setSelectedAnswers({
-      ...selectedAnswers,
-      [questionIndex]: option
-    });
-  };
-
-  const calculateResults = () => {
-    let correct = 0;
-    quizData.forEach((q, i) => {
-      if (selectedAnswers[i] === q.answer) correct++;
-    });
-    return {
-      correct,
-      wrong: quizData.length - correct
-    };
-  };
-
-  const handleTryAgain = () => {
-    setSelectedAnswers({});
-    setShowResults(false);
-  };
-
-  const results = calculateResults();
-  const totalQuestions = quizData.length;
-  const answeredCount = Object.keys(selectedAnswers).length;
-  const progressPercentage = (answeredCount / totalQuestions) * 100;
-
+export default function Fibroadenoma() {
   return (
-    <div className="infertility-container">
-      <h1>🟠 Fibroadenoma</h1>
-      <p className="lead">“A breast lump that’s more chill than scary.”</p>
+    <TreatmentGuide title="Fibroadenoma" questions={quizData}>
+      <GuideSection title="What Is a Fibroadenoma?">
+        <p>
+          A fibroadenoma is a benign (non-cancerous) breast tumor, commonly seen in young women between the
+          ages of 15 and 35. It consists of both glandular (fibro-) and connective (-adenoma) tissues. These
+          lumps are usually smooth, firm, mobile under the skin, and often painless.
+        </p>
+        <p>
+          Though harmless in most cases, any breast lump should be clinically examined and confirmed to rule out
+          other possibilities.
+        </p>
+      </GuideSection>
 
-      <section className="info-section">
-  <h3>🎀 What Is a Fibroadenoma?</h3>
-  <p>
-    A fibroadenoma is a benign (non-cancerous) breast tumor, commonly seen in young women between the
-    ages of 15 and 35. It consists of both glandular (fibro-) and connective (-adenoma) tissues. These
-    lumps are usually smooth, firm, mobile under the skin, and often painless.
-  </p>
-  <p>
-    Though harmless in most cases, any breast lump should be clinically examined and confirmed to rule out
-    other possibilities.
-  </p>
+      <GuideSection title="Key Features of Fibroadenoma">
+        <ul>
+          <li>Firm, round or oval-shaped breast lump</li>
+          <li>Painless and easily movable</li>
+          <li>Feels like a marble under the skin</li>
+          <li>May remain the same size, shrink, or grow over time</li>
+          <li>Usually &lt; 3 cm but may reach up to 5 cm (giant fibroadenoma)</li>
+        </ul>
+      </GuideSection>
 
-  <h3>🔎 Key Features of Fibroadenoma</h3>
-  <ul>
-    <li>Firm, round or oval-shaped breast lump</li>
-    <li>Painless and easily movable</li>
-    <li>Feels like a marble under the skin</li>
-    <li>May remain the same size, shrink, or grow over time</li>
-    <li>Usually &lt; 3 cm but may reach up to 5 cm (giant fibroadenoma)</li>
-  </ul>
-
-  <h3>🩺 Who Is at Risk?</h3>
-  <table>
-    <thead>
-      <tr><th>Factor</th><th>Explanation</th></tr>
-    </thead>
-    <tbody>
-      <tr><td>Young age (15–35 years)</td><td>Most common in this age group</td></tr>
-      <tr><td>Family history</td><td>May have a hereditary link</td></tr>
-      <tr><td>Hormonal influence</td><td>Can grow during pregnancy or hormone therapy</td></tr>
-      <tr><td>Oral contraceptives</td><td>May affect size in some women</td></tr>
-    </tbody>
-  </table>
-
-  <h3>🔬 Types of Fibroadenoma</h3>
-  <ul>
-    <li><strong>Simple Fibroadenoma:</strong> Most common; uniform, non-cancerous</li>
-    <li><strong>Complex Fibroadenoma:</strong> May contain cysts or calcium; slightly higher cancer risk</li>
-    <li><strong>Giant/Juvenile Fibroadenoma:</strong> Rapidly growing; often seen in teens</li>
-  </ul>
-
-  <h3>📌 Symptoms to Watch For</h3>
-  <ul>
-    <li>New lump detected during self-exam</li>
-    <li>Usually painless and located on one side</li>
-    <li>Doesn’t vary with menstrual cycle</li>
-    <li>Typically no nipple discharge or skin changes</li>
-  </ul>
-  <p><strong>Reminder:</strong> All breast lumps, even if painless, need medical evaluation.</p>
-
-  <h3>🩻 How We Diagnose Fibroadenoma</h3>
-  <ul>
-    <li><strong>Clinical Breast Exam:</strong> Physical check for lump characteristics</li>
-    <li><strong>Breast Ultrasound:</strong> Preferred imaging for women under 40</li>
-    <li><strong>Mammography:</strong> Used for women over 40 to detect mass/calcifications</li>
-    <li><strong>FNAC or Core Needle Biopsy:</strong> Confirms diagnosis and rules out malignancy</li>
-  </ul>
-
-  <h3>🛠️ Treatment Options</h3>
-  <table>
-    <thead>
-      <tr><th>Option</th><th>Description</th></tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>Observation</td>
-        <td>If benign and asymptomatic, monitor every 6–12 months</td>
-      </tr>
-      <tr>
-        <td>Surgical Removal (Excision)</td>
-        <td>Advised if lump is &gt;3–4 cm, painful, growing, or patient prefers removal</td>
-      </tr>
-      <tr>
-        <td>Minimal Scar Techniques</td>
-        <td>Cosmetic excision under local or general anesthesia, often same-day</td>
-      </tr>
-    </tbody>
-  </table>
-
-  <h3>❤️ After Surgery – What to Expect</h3>
-  <ul>
-    <li>Outpatient procedure with fast recovery</li>
-    <li>Minimal scarring with cosmetic techniques</li>
-    <li>Resume daily activities in 2–3 days</li>
-    <li>Final confirmation via pathology report</li>
-  </ul>
-
-  <h3>🚩 When to Seek Immediate Care</h3>
-  <ul>
-    <li>Sudden lump growth</li>
-    <li>Redness, pain, or swelling over lump</li>
-    <li>Bloody or unusual nipple discharge</li>
-    <li>Skin retraction or fixed mass</li>
-  </ul>
-
-  <h3>❌ Myths vs ✅ Facts</h3>
-  <table>
-    <thead>
-      <tr><th>Myth</th><th>Fact</th></tr>
-    </thead>
-    <tbody>
-      <tr><td>"All lumps mean cancer."</td><td>Most breast lumps in young women are benign.</td></tr>
-      <tr><td>"If painless, it's harmless."</td><td>Every lump must be evaluated to confirm safety.</td></tr>
-      <tr><td>"Only older women get breast issues."</td><td>Fibroadenomas are common in teens and young women.</td></tr>
-      <tr><td>"Removing a lump increases cancer risk."</td><td>Excision doesn’t increase risk — it helps provide clarity.</td></tr>
-    </tbody>
-  </table>
-
-  <h3>🏥 Our Clinic’s Breast Lump Care Program</h3>
-  <ul>
-    <li>✅ Clinical exam + same-day imaging (ultrasound)</li>
-    <li>✅ FNAC or biopsy under local anesthesia if required</li>
-    <li>✅ Quick pathology turnaround</li>
-    <li>✅ Treatment options based on lump size and patient preference</li>
-    <li>✅ Cosmetic excision with minimal scarring by experienced surgeons</li>
-    <li>✅ Support for teenage and adult patients with compassionate care</li>
-  </ul>
-</section>
-
-
-      <section className="quiz-section">
-        <h2>🧠 Quick Quiz — Fibroadenoma Facts</h2>
-
-        <div className="progress-bar-container">
-          <div className="progress-bar" style={{ width: `${progressPercentage}%` }}></div>
+      <GuideSection title="Who Is at Risk?">
+        <div className="guide-table" role="region" aria-label="Who Is at Risk?" tabIndex={0}>
+          <table>
+            <thead>
+              <tr><th>Factor</th><th>Explanation</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Young age (15–35 years)</td><td>Most common in this age group</td></tr>
+              <tr><td>Family history</td><td>May have a hereditary link</td></tr>
+              <tr><td>Hormonal influence</td><td>Can grow during pregnancy or hormone therapy</td></tr>
+              <tr><td>Oral contraceptives</td><td>May affect size in some women</td></tr>
+            </tbody>
+          </table>
         </div>
+      </GuideSection>
 
-        {quizData.map((q, i) => (
-          <div key={i} className="quiz-question">
-            <p>{i + 1}. {q.question}</p>
-            <div className="options">
-              {q.options.map((opt, idx) => (
-                <button
-                  key={idx}
-                  className={`option-button ${selectedAnswers[i] === opt ? 'selected' : ''}`}
-                  onClick={() => handleOptionClick(i, opt)}
-                  disabled={showResults}
-                >
-                  {opt}
-                </button>
-              ))}
-            </div>
-          </div>
-        ))}
+      <GuideSection title="Types of Fibroadenoma">
+        <ul>
+          <li><strong>Simple Fibroadenoma:</strong> Most common; uniform, non-cancerous</li>
+          <li><strong>Complex Fibroadenoma:</strong> May contain cysts or calcium; slightly higher cancer risk</li>
+          <li><strong>Giant/Juvenile Fibroadenoma:</strong> Rapidly growing; often seen in teens</li>
+        </ul>
+      </GuideSection>
 
-        {!showResults && answeredCount === totalQuestions && (
-          <button className="submit-button" onClick={() => setShowResults(true)}>See Results</button>
-        )}
+      <GuideSection title="Symptoms to Watch For">
+        <ul>
+          <li>New lump detected during self-exam</li>
+          <li>Usually painless and located on one side</li>
+          <li>Doesn’t vary with menstrual cycle</li>
+          <li>Typically no nipple discharge or skin changes</li>
+        </ul>
+        <p><strong>Reminder:</strong> All breast lumps, even if painless, need medical evaluation.</p>
+      </GuideSection>
 
-        {showResults && (
-          <div className="results-section">
-            <p>✅ Correct Answers: {results.correct}</p>
-            <p>❌ Wrong Answers: {results.wrong}</p>
+      <GuideSection title="How We Diagnose Fibroadenoma">
+        <ul>
+          <li><strong>Clinical Breast Exam:</strong> Physical check for lump characteristics</li>
+          <li><strong>Breast Ultrasound:</strong> Preferred imaging for women under 40</li>
+          <li><strong>Mammography:</strong> Used for women over 40 to detect mass/calcifications</li>
+          <li><strong>FNAC or Core Needle Biopsy:</strong> Confirms diagnosis and rules out malignancy</li>
+        </ul>
+      </GuideSection>
 
-            <div className="score-breakdown">
-              <h4>Detailed Score Breakdown</h4>
-              <ul>
-                {quizData.map((q, idx) => (
-                  <li key={idx}>
-                    <strong>Q{idx + 1}:</strong> {q.question} —&nbsp;
-                    <span style={{ color: selectedAnswers[idx] === q.answer ? 'green' : 'red' }}>
-                      {selectedAnswers[idx] === q.answer ? 'Correct' : 'Incorrect'} (Your Answer: {selectedAnswers[idx]})
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+      <GuideSection title="Treatment Options">
+        <div className="guide-table" role="region" aria-label="Treatment Options" tabIndex={0}>
+          <table>
+            <thead>
+              <tr><th>Option</th><th>Description</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Observation</td>
+                <td>If benign and asymptomatic, monitor every 6–12 months</td>
+              </tr>
+              <tr>
+                <td>Surgical Removal (Excision)</td>
+                <td>Advised if lump is &gt;3–4 cm, painful, growing, or patient prefers removal</td>
+              </tr>
+              <tr>
+                <td>Minimal Scar Techniques</td>
+                <td>Cosmetic excision under local or general anesthesia, often same-day</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </GuideSection>
 
-            <div className="results-buttons">
-              <button className="try-again-button" onClick={handleTryAgain}>Try Again</button>
-            </div>
-          </div>
-        )}
-      </section>
-    </div>
+      <GuideSection title="After Surgery – What to Expect">
+        <ul>
+          <li>Outpatient procedure with fast recovery</li>
+          <li>Minimal scarring with cosmetic techniques</li>
+          <li>Resume daily activities in 2–3 days</li>
+          <li>Final confirmation via pathology report</li>
+        </ul>
+      </GuideSection>
+
+      <GuideSection title="When to Seek Immediate Care">
+        <ul>
+          <li>Sudden lump growth</li>
+          <li>Redness, pain, or swelling over lump</li>
+          <li>Bloody or unusual nipple discharge</li>
+          <li>Skin retraction or fixed mass</li>
+        </ul>
+      </GuideSection>
+
+      <GuideSection title="Myths vs Facts">
+        <div className="guide-table" role="region" aria-label="Myths vs Facts" tabIndex={0}>
+          <table>
+            <thead>
+              <tr><th>Myth</th><th>Fact</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>"All lumps mean cancer."</td><td>Most breast lumps in young women are benign.</td></tr>
+              <tr><td>"If painless, it's harmless."</td><td>Every lump must be evaluated to confirm safety.</td></tr>
+              <tr><td>"Only older women get breast issues."</td><td>Fibroadenomas are common in teens and young women.</td></tr>
+              <tr><td>"Removing a lump increases cancer risk."</td><td>Excision doesn’t increase risk — it helps provide clarity.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </GuideSection>
+
+      <GuideSection title="Our Clinic’s Breast Lump Care Program">
+        <ul>
+          <li>Clinical exam + same-day imaging (ultrasound)</li>
+          <li>FNAC or biopsy under local anesthesia if required</li>
+          <li>Quick pathology turnaround</li>
+          <li>Treatment options based on lump size and patient preference</li>
+          <li>Cosmetic excision with minimal scarring by experienced surgeons</li>
+          <li>Support for teenage and adult patients with compassionate care</li>
+        </ul>
+      </GuideSection>
+    </TreatmentGuide>
   );
-};
-
-export default Fibroadenoma;
+}

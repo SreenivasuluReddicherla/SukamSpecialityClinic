@@ -1,6 +1,5 @@
-
-import React, { useState } from 'react';
-import './RP1InfertilityInsights.css';
+import React from "react";
+import TreatmentGuide, { GuideSection } from "./TreatmentGuide";
 
 const quizData = [
   {
@@ -105,352 +104,279 @@ const quizData = [
   }
 ];
 
-const Stomach = () => {
-  const [selectedAnswers, setSelectedAnswers] = useState({});
-  const [showResults, setShowResults] = useState(false);
-
-  const handleOptionClick = (questionIndex, option) => {
-    setSelectedAnswers({
-      ...selectedAnswers,
-      [questionIndex]: option
-    });
-  };
-
-  const calculateResults = () => {
-    let correct = 0;
-    quizData.forEach((q, i) => {
-      if (selectedAnswers[i] === q.answer) correct++;
-    });
-    return {
-      correct,
-      wrong: quizData.length - correct
-    };
-  };
-
-  const handleTryAgain = () => {
-    setSelectedAnswers({});
-    setShowResults(false);
-  };
-
-  const results = calculateResults();
-  const totalQuestions = quizData.length;
-  const answeredCount = Object.keys(selectedAnswers).length;
-  const progressPercentage = (answeredCount / totalQuestions) * 100;
-
+export default function Stomach() {
   return (
-    <div className="infertility-container">
-      <h1>Carcinoma Stomach (Gastric Cancer)</h1>
-      <p className="lead">“A silent threat that grows in the gut—early recognition saves lives.”</p>
+    <TreatmentGuide title="Carcinoma Stomach (Gastric Cancer)" questions={quizData}>
+      <GuideSection title="What Is Gastric Cancer?">
+        <p>
+          Carcinoma of the stomach refers to malignant tumors arising from the gastric lining.
+          It ranks among the top five causes of cancer mortality globally, especially prevalent
+          in Asia. Early symptoms are vague and often missed, so diagnosis frequently occurs
+          at an advanced stage.
+        </p>
+      </GuideSection>
 
-      <section className="info-section">
+      <GuideSection title="Types of Gastric Cancer">
+        <div className="guide-table" role="region" aria-label="Types of Gastric Cancer" tabIndex={0}>
+          <table>
+            <thead>
+              <tr>
+                <th>Type</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Adenocarcinoma (90%)</td>
+                <td>From gastric mucosa; most common subtype</td>
+              </tr>
+              <tr>
+                <td>Diffuse type (Signet-ring cells)</td>
+                <td>Infiltrative, aggressive, seen in younger patients</td>
+              </tr>
+              <tr>
+                <td>Intestinal type</td>
+                <td>Gland-forming, often linked to environmental factors</td>
+              </tr>
+              <tr>
+                <td>Lymphoma (MALT)</td>
+                <td>Associated with H. pylori infection</td>
+              </tr>
+              <tr>
+                <td>GISTs</td>
+                <td>Mesenchymal tumors arising from interstitial cells</td>
+              </tr>
+              <tr>
+                <td>Other rare variants</td>
+                <td>Squamous cell carcinoma, neuroendocrine tumors</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </GuideSection>
 
-  <h3>🩺 What Is Gastric Cancer?</h3>
-  <p>
-    Carcinoma of the stomach refers to malignant tumors arising from the gastric lining.  
-    It ranks among the top five causes of cancer mortality globally, especially prevalent  
-    in Asia. Early symptoms are vague and often missed, so diagnosis frequently occurs  
-    at an advanced stage.
-  </p>
+      <GuideSection title="Risk Factors">
+        <div className="guide-table" role="region" aria-label="Risk Factors" tabIndex={0}>
+          <table>
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Risk Factors</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Dietary</td>
+                <td>High salt, smoked or pickled foods, nitrates</td>
+              </tr>
+              <tr>
+                <td>Infection</td>
+                <td>H. pylori, EBV</td>
+              </tr>
+              <tr>
+                <td>Genetic</td>
+                <td>CDH1 mutation (hereditary diffuse), Lynch syndrome</td>
+              </tr>
+              <tr>
+                <td>Lifestyle</td>
+                <td>Smoking, alcohol, obesity</td>
+              </tr>
+              <tr>
+                <td>Medical</td>
+                <td>Chronic gastritis, gastric polyps, pernicious anemia, prior surgery</td>
+              </tr>
+              <tr>
+                <td>Environmental</td>
+                <td>Low socioeconomic status, rural residence</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </GuideSection>
 
-  <h3>🔬 Types of Gastric Cancer</h3>
-  <table>
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>Adenocarcinoma (90%)</td>
-        <td>From gastric mucosa; most common subtype</td>
-      </tr>
-      <tr>
-        <td>Diffuse type (Signet-ring cells)</td>
-        <td>Infiltrative, aggressive, seen in younger patients</td>
-      </tr>
-      <tr>
-        <td>Intestinal type</td>
-        <td>Gland-forming, often linked to environmental factors</td>
-      </tr>
-      <tr>
-        <td>Lymphoma (MALT)</td>
-        <td>Associated with H. pylori infection</td>
-      </tr>
-      <tr>
-        <td>GISTs</td>
-        <td>Mesenchymal tumors arising from interstitial cells</td>
-      </tr>
-      <tr>
-        <td>Other rare variants</td>
-        <td>Squamous cell carcinoma, neuroendocrine tumors</td>
-      </tr>
-    </tbody>
-  </table>
+      <GuideSection title="Red Flag Symptoms">
+        <ul>
+          <li>Persistent epigastric pain or discomfort</li>
+          <li>Early satiety or feeling full quickly</li>
+          <li>Unintentional weight loss and loss of appetite</li>
+          <li>Nausea, vomiting, or melena (black stools)</li>
+          <li>Anemia, fatigue</li>
+          <li>Palpable abdominal mass (late stage)</li>
+          <li>Virchow’s node (left supraclavicular lymphadenopathy)</li>
+        </ul>
+      </GuideSection>
 
-  <h3>⚠️ Risk Factors</h3>
-  <table>
-    <thead>
-      <tr>
-        <th>Category</th>
-        <th>Risk Factors</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>Dietary</td>
-        <td>High salt, smoked or pickled foods, nitrates</td>
-      </tr>
-      <tr>
-        <td>Infection</td>
-        <td>H. pylori, EBV</td>
-      </tr>
-      <tr>
-        <td>Genetic</td>
-        <td>CDH1 mutation (hereditary diffuse), Lynch syndrome</td>
-      </tr>
-      <tr>
-        <td>Lifestyle</td>
-        <td>Smoking, alcohol, obesity</td>
-      </tr>
-      <tr>
-        <td>Medical</td>
-        <td>Chronic gastritis, gastric polyps, pernicious anemia, prior surgery</td>
-      </tr>
-      <tr>
-        <td>Environmental</td>
-        <td>Low socioeconomic status, rural residence</td>
-      </tr>
-    </tbody>
-  </table>
+      <GuideSection title="Clinical Evaluation">
+        <ul>
+          <li>History: epigastric pain, indigestion, weight loss, risk factors</li>
+          <li>General exam: pallor, cachexia, weight loss</li>
+          <li>Abdominal exam: tenderness, mass, hepatomegaly</li>
+          <li>Lymph node exam: Virchow’s, Sister Mary Joseph’s nodule</li>
+          <li>Per rectal exam: melena or occult blood</li>
+        </ul>
+      </GuideSection>
 
-  <h3>🚩 Red Flag Symptoms</h3>
-  <ul>
-    <li>Persistent epigastric pain or discomfort</li>
-    <li>Early satiety or feeling full quickly</li>
-    <li>Unintentional weight loss and loss of appetite</li>
-    <li>Nausea, vomiting, or melena (black stools)</li>
-    <li>Anemia, fatigue</li>
-    <li>Palpable abdominal mass (late stage)</li>
-    <li>Virchow’s node (left supraclavicular lymphadenopathy)</li>
-  </ul>
+      <GuideSection title="Investigations">
+        <div className="guide-table" role="region" aria-label="Investigations" tabIndex={0}>
+          <table>
+            <thead>
+              <tr>
+                <th>Test</th>
+                <th>Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Upper GI Endoscopy + Biopsy</td>
+                <td>Gold standard for diagnosis</td>
+              </tr>
+              <tr>
+                <td>CECT Abdomen</td>
+                <td>Staging: tumor extent, nodal and liver metastases</td>
+              </tr>
+              <tr>
+                <td>EUS (Endoscopic Ultrasound)</td>
+                <td>Depth of invasion (T-staging)</td>
+              </tr>
+              <tr>
+                <td>PET-CT</td>
+                <td>Detect distant metastases, assess treatment response</td>
+              </tr>
+              <tr>
+                <td>H. pylori Testing</td>
+                <td>Especially if MALT lymphoma suspected</td>
+              </tr>
+              <tr>
+                <td>CBC, LFTs, CEA, CA 19-9</td>
+                <td>Supportive labs, not diagnostic alone</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </GuideSection>
 
-  <h3>🩺 Clinical Evaluation</h3>
-  <ul>
-    <li>History: epigastric pain, indigestion, weight loss, risk factors</li>
-    <li>General exam: pallor, cachexia, weight loss</li>
-    <li>Abdominal exam: tenderness, mass, hepatomegaly</li>
-    <li>Lymph node exam: Virchow’s, Sister Mary Joseph’s nodule</li>
-    <li>Per rectal exam: melena or occult blood</li>
-  </ul>
+      <GuideSection title="TNM Staging Summary">
+        <div className="guide-table" role="region" aria-label="TNM Staging Summary" tabIndex={0}>
+          <table>
+            <thead>
+              <tr>
+                <th>T</th>
+                <th>N</th>
+                <th>M</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  T1 – Mucosa/submucosa<br/>
+                  T2 – Muscularis propria<br/>
+                  T3 – Subserosa<br/>
+                  T4 – Serosa or adjacent structures
+                </td>
+                <td>
+                  N0 – No nodes<br/>
+                  N1 – 1–2 nodes<br/>
+                  N2 – 3–6 nodes<br/>
+                  N3 – ≥7 nodes
+                </td>
+                <td>M0 – No mets<br/>M1 – Distant spread</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </GuideSection>
 
-  <h3>🔍 Investigations</h3>
-  <table>
-    <thead>
-      <tr>
-        <th>Test</th>
-        <th>Purpose</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>Upper GI Endoscopy + Biopsy</td>
-        <td>✅ Gold standard for diagnosis</td>
-      </tr>
-      <tr>
-        <td>CECT Abdomen</td>
-        <td>Staging: tumor extent, nodal and liver metastases</td>
-      </tr>
-      <tr>
-        <td>EUS (Endoscopic Ultrasound)</td>
-        <td>Depth of invasion (T-staging)</td>
-      </tr>
-      <tr>
-        <td>PET-CT</td>
-        <td>Detect distant metastases, assess treatment response</td>
-      </tr>
-      <tr>
-        <td>H. pylori Testing</td>
-        <td>Especially if MALT lymphoma suspected</td>
-      </tr>
-      <tr>
-        <td>CBC, LFTs, CEA, CA 19-9</td>
-        <td>Supportive labs, not diagnostic alone</td>
-      </tr>
-    </tbody>
-  </table>
-
-  <h3>📊 TNM Staging Summary</h3>
-  <table>
-    <thead>
-      <tr>
-        <th>T</th>
-        <th>N</th>
-        <th>M</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>
-          T1 – Mucosa/submucosa<br/>
-          T2 – Muscularis propria<br/>
-          T3 – Subserosa<br/>
-          T4 – Serosa or adjacent structures
-        </td>
-        <td>
-          N0 – No nodes<br/>
-          N1 – 1–2 nodes<br/>
-          N2 – 3–6 nodes<br/>
-          N3 – ≥7 nodes
-        </td>
-        <td>M0 – No mets<br/>M1 – Distant spread</td>
-      </tr>
-    </tbody>
-  </table>
-
-  <h3>🛠️ Treatment Strategy</h3>
-
-  <h4>1. Surgery – Mainstay of Cure</h4>
-  <table>
-    <thead>
-      <tr>
-        <th>Procedure</th>
-        <th>Indication</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>Subtotal (distal) gastrectomy</td>
-        <td>Tumor in distal stomach</td>
-      </tr>
-      <tr>
-        <td>Total gastrectomy</td>
-        <td>Tumor in proximal or body region</td>
-      </tr>
-      <tr>
-        <td>D2 lymphadenectomy</td>
-        <td>Standard nodal clearance in Asia</td>
-      </tr>
-      <tr>
-        <td>R0 resection</td>
-        <td>Goal: negative margins</td>
-      </tr>
-    </tbody>
-  </table>
-
-  <h4>2. Neoadjuvant / Adjuvant Chemotherapy</h4>
-  <ul>
-    <li>Neoadjuvant chemo improves resectability</li>
-    <li>Adjuvant chemo reduces recurrence</li>
-    <li>Common regimens: FLOT, ECF, CAPOX</li>
-  </ul>
-
-  <h4>3. Radiotherapy</h4>
-  <p>
-    Often combined with chemotherapy post-operatively in locally advanced cases.  
-    Rarely used alone.
-  </p>
-
-  <h4>4. Palliative Therapy</h4>
-  <ul>
-    <li>Feeding jejunostomy or stenting for obstruction</li>
-    <li>Palliative chemotherapy for symptom control</li>
-    <li>Gastrojejunostomy for gastric outlet obstruction</li>
-    <li>Nutrition support and pain management</li>
-  </ul>
-
-  <h3>📈 Prognosis by Stage</h3>
-  <table>
-    <thead>
-      <tr>
-        <th>Stage</th>
-        <th>5-Year Survival</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr><td>I</td><td>&gt;70%</td></tr>
-      <tr><td>II</td><td>~50%</td></tr>
-      <tr><td>III</td><td>~30%</td></tr>
-      <tr><td>IV</td><td>&gt;10%</td></tr>
-    </tbody>
-  </table>
-
-  <h3>🌱 Prevention & Early Detection</h3>
-  <ul>
-    <li>Eradicate H. pylori</li>
-    <li>Diet rich in fruits and vegetables</li>
-    <li>Avoid excess salt, pickled and smoked meats</li>
-    <li>Quit smoking and alcohol</li>
-    <li>Surveillance endoscopy in high-risk individuals</li>
-  </ul>
-
-  <h3>🏥 At Sukam Speciality Clinic</h3>
-  <ul>
-    <li>Expert upper GI endoscopy with guided biopsy</li>
-    <li>Early endoscopic resection in select cases</li>
-    <li>Multidisciplinary tumor board for treatment planning</li>
-    <li>Minimally invasive and laparoscopic gastrectomy</li>
-    <li>Dedicated palliative care and nutritional support</li>
-  </ul>
-
-</section>
-
-      <section className="quiz-section">
-        <h2>🧠 Quick Quiz — Perianal Abscess</h2>
-
-        <div className="progress-bar-container">
-          <div className="progress-bar" style={{ width: `${progressPercentage}%` }}></div>
+      <GuideSection title="Treatment Strategy">
+        <h3>1. Surgery – Mainstay of Cure</h3>
+        <div className="guide-table" role="region" aria-label="Treatment Strategy" tabIndex={0}>
+          <table>
+            <thead>
+              <tr>
+                <th>Procedure</th>
+                <th>Indication</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Subtotal (distal) gastrectomy</td>
+                <td>Tumor in distal stomach</td>
+              </tr>
+              <tr>
+                <td>Total gastrectomy</td>
+                <td>Tumor in proximal or body region</td>
+              </tr>
+              <tr>
+                <td>D2 lymphadenectomy</td>
+                <td>Standard nodal clearance in Asia</td>
+              </tr>
+              <tr>
+                <td>R0 resection</td>
+                <td>Goal: negative margins</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
 
-        {quizData.map((q, i) => (
-          <div key={i} className="quiz-question">
-            <p>{i + 1}. {q.question}</p>
-            <div className="options">
-              {q.options.map((opt, idx) => (
-                <button
-                  key={idx}
-                  className={`option-button ${selectedAnswers[i] === opt ? 'selected' : ''}`}
-                  onClick={() => handleOptionClick(i, opt)}
-                  disabled={showResults}
-                >
-                  {opt}
-                </button>
-              ))}
-            </div>
-          </div>
-        ))}
+        <h3>2. Neoadjuvant / Adjuvant Chemotherapy</h3>
+        <ul>
+          <li>Neoadjuvant chemo improves resectability</li>
+          <li>Adjuvant chemo reduces recurrence</li>
+          <li>Common regimens: FLOT, ECF, CAPOX</li>
+        </ul>
 
-        {!showResults && answeredCount === totalQuestions && (
-          <button className="submit-button" onClick={() => setShowResults(true)}>See Results</button>
-        )}
+        <h3>3. Radiotherapy</h3>
+        <p>
+          Often combined with chemotherapy post-operatively in locally advanced cases.
+          Rarely used alone.
+        </p>
 
-        {showResults && (
-          <div className="results-section">
-            <p>✅ Correct Answers: {results.correct}</p>
-            <p>❌ Wrong Answers: {results.wrong}</p>
+        <h3>4. Palliative Therapy</h3>
+        <ul>
+          <li>Feeding jejunostomy or stenting for obstruction</li>
+          <li>Palliative chemotherapy for symptom control</li>
+          <li>Gastrojejunostomy for gastric outlet obstruction</li>
+          <li>Nutrition support and pain management</li>
+        </ul>
+      </GuideSection>
 
-            <div className="score-breakdown">
-              <h4>Detailed Score Breakdown</h4>
-              <ul>
-                {quizData.map((q, idx) => (
-                  <li key={idx}>
-                    <strong>Q{idx + 1}:</strong> {q.question} —&nbsp;
-                    <span style={{ color: selectedAnswers[idx] === q.answer ? 'green' : 'red' }}>
-                      {selectedAnswers[idx] === q.answer ? 'Correct' : `Incorrect (Your Answer: ${selectedAnswers[idx]})`}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+      <GuideSection title="Prognosis by Stage">
+        <div className="guide-table" role="region" aria-label="Prognosis by Stage" tabIndex={0}>
+          <table>
+            <thead>
+              <tr>
+                <th>Stage</th>
+                <th>5-Year Survival</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>I</td><td>&gt;70%</td></tr>
+              <tr><td>II</td><td>~50%</td></tr>
+              <tr><td>III</td><td>~30%</td></tr>
+              <tr><td>IV</td><td>&gt;10%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </GuideSection>
 
-            <div className="results-buttons">
-              <button className="try-again-button" onClick={handleTryAgain}>Try Again</button>
-            </div>
-          </div>
-        )}
-      </section>
-    </div>
+      <GuideSection title="Prevention & Early Detection">
+        <ul>
+          <li>Eradicate H. pylori</li>
+          <li>Diet rich in fruits and vegetables</li>
+          <li>Avoid excess salt, pickled and smoked meats</li>
+          <li>Quit smoking and alcohol</li>
+          <li>Surveillance endoscopy in high-risk individuals</li>
+        </ul>
+      </GuideSection>
+
+      <GuideSection title="At Sukam Speciality Clinic">
+        <ul>
+          <li>Expert upper GI endoscopy with guided biopsy</li>
+          <li>Early endoscopic resection in select cases</li>
+          <li>Multidisciplinary tumor board for treatment planning</li>
+          <li>Minimally invasive and laparoscopic gastrectomy</li>
+          <li>Dedicated palliative care and nutritional support</li>
+        </ul>
+      </GuideSection>
+    </TreatmentGuide>
   );
-};
-
-export default Stomach;
+}

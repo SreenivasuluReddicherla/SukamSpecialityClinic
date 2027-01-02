@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import './RP1InfertilityInsights.css';
+import React from "react";
+import TreatmentGuide, { GuideSection } from "./TreatmentGuide";
 
 const quizData = [
   {
@@ -204,180 +204,99 @@ const quizData = [
   }
 ];
 
-const GastricOutletObstruction = () => {
-  const [selectedAnswers, setSelectedAnswers] = useState({});
-  const [showResults, setShowResults] = useState(false);
-
-  const handleOptionClick = (questionIndex, option) => {
-    setSelectedAnswers({ ...selectedAnswers, [questionIndex]: option });
-  };
-
-  const calculateResults = () => {
-    let correct = 0;
-    quizData.forEach((q, i) => {
-      if (selectedAnswers[i] === q.answer) correct++;
-    });
-    return {
-      correct,
-      wrong: quizData.length - correct
-    };
-  };
-
-  const handleTryAgain = () => {
-    setSelectedAnswers({});
-    setShowResults(false);
-  };
-
-  const results = calculateResults();
-  const totalQuestions = quizData.length;
-  const answeredCount = Object.keys(selectedAnswers).length;
-  const progressPercentage = (answeredCount / totalQuestions) * 100;
-
+export default function GastricOutletObstruction() {
   return (
-    <div className="infertility-container">
-      <h1>🟠 Gastric Outlet Obstruction</h1>
-      <p className="lead">“A bottleneck that blocks your appetite.”</p>
+    <TreatmentGuide title="Gastric Outlet Obstruction" questions={quizData}>
+      <GuideSection title="What’s Going Wrong?">
+        <p>
+          Gastric Outlet Obstruction (GOO) refers to a mechanical or functional blockage at the pylorus or the beginning of the duodenum — the passage from the stomach to the small intestine. This blockage causes retention of food and secretions in the stomach, leading to symptoms like vomiting, bloating, and poor digestion.
+        </p>
+      </GuideSection>
 
-      <section className="info-section">
-  <h3>🚫 What’s Going Wrong?</h3>
-  <p>
-    Gastric Outlet Obstruction (GOO) refers to a mechanical or functional blockage at the pylorus or the beginning of the duodenum — the passage from the stomach to the small intestine. This blockage causes retention of food and secretions in the stomach, leading to symptoms like vomiting, bloating, and poor digestion.
-  </p>
+      <GuideSection title="Who Is at Risk?">
+        <p>
+          The cause of GOO varies with age. In younger individuals, benign causes such as ulcers are more common. In older adults, malignancies must be considered carefully.
+        </p>
+      </GuideSection>
 
-  <h3>🧍‍♀️ Who Is at Risk?</h3>
-  <p>
-    The cause of GOO varies with age. In younger individuals, benign causes such as ulcers are more common. In older adults, malignancies must be considered carefully.
-  </p>
-
-  <h3>📌 Causes at a Glance</h3>
-  <table>
-    <thead>
-      <tr><th>Category</th><th>Common Causes</th></tr>
-    </thead>
-    <tbody>
-      <tr><td>Benign</td><td>Peptic ulcer disease, chronic gastritis, caustic ingestion, post-surgical scarring</td></tr>
-      <tr><td>Malignant</td><td>Gastric cancer, pancreatic cancer, duodenal cancer, lymphoma</td></tr>
-      <tr><td>Congenital</td><td>Pyloric stenosis (especially in infants)</td></tr>
-      <tr><td>Others</td><td>Crohn’s disease, bezoars, foreign body obstruction</td></tr>
-    </tbody>
-  </table>
-
-  <h3>🩺 How It Presents</h3>
-  <p>
-    Symptoms vary from mild to severe. Patients often feel full after a few bites, experience vomiting of undigested food, or lose weight unintentionally. Some cases show signs of advanced dehydration and malnutrition.
-  </p>
-  <ul>
-    <li>Persistent vomiting (non-bilious if obstruction is proximal, bilious if distal)</li>
-    <li>Visible gastric peristalsis (abdominal wall movement)</li>
-    <li>Unexplained weight loss</li>
-    <li>Epigastric pain or bloating</li>
-    <li>Signs of dehydration (dry tongue, sunken eyes)</li>
-    <li>Constipation or gastric distention (in late stages)</li>
-  </ul>
-
-  <h3>🔍 The Diagnostic Trail</h3>
-  <ul>
-    <li><strong>Abdominal X-ray:</strong> Shows large gastric bubble or air-fluid levels</li>
-    <li><strong>Ultrasound/CT scan:</strong> Detects masses, thickening, or inflammation</li>
-    <li><strong>Upper GI Endoscopy:</strong> Visualizes ulcers, narrowing, or tumors; allows biopsy</li>
-    <li><strong>Electrolyte Tests:</strong> May show hypokalemia, metabolic alkalosis from vomiting</li>
-  </ul>
-
-  <h3>💡 Strategies for Relief and Cure</h3>
-  <p><strong>Benign GOO Management:</strong></p>
-  <ul>
-    <li>Nasogastric (NG) tube decompression</li>
-    <li>IV fluid resuscitation and electrolyte correction</li>
-    <li>Proton Pump Inhibitors (PPIs) to promote ulcer healing</li>
-    <li>Endoscopic balloon dilatation for scar-related narrowing</li>
-    <li>Surgical options: Vagotomy, pyloroplasty, antrectomy if unresponsive</li>
-  </ul>
-
-  <p><strong>Malignant GOO Management:</strong></p>
-  <ul>
-    <li>Resection of tumors (if operable)</li>
-    <li>Endoscopic stenting or gastrojejunostomy (if unresectable)</li>
-    <li>Palliative care and nutritional support in advanced stages</li>
-  </ul>
-
-  <h3>⚠️ Risks if Left Untreated</h3>
-  <ul>
-    <li>Severe dehydration and electrolyte imbalances</li>
-    <li>Aspiration pneumonia from recurrent vomiting</li>
-    <li>Metabolic alkalosis and hypokalemia</li>
-    <li>Stomach dilation and risk of rupture</li>
-    <li>Cachexia and fatal complications in elderly or cancer patients</li>
-  </ul>
-
-  <h3>👨‍⚕️ Our Approach to GOO at Sukam</h3>
-  <ul>
-    <li>✅ Fast-track evaluation via bedside ultrasound and endoscopy</li>
-    <li>✅ Immediate NG tube insertion and IV correction when needed</li>
-    <li>✅ Interdisciplinary GI-surgical coordination for ulcer and cancer-related cases</li>
-    <li>✅ Personalized nutrition recovery plans</li>
-    <li>✅ Psycho-social support for patients with cancer-related GOO</li>
-  </ul>
-
-  <p><strong>Gastric Outlet Obstruction is a manageable condition — but early detection and appropriate intervention can make all the difference in outcome and quality of life.</strong></p>
-</section>
-
-
-      <section className="quiz-section">
-        <h2>🧠 Quick Quiz — Gastric Outlet Obstruction</h2>
-
-        <div className="progress-bar-container">
-          <div className="progress-bar" style={{ width: `${progressPercentage}%` }}></div>
+      <GuideSection title="Causes at a Glance">
+        <div className="guide-table" role="region" aria-label="Causes at a Glance" tabIndex={0}>
+          <table>
+            <thead>
+              <tr><th>Category</th><th>Common Causes</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Benign</td><td>Peptic ulcer disease, chronic gastritis, caustic ingestion, post-surgical scarring</td></tr>
+              <tr><td>Malignant</td><td>Gastric cancer, pancreatic cancer, duodenal cancer, lymphoma</td></tr>
+              <tr><td>Congenital</td><td>Pyloric stenosis (especially in infants)</td></tr>
+              <tr><td>Others</td><td>Crohn’s disease, bezoars, foreign body obstruction</td></tr>
+            </tbody>
+          </table>
         </div>
+      </GuideSection>
 
-        {quizData.map((q, i) => (
-          <div key={i} className="quiz-question">
-            <p>{i + 1}. {q.question}</p>
-            <div className="options">
-              {q.options.map((opt, idx) => (
-                <button
-                  key={idx}
-                  className={`option-button ${selectedAnswers[i] === opt ? 'selected' : ''}`}
-                  onClick={() => handleOptionClick(i, opt)}
-                  disabled={showResults}
-                >
-                  {opt}
-                </button>
-              ))}
-            </div>
-          </div>
-        ))}
+      <GuideSection title="How It Presents">
+        <p>
+          Symptoms vary from mild to severe. Patients often feel full after a few bites, experience vomiting of undigested food, or lose weight unintentionally. Some cases show signs of advanced dehydration and malnutrition.
+        </p>
+        <ul>
+          <li>Persistent vomiting (non-bilious if obstruction is proximal, bilious if distal)</li>
+          <li>Visible gastric peristalsis (abdominal wall movement)</li>
+          <li>Unexplained weight loss</li>
+          <li>Epigastric pain or bloating</li>
+          <li>Signs of dehydration (dry tongue, sunken eyes)</li>
+          <li>Constipation or gastric distention (in late stages)</li>
+        </ul>
+      </GuideSection>
 
-        {!showResults && answeredCount === totalQuestions && (
-          <button className="submit-button" onClick={() => setShowResults(true)}>See Results</button>
-        )}
+      <GuideSection title="The Diagnostic Trail">
+        <ul>
+          <li><strong>Abdominal X-ray:</strong> Shows large gastric bubble or air-fluid levels</li>
+          <li><strong>Ultrasound/CT scan:</strong> Detects masses, thickening, or inflammation</li>
+          <li><strong>Upper GI Endoscopy:</strong> Visualizes ulcers, narrowing, or tumors; allows biopsy</li>
+          <li><strong>Electrolyte Tests:</strong> May show hypokalemia, metabolic alkalosis from vomiting</li>
+        </ul>
+      </GuideSection>
 
-        {showResults && (
-          <div className="results-section">
-            <p>✅ Correct Answers: {results.correct}</p>
-            <p>❌ Wrong Answers: {results.wrong}</p>
+      <GuideSection title="Strategies for Relief and Cure">
+        <p><strong>Benign GOO Management:</strong></p>
+        <ul>
+          <li>Nasogastric (NG) tube decompression</li>
+          <li>IV fluid resuscitation and electrolyte correction</li>
+          <li>Proton Pump Inhibitors (PPIs) to promote ulcer healing</li>
+          <li>Endoscopic balloon dilatation for scar-related narrowing</li>
+          <li>Surgical options: Vagotomy, pyloroplasty, antrectomy if unresponsive</li>
+        </ul>
 
-            <div className="score-breakdown">
-              <h4>Detailed Score Breakdown</h4>
-              <ul>
-                {quizData.map((q, idx) => (
-                  <li key={idx}>
-                    <strong>Q{idx + 1}:</strong> {q.question} —&nbsp;
-                    <span style={{ color: selectedAnswers[idx] === q.answer ? 'green' : 'red' }}>
-                      {selectedAnswers[idx] === q.answer ? 'Correct' : `Incorrect (Your Answer: ${selectedAnswers[idx]})`}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+        <p><strong>Malignant GOO Management:</strong></p>
+        <ul>
+          <li>Resection of tumors (if operable)</li>
+          <li>Endoscopic stenting or gastrojejunostomy (if unresectable)</li>
+          <li>Palliative care and nutritional support in advanced stages</li>
+        </ul>
+      </GuideSection>
 
-            <div className="results-buttons">
-              <button className="try-again-button" onClick={handleTryAgain}>Try Again</button>
-            </div>
-          </div>
-        )}
-      </section>
-    </div>
+      <GuideSection title="Risks if Left Untreated">
+        <ul>
+          <li>Severe dehydration and electrolyte imbalances</li>
+          <li>Aspiration pneumonia from recurrent vomiting</li>
+          <li>Metabolic alkalosis and hypokalemia</li>
+          <li>Stomach dilation and risk of rupture</li>
+          <li>Cachexia and fatal complications in elderly or cancer patients</li>
+        </ul>
+      </GuideSection>
+
+      <GuideSection title="Our Approach to GOO at Sukam">
+        <ul>
+          <li>Fast-track evaluation via bedside ultrasound and endoscopy</li>
+          <li>Immediate NG tube insertion and IV correction when needed</li>
+          <li>Interdisciplinary GI-surgical coordination for ulcer and cancer-related cases</li>
+          <li>Personalized nutrition recovery plans</li>
+          <li>Psycho-social support for patients with cancer-related GOO</li>
+        </ul>
+
+        <p><strong>Gastric Outlet Obstruction is a manageable condition — but early detection and appropriate intervention can make all the difference in outcome and quality of life.</strong></p>
+      </GuideSection>
+    </TreatmentGuide>
   );
-};
-
-export default GastricOutletObstruction;
+}

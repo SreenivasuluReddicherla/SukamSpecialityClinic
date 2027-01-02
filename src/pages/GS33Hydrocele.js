@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import './RP1InfertilityInsights.css';
+import React from "react";
+import TreatmentGuide, { GuideSection } from "./TreatmentGuide";
 
 const quizData = [
   {
@@ -139,243 +139,163 @@ const quizData = [
   }
 ];
 
-const Hydrocele = () => {
-  const [selectedAnswers, setSelectedAnswers] = useState({});
-  const [showResults, setShowResults] = useState(false);
-
-  const handleOptionClick = (questionIndex, option) => {
-    setSelectedAnswers({
-      ...selectedAnswers,
-      [questionIndex]: option
-    });
-  };
-
-  const calculateResults = () => {
-    let correct = 0;
-    quizData.forEach((q, i) => {
-      if (selectedAnswers[i] === q.answer) correct++;
-    });
-    return {
-      correct,
-      wrong: quizData.length - correct
-    };
-  };
-
-  const handleTryAgain = () => {
-    setSelectedAnswers({});
-    setShowResults(false);
-  };
-
-  const results = calculateResults();
-  const totalQuestions = quizData.length;
-  const answeredCount = Object.keys(selectedAnswers).length;
-  const progressPercentage = (answeredCount / totalQuestions) * 100;
-
+export default function Hydrocele() {
   return (
-    <div className="infertility-container">
-      <h1>🟠 Hydrocele</h1>
-      <p className="lead">“A Painless Scrotal Swelling That Deserves Attention 
-        - Understanding Hydrocele: Causes, Symptoms, Treatment, and When to Worry”</p>
+    <TreatmentGuide title="Hydrocele" questions={quizData}>
+      <GuideSection title="What Is a Hydrocele?">
+        <p>
+          A hydrocele is an accumulation of clear fluid within the tunica vaginalis—the thin sac surrounding the testicle. It presents as a painless swelling in the scrotum, often first noticed without associated discomfort. Hydroceles are benign and non-cancerous but may resemble conditions like hernia or tumors, requiring proper evaluation.
+        </p>
+      </GuideSection>
 
-      <section className="info-section">
-  <h3>💧 What Is a Hydrocele?</h3>
-  <p>
-    A hydrocele is an accumulation of clear fluid within the tunica vaginalis—the thin sac surrounding the testicle. It presents as a painless swelling in the scrotum, often first noticed without associated discomfort. Hydroceles are benign and non-cancerous but may resemble conditions like hernia or tumors, requiring proper evaluation.
-  </p>
+      <GuideSection title="Anatomy Refresher">
+        <ul>
+          <li>The testicles are covered by the tunica vaginalis—a double-layered sac.</li>
+          <li>A small amount of fluid normally lubricates the scrotal space.</li>
+          <li>In a hydrocele, this fluid builds up due to increased production or reduced absorption.</li>
+        </ul>
+      </GuideSection>
 
-  <h3>🧬 Anatomy Refresher</h3>
-  <ul>
-    <li>The testicles are covered by the tunica vaginalis—a double-layered sac.</li>
-    <li>A small amount of fluid normally lubricates the scrotal space.</li>
-    <li>In a hydrocele, this fluid builds up due to increased production or reduced absorption.</li>
-  </ul>
+      <GuideSection title="Types of Hydrocele">
+        <ul>
+          <li><strong>1. Congenital Hydrocele (Communicating):</strong>
+            <ul>
+              <li>Seen in infants or newborns</li>
+              <li>Due to failure of closure of the processus vaginalis</li>
+              <li>Size may fluctuate during the day</li>
+            </ul>
+          </li>
+          <li><strong>2. Acquired (Adult) Hydrocele:</strong>
+            <ul>
+              <li>Common in men over 40</li>
+              <li>May be idiopathic or secondary to:
+                <ul>
+                  <li>Infections (e.g., epididymitis, filariasis)</li>
+                  <li>Trauma</li>
+                  <li>Tumors</li>
+                  <li>Post-surgical complications</li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </GuideSection>
 
-  <h3>📚 Types of Hydrocele</h3>
-  <ul>
-    <li><strong>1. Congenital Hydrocele (Communicating):</strong>
-      <ul>
-        <li>Seen in infants or newborns</li>
-        <li>Due to failure of closure of the processus vaginalis</li>
-        <li>Size may fluctuate during the day</li>
-      </ul>
-    </li>
-    <li><strong>2. Acquired (Adult) Hydrocele:</strong>
-      <ul>
-        <li>Common in men over 40</li>
-        <li>May be idiopathic or secondary to:
-          <ul>
-            <li>Infections (e.g., epididymitis, filariasis)</li>
-            <li>Trauma</li>
-            <li>Tumors</li>
-            <li>Post-surgical complications</li>
-          </ul>
-        </li>
-      </ul>
-    </li>
-  </ul>
+      <GuideSection title="Clinical Features">
+        <ul>
+          <li>Scrotal swelling—usually one-sided, smooth, and non-tender</li>
+          <li>Heaviness or fullness without pain</li>
+          <li>Positive transillumination test</li>
+          <li>Larger swellings may cause discomfort while walking or sitting</li>
+        </ul>
+      </GuideSection>
 
-  <h3>🔍 Clinical Features</h3>
-  <ul>
-    <li>Scrotal swelling—usually one-sided, smooth, and non-tender</li>
-    <li>Heaviness or fullness without pain</li>
-    <li>Positive transillumination test</li>
-    <li>Larger swellings may cause discomfort while walking or sitting</li>
-  </ul>
+      <GuideSection title="How Is Hydrocele Diagnosed?">
+        <ol>
+          <li><strong>History & Physical Examination:</strong> Scrotal inspection and palpation, checking for fluctuation and transillumination</li>
+          <li><strong>Ultrasound Scrotum:</strong> Confirms diagnosis and rules out torsion, tumors</li>
+          <li><strong>Additional Tests:</strong> If secondary cause suspected
+            <ul>
+              <li>Urinalysis</li>
+              <li>Blood tests (e.g., filariasis screen)</li>
+              <li>Tumor markers if needed</li>
+            </ul>
+          </li>
+        </ol>
+      </GuideSection>
 
-  <h3>🔬 How Is Hydrocele Diagnosed?</h3>
-  <ol>
-    <li><strong>History & Physical Examination:</strong> Scrotal inspection and palpation, checking for fluctuation and transillumination</li>
-    <li><strong>Ultrasound Scrotum:</strong> Confirms diagnosis and rules out torsion, tumors</li>
-    <li><strong>Additional Tests:</strong> If secondary cause suspected
-      <ul>
-        <li>Urinalysis</li>
-        <li>Blood tests (e.g., filariasis screen)</li>
-        <li>Tumor markers if needed</li>
-      </ul>
-    </li>
-  </ol>
+      <GuideSection title="Differential Diagnosis">
+        <ul>
+          <li>Inguinal hernia</li>
+          <li>Varicocele</li>
+          <li>Testicular torsion</li>
+          <li>Epididymo-orchitis</li>
+          <li>Testicular tumor</li>
+          <li>Spermatocele</li>
+        </ul>
+      </GuideSection>
 
-  <h3>⚖️ Differential Diagnosis</h3>
-  <ul>
-    <li>Inguinal hernia</li>
-    <li>Varicocele</li>
-    <li>Testicular torsion</li>
-    <li>Epididymo-orchitis</li>
-    <li>Testicular tumor</li>
-    <li>Spermatocele</li>
-  </ul>
+      <GuideSection title="Treatment Options">
+        <ul>
+          <li><strong>1. Observation:</strong> Often resolves in infants by 1–2 years; adult cases may also be observed if asymptomatic</li>
+          <li><strong>2. Aspiration:</strong> Temporary relief in non-surgical candidates; higher recurrence and infection risk</li>
+          <li><strong>3. Surgical Repair (Hydrocelectomy):</strong> Outpatient definitive treatment
+            <ul>
+              <li>Jaboulay’s procedure – Excision and eversion</li>
+              <li>Lord’s procedure – Plication of sac</li>
+            </ul>
+          </li>
+          <li>⛔ <strong>Sclerotherapy:</strong> Not preferred due to recurrence and complications</li>
+        </ul>
+      </GuideSection>
 
-  <h3>🛠️ Treatment Options</h3>
-  <ul>
-    <li><strong>1. Observation:</strong> Often resolves in infants by 1–2 years; adult cases may also be observed if asymptomatic</li>
-    <li><strong>2. Aspiration:</strong> Temporary relief in non-surgical candidates; higher recurrence and infection risk</li>
-    <li><strong>3. Surgical Repair (Hydrocelectomy):</strong> Outpatient definitive treatment
-      <ul>
-        <li>Jaboulay’s procedure – Excision and eversion</li>
-        <li>Lord’s procedure – Plication of sac</li>
-      </ul>
-    </li>
-    <li>⛔ <strong>Sclerotherapy:</strong> Not preferred due to recurrence and complications</li>
-  </ul>
+      <GuideSection title="Complications of Untreated or Large Hydroceles">
+        <ul>
+          <li>Heaviness or discomfort</li>
+          <li>Pressure-related testicular atrophy</li>
+          <li>Secondary infection or bleeding</li>
+          <li>Cosmetic distress</li>
+          <li>Masking underlying pathology (e.g., tumor)</li>
+        </ul>
+      </GuideSection>
 
-  <h3>⚠️ Complications of Untreated or Large Hydroceles</h3>
-  <ul>
-    <li>Heaviness or discomfort</li>
-    <li>Pressure-related testicular atrophy</li>
-    <li>Secondary infection or bleeding</li>
-    <li>Cosmetic distress</li>
-    <li>Masking underlying pathology (e.g., tumor)</li>
-  </ul>
+      <GuideSection title="Tips After Hydrocelectomy">
+        <ul>
+          <li>Mild swelling and discomfort are normal</li>
+          <li>Wear supportive underwear</li>
+          <li>Avoid strenuous activity for 2 weeks</li>
+          <li>Follow up with imaging if swelling persists</li>
+        </ul>
+      </GuideSection>
 
-  <h3>🩹 Tips After Hydrocelectomy</h3>
-  <ul>
-    <li>Mild swelling and discomfort are normal</li>
-    <li>Wear supportive underwear</li>
-    <li>Avoid strenuous activity for 2 weeks</li>
-    <li>Follow up with imaging if swelling persists</li>
-  </ul>
+      <GuideSection title="Preventive Care">
+        <ul>
+          <li>Timely treatment of infections</li>
+          <li>Good scrotal hygiene</li>
+          <li>Use protection during contact sports</li>
+          <li>Don’t ignore or self-diagnose scrotal lumps</li>
+        </ul>
+      </GuideSection>
 
-  <h3>🛡️ Preventive Care</h3>
-  <ul>
-    <li>Timely treatment of infections</li>
-    <li>Good scrotal hygiene</li>
-    <li>Use protection during contact sports</li>
-    <li>Don’t ignore or self-diagnose scrotal lumps</li>
-  </ul>
-
-  <h3>🧠 Myths vs Facts</h3>
-  <table>
-    <thead>
-      <tr>
-        <th>Myth</th>
-        <th>Fact</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>Hydrocele is always painful</td>
-        <td>Most hydroceles are painless</td>
-      </tr>
-      <tr>
-        <td>Only children get hydrocele</td>
-        <td>Adults can also develop hydroceles</td>
-      </tr>
-      <tr>
-        <td>Surgery for hydrocele is dangerous</td>
-        <td>Hydrocelectomy is a safe, minor procedure</td>
-      </tr>
-      <tr>
-        <td>Hydrocele turns into cancer</td>
-        <td>Hydrocele is benign, but underlying tumor must be ruled out</td>
-      </tr>
-    </tbody>
-  </table>
-
-  <h3>🏥 Sukam Speciality Clinic’s Approach</h3>
-  <ul>
-    <li>✅ Detailed evaluation with clinical exam and imaging</li>
-    <li>✅ Personalized management (conservative or surgical)</li>
-    <li>✅ Day-care surgery with minimal downtime</li>
-    <li>✅ Dedicated follow-up and post-op guidance</li>
-  </ul>
-</section>
-
-      <section className="quiz-section">
-        <h2>🧠 Quick Quiz — Hydrocele</h2>
-
-        <div className="progress-bar-container">
-          <div className="progress-bar" style={{ width: `${progressPercentage}%` }}></div>
+      <GuideSection title="Myths vs Facts">
+        <div className="guide-table" role="region" aria-label="Myths vs Facts" tabIndex={0}>
+          <table>
+            <thead>
+              <tr>
+                <th>Myth</th>
+                <th>Fact</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Hydrocele is always painful</td>
+                <td>Most hydroceles are painless</td>
+              </tr>
+              <tr>
+                <td>Only children get hydrocele</td>
+                <td>Adults can also develop hydroceles</td>
+              </tr>
+              <tr>
+                <td>Surgery for hydrocele is dangerous</td>
+                <td>Hydrocelectomy is a safe, minor procedure</td>
+              </tr>
+              <tr>
+                <td>Hydrocele turns into cancer</td>
+                <td>Hydrocele is benign, but underlying tumor must be ruled out</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
+      </GuideSection>
 
-        {quizData.map((q, i) => (
-          <div key={i} className="quiz-question">
-            <p>{i + 1}. {q.question}</p>
-            <div className="options">
-              {q.options.map((opt, idx) => (
-                <button
-                  key={idx}
-                  className={`option-button ${selectedAnswers[i] === opt ? 'selected' : ''}`}
-                  onClick={() => handleOptionClick(i, opt)}
-                  disabled={showResults}
-                >
-                  {opt}
-                </button>
-              ))}
-            </div>
-          </div>
-        ))}
-
-        {!showResults && answeredCount === totalQuestions && (
-          <button className="submit-button" onClick={() => setShowResults(true)}>See Results</button>
-        )}
-
-        {showResults && (
-          <div className="results-section">
-            <p>✅ Correct Answers: {results.correct}</p>
-            <p>❌ Wrong Answers: {results.wrong}</p>
-
-            <div className="score-breakdown">
-              <h4>Detailed Score Breakdown</h4>
-              <ul>
-                {quizData.map((q, idx) => (
-                  <li key={idx}>
-                    <strong>Q{idx + 1}:</strong> {q.question} —&nbsp;
-                    <span style={{ color: selectedAnswers[idx] === q.answer ? 'green' : 'red' }}>
-                      {selectedAnswers[idx] === q.answer ? 'Correct' : `Incorrect (Your Answer: ${selectedAnswers[idx]})`}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="results-buttons">
-              <button className="try-again-button" onClick={handleTryAgain}>Try Again</button>
-            </div>
-          </div>
-        )}
-      </section>
-    </div>
+      <GuideSection title="Sukam Speciality Clinic’s Approach">
+        <ul>
+          <li>Detailed evaluation with clinical exam and imaging</li>
+          <li>Personalized management (conservative or surgical)</li>
+          <li>Day-care surgery with minimal downtime</li>
+          <li>Dedicated follow-up and post-op guidance</li>
+        </ul>
+      </GuideSection>
+    </TreatmentGuide>
   );
-};
-
-export default Hydrocele;
+}

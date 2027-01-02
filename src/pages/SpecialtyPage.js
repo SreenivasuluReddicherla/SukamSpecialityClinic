@@ -1,11 +1,13 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
+import ReadAloud from "../components/ReadAloud";
 import { Link } from "react-router-dom";
-import { FiArrowRight, FiCalendar, FiCheck, FiChevronRight, FiSearch } from "react-icons/fi";
+import { FiArrowDown, FiArrowRight, FiCalendar, FiCheck, FiChevronRight, FiSearch } from "react-icons/fi";
 import { matchesTreatment } from "../data/specialties";
 import { doctors, appointmentPath } from "../data/doctors";
 import "./SpecialtyPage.css";
 
 export default function SpecialtyPage({ department, Hero }) {
+  const page = useRef(null);
   const [category, setCategory] = useState("");
   const [search, setSearch] = useState("");
   const { title, doctorId, image, introduction, groups, titleClass, expertise, about, benefits } = department;
@@ -17,6 +19,7 @@ export default function SpecialtyPage({ department, Hero }) {
     .map(([name, items]) => [name, items.filter(item => matchesTreatment(item, search))])
     .filter(([, items]) => items.length);
   const profile = "/doctor-profile/" + doctorId;
+  const visibleCount = results.reduce((sum, [, items]) => sum + items.length, 0);
 
   function selectCategory(name) {
     setCategory(name);
@@ -25,7 +28,7 @@ export default function SpecialtyPage({ department, Hero }) {
   }
 
   return (
-    <div className={"specialty-page " + titleClass}>
+    <div ref={page} className={"specialty-page " + titleClass}>
       {Hero ? <Hero doctor={doctor} /> : (
       <div className="specialty-hero">
         <img src={image} alt="" className="specialty-photo" />
@@ -35,9 +38,12 @@ export default function SpecialtyPage({ department, Hero }) {
           </nav>
           <h1>{title}</h1>
           <p>{introduction}</p>
-          <Link className="specialty-cta" to={appointmentPath(doctorId)}>
-            <FiCalendar /> Book an appointment
-          </Link>
+          <div className="specialty-actions">
+            <Link className="specialty-cta" to={appointmentPath(doctorId)}>
+              <FiCalendar /> Book an appointment
+            </Link>
+            <a href="#treatment-directory">Explore treatments <FiArrowDown /></a>
+          </div>
         </div>
       </div>
       )}
@@ -55,7 +61,12 @@ export default function SpecialtyPage({ department, Hero }) {
 
         <section id="treatment-directory" className="specialty-directory" aria-labelledby="directory-heading">
           <div className="directory-heading">
-            <h2 id="directory-heading">Conditions & treatments</h2>
+            <div>
+              <h2 id="directory-heading">Conditions &amp; treatments</h2>
+              <p aria-live="polite">{visibleCount} of {total} guides</p>
+            </div>
+            <ReadAloud root={page} key={category + "/" + search}
+              selector="h1, h1 + p, .specialty-doctor h2, .specialty-doctor p, .directory-group, .specialty-about" />
             <label>
               <FiSearch aria-hidden="true" />
               <input type="search" value={search} placeholder="Search by name"

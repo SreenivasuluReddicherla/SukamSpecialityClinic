@@ -104,6 +104,7 @@
   .service-panel:not(:has(.service-index)) { align-self: stretch; }
 }
 @media (max-width: 900px) {
+  .sukam-services .clinic-row:has(.read-aloud) h1 { width: 100%; }
   .service-panels { grid-template-columns: 1fr; max-width: 620px; margin: auto; }
   .sukam-services .clinic-row { max-width: 620px; margin-inline: auto; }
 }

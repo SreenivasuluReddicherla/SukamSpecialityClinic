@@ -1,6 +1,5 @@
-
-import React, { useState } from 'react';
-import './RP1InfertilityInsights.css';
+import React from "react";
+import TreatmentGuide, { GuideSection } from "./TreatmentGuide";
 
 const quizData = [
   {
@@ -150,283 +149,208 @@ const quizData = [
   }
 ];
 
-const OralCavity = () => {
-  const [selectedAnswers, setSelectedAnswers] = useState({});
-  const [showResults, setShowResults] = useState(false);
-
-  const handleOptionClick = (questionIndex, option) => {
-    setSelectedAnswers({
-      ...selectedAnswers,
-      [questionIndex]: option
-    });
-  };
-
-  const calculateResults = () => {
-    let correct = 0;
-    quizData.forEach((q, i) => {
-      if (selectedAnswers[i] === q.answer) correct++;
-    });
-    return {
-      correct,
-      wrong: quizData.length - correct
-    };
-  };
-
-  const handleTryAgain = () => {
-    setSelectedAnswers({});
-    setShowResults(false);
-  };
-
-  const results = calculateResults();
-  const totalQuestions = quizData.length;
-  const answeredCount = Object.keys(selectedAnswers).length;
-  const progressPercentage = (answeredCount / totalQuestions) * 100;
-
+export default function OralCavity() {
   return (
-    <div className="infertility-container">
-      <h1>Carcinoma of the Oral Cavity</h1>
-      <p className="lead">“Speaking Up for Early Detection—Your Mouth Can Save Your Life”</p>
+    <TreatmentGuide title="Carcinoma of the Oral Cavity" questions={quizData}>
+      <GuideSection title="What Is Oral Cavity Carcinoma?">
+        <p>
+          Carcinoma of the oral cavity refers to malignant tumors arising in any part of the mouth—lips, buccal mucosa, anterior tongue, floor of mouth, hard palate, gingiva, or retromolar trigone. Over 90% are squamous cell carcinomas (SCC), which can invade locally and metastasize to lymph nodes if untreated.
+        </p>
+      </GuideSection>
 
-      <section className="info-section">
-  <h3>🧠 What Is Oral Cavity Carcinoma?</h3>
-  <p>
-    Carcinoma of the oral cavity refers to malignant tumors arising in any part of the mouth—lips, buccal mucosa, anterior tongue, floor of mouth, hard palate, gingiva, or retromolar trigone. Over 90% are squamous cell carcinomas (SCC), which can invade locally and metastasize to lymph nodes if untreated.
-  </p>
-
-  <h3>👥 Who Is at Risk?</h3>
-  <table>
-    <thead>
-      <tr>
-        <th>Risk Factor</th>
-        <th>Details</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>Tobacco Use</td>
-        <td>Smoking, chewing gutkha, khaini, betel quid</td>
-      </tr>
-      <tr>
-        <td>Alcohol</td>
-        <td>Synergistic with tobacco</td>
-      </tr>
-      <tr>
-        <td>Poor Oral Hygiene</td>
-        <td>Ill-fitting dentures, chronic irritation</td>
-      </tr>
-      <tr>
-        <td>HPV Infection</td>
-        <td>High-risk types, especially HPV-16</td>
-      </tr>
-      <tr>
-        <td>Age & Gender</td>
-        <td>More common in males over 40</td>
-      </tr>
-      <tr>
-        <td>Nutritional Deficiency</td>
-        <td>Low fruit and vegetable intake</td>
-      </tr>
-    </tbody>
-  </table>
-
-  <h3>🚩 How Does It Begin?</h3>
-  <ul>
-    <li>Precancerous lesions: leukoplakia, erythroplakia, oral submucous fibrosis</li>
-    <li>Chronic mucosal irritation or inflammation</li>
-    <li>Genetic mutations induced by carcinogens</li>
-  </ul>
-
-  <h3>⚠️ Symptoms to Watch Out For</h3>
-  <ul>
-    <li>Non-healing ulcer or sore &gt;2 weeks</li>
-    <li>White or red patches on oral mucosa</li>
-    <li>Lump or thickening in cheek, tongue, or gum</li>
-    <li>Pain or difficulty chewing, swallowing, speaking</li>
-    <li>Restricted tongue movement or numbness</li>
-    <li>Spontaneous oral bleeding</li>
-    <li>Loose teeth or poorly fitting dentures</li>
-  </ul>
-
-  <h3>🩺 Clinical Examination</h3>
-  <ol>
-    <li>Inspection & palpation of all oral surfaces for induration</li>
-    <li>Detailed tongue and floor-of-mouth examination</li>
-    <li>Cervical and supraclavicular lymph node palpation</li>
-    <li>Toluidine blue staining or direct biopsy of suspicious areas</li>
-  </ol>
-
-  <h3>🔍 Diagnostic Tools</h3>
-  <table>
-    <thead>
-      <tr>
-        <th>Test</th>
-        <th>Purpose</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>Incisional / Punch Biopsy</td>
-        <td>Gold standard for histologic diagnosis</td>
-      </tr>
-      <tr>
-        <td>CT / MRI Head &amp; Neck</td>
-        <td>Assess local invasion and bone involvement</td>
-      </tr>
-      <tr>
-        <td>Ultrasound Neck</td>
-        <td>Evaluate nodal metastasis</td>
-      </tr>
-      <tr>
-        <td>PET-CT</td>
-        <td>Detect distant metastases</td>
-      </tr>
-      <tr>
-        <td>HPV Testing</td>
-        <td>Determine viral etiology in SCC</td>
-      </tr>
-      <tr>
-        <td>FNAC of Nodes</td>
-        <td>Confirm metastatic involvement</td>
-      </tr>
-    </tbody>
-  </table>
-
-  <h3>📊 Staging: TNM System</h3>
-  <p>
-    Staged by primary tumor size/depth (T1–T4), regional nodes (N0–N2), and distant metastasis (M0–M1).  
-    Early: T1–T2, N0. Locally advanced: T3–T4 and/or N1–N2. Metastatic: any T/N with M1.
-  </p>
-
-  <h3>🛠️ Treatment Modalities</h3>
-  <h4>1. Surgery</h4>
-  <ul>
-    <li>Wide local excision with clear margins</li>
-    <li>Neck dissection for nodal disease</li>
-    <li>Reconstruction with local or free flaps as needed</li>
-  </ul>
-
-  <h4>2. Radiotherapy</h4>
-  <p>
-    External beam radiation, used post-operatively or as primary therapy in unresectable tumors.
-  </p>
-
-  <h4>3. Chemotherapy</h4>
-  <p>
-    Concurrent with radiation in advanced cases; common agents include cisplatin, 5-FU, docetaxel.
-  </p>
-
-  <h4>4. Targeted / Immunotherapy</h4>
-  <p>
-    EGFR inhibitors (cetuximab) and checkpoint inhibitors (nivolumab, pembrolizumab) for recurrent or metastatic disease.
-  </p>
-
-  <h3>🦷 Rehabilitation & Supportive Care</h3>
-  <ul>
-    <li>Speech and swallowing therapy</li>
-    <li>Nutrition support and prosthodontic rehabilitation</li>
-    <li>Psychological counseling and tobacco cessation programs</li>
-  </ul>
-
-  <h3>📅 Follow-Up Protocol</h3>
-  <table>
-    <thead>
-      <tr>
-        <th>Time Frame</th>
-        <th>Action</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>Every 3 months (1st year)</td>
-        <td>Physical exam and neck palpation</td>
-      </tr>
-      <tr>
-        <td>Every 6 months (years 2–3)</td>
-        <td>Imaging as indicated by symptoms</td>
-      </tr>
-      <tr>
-        <td>Annually thereafter</td>
-        <td>Lifelong surveillance advised</td>
-      </tr>
-    </tbody>
-  </table>
-
-  <h3>🌱 Prevention Tips</h3>
-  <ul>
-    <li>Quit tobacco and limit alcohol use</li>
-    <li>Maintain excellent oral hygiene</li>
-    <li>Regular dental and oral cancer screenings</li>
-    <li>Avoid betel nut and areca quid chewing</li>
-    <li>Protect against occupational chemical exposures</li>
-    <li>Eat a diet rich in fruits and vegetables</li>
-  </ul>
-
-  <h3>🏥 Sukam’s Approach to Oral Cancer</h3>
-  <ul>
-    <li>Routine oral screening and early biopsy</li>
-    <li>Head &amp; neck oncology consultation</li>
-    <li>Multidisciplinary tumor board planning</li>
-    <li>Focus on functional preservation and quality of life</li>
-    <li>Access to reconstructive, radiation, and nutrition experts</li>
-  </ul>
-</section>
-
-      <section className="quiz-section">
-        <h2>🧠 Quick Quiz — Perianal Abscess</h2>
-
-        <div className="progress-bar-container">
-          <div className="progress-bar" style={{ width: `${progressPercentage}%` }}></div>
+      <GuideSection title="Who Is at Risk?">
+        <div className="guide-table" role="region" aria-label="Who Is at Risk?" tabIndex={0}>
+          <table>
+            <thead>
+              <tr>
+                <th>Risk Factor</th>
+                <th>Details</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Tobacco Use</td>
+                <td>Smoking, chewing gutkha, khaini, betel quid</td>
+              </tr>
+              <tr>
+                <td>Alcohol</td>
+                <td>Synergistic with tobacco</td>
+              </tr>
+              <tr>
+                <td>Poor Oral Hygiene</td>
+                <td>Ill-fitting dentures, chronic irritation</td>
+              </tr>
+              <tr>
+                <td>HPV Infection</td>
+                <td>High-risk types, especially HPV-16</td>
+              </tr>
+              <tr>
+                <td>Age & Gender</td>
+                <td>More common in males over 40</td>
+              </tr>
+              <tr>
+                <td>Nutritional Deficiency</td>
+                <td>Low fruit and vegetable intake</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
+      </GuideSection>
 
-        {quizData.map((q, i) => (
-          <div key={i} className="quiz-question">
-            <p>{i + 1}. {q.question}</p>
-            <div className="options">
-              {q.options.map((opt, idx) => (
-                <button
-                  key={idx}
-                  className={`option-button ${selectedAnswers[i] === opt ? 'selected' : ''}`}
-                  onClick={() => handleOptionClick(i, opt)}
-                  disabled={showResults}
-                >
-                  {opt}
-                </button>
-              ))}
-            </div>
-          </div>
-        ))}
+      <GuideSection title="How Does It Begin?">
+        <ul>
+          <li>Precancerous lesions: leukoplakia, erythroplakia, oral submucous fibrosis</li>
+          <li>Chronic mucosal irritation or inflammation</li>
+          <li>Genetic mutations induced by carcinogens</li>
+        </ul>
+      </GuideSection>
 
-        {!showResults && answeredCount === totalQuestions && (
-          <button className="submit-button" onClick={() => setShowResults(true)}>See Results</button>
-        )}
+      <GuideSection title="Symptoms to Watch Out For">
+        <ul>
+          <li>Non-healing ulcer or sore &gt;2 weeks</li>
+          <li>White or red patches on oral mucosa</li>
+          <li>Lump or thickening in cheek, tongue, or gum</li>
+          <li>Pain or difficulty chewing, swallowing, speaking</li>
+          <li>Restricted tongue movement or numbness</li>
+          <li>Spontaneous oral bleeding</li>
+          <li>Loose teeth or poorly fitting dentures</li>
+        </ul>
+      </GuideSection>
 
-        {showResults && (
-          <div className="results-section">
-            <p>✅ Correct Answers: {results.correct}</p>
-            <p>❌ Wrong Answers: {results.wrong}</p>
+      <GuideSection title="Clinical Examination">
+        <ol>
+          <li>Inspection & palpation of all oral surfaces for induration</li>
+          <li>Detailed tongue and floor-of-mouth examination</li>
+          <li>Cervical and supraclavicular lymph node palpation</li>
+          <li>Toluidine blue staining or direct biopsy of suspicious areas</li>
+        </ol>
+      </GuideSection>
 
-            <div className="score-breakdown">
-              <h4>Detailed Score Breakdown</h4>
-              <ul>
-                {quizData.map((q, idx) => (
-                  <li key={idx}>
-                    <strong>Q{idx + 1}:</strong> {q.question} —&nbsp;
-                    <span style={{ color: selectedAnswers[idx] === q.answer ? 'green' : 'red' }}>
-                      {selectedAnswers[idx] === q.answer ? 'Correct' : `Incorrect (Your Answer: ${selectedAnswers[idx]})`}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+      <GuideSection title="Diagnostic Tools">
+        <div className="guide-table" role="region" aria-label="Diagnostic Tools" tabIndex={0}>
+          <table>
+            <thead>
+              <tr>
+                <th>Test</th>
+                <th>Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Incisional / Punch Biopsy</td>
+                <td>Gold standard for histologic diagnosis</td>
+              </tr>
+              <tr>
+                <td>CT / MRI Head &amp; Neck</td>
+                <td>Assess local invasion and bone involvement</td>
+              </tr>
+              <tr>
+                <td>Ultrasound Neck</td>
+                <td>Evaluate nodal metastasis</td>
+              </tr>
+              <tr>
+                <td>PET-CT</td>
+                <td>Detect distant metastases</td>
+              </tr>
+              <tr>
+                <td>HPV Testing</td>
+                <td>Determine viral etiology in SCC</td>
+              </tr>
+              <tr>
+                <td>FNAC of Nodes</td>
+                <td>Confirm metastatic involvement</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </GuideSection>
 
-            <div className="results-buttons">
-              <button className="try-again-button" onClick={handleTryAgain}>Try Again</button>
-            </div>
-          </div>
-        )}
-      </section>
-    </div>
+      <GuideSection title="Staging: TNM System">
+        <p>
+          Staged by primary tumor size/depth (T1–T4), regional nodes (N0–N2), and distant metastasis (M0–M1).
+          Early: T1–T2, N0. Locally advanced: T3–T4 and/or N1–N2. Metastatic: any T/N with M1.
+        </p>
+      </GuideSection>
+
+      <GuideSection title="Treatment Modalities">
+        <h3>1. Surgery</h3>
+        <ul>
+          <li>Wide local excision with clear margins</li>
+          <li>Neck dissection for nodal disease</li>
+          <li>Reconstruction with local or free flaps as needed</li>
+        </ul>
+
+        <h3>2. Radiotherapy</h3>
+        <p>
+          External beam radiation, used post-operatively or as primary therapy in unresectable tumors.
+        </p>
+
+        <h3>3. Chemotherapy</h3>
+        <p>
+          Concurrent with radiation in advanced cases; common agents include cisplatin, 5-FU, docetaxel.
+        </p>
+
+        <h3>4. Targeted / Immunotherapy</h3>
+        <p>
+          EGFR inhibitors (cetuximab) and checkpoint inhibitors (nivolumab, pembrolizumab) for recurrent or metastatic disease.
+        </p>
+      </GuideSection>
+
+      <GuideSection title="Rehabilitation & Supportive Care">
+        <ul>
+          <li>Speech and swallowing therapy</li>
+          <li>Nutrition support and prosthodontic rehabilitation</li>
+          <li>Psychological counseling and tobacco cessation programs</li>
+        </ul>
+      </GuideSection>
+
+      <GuideSection title="Follow-Up Protocol">
+        <div className="guide-table" role="region" aria-label="Follow-Up Protocol" tabIndex={0}>
+          <table>
+            <thead>
+              <tr>
+                <th>Time Frame</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Every 3 months (1st year)</td>
+                <td>Physical exam and neck palpation</td>
+              </tr>
+              <tr>
+                <td>Every 6 months (years 2–3)</td>
+                <td>Imaging as indicated by symptoms</td>
+              </tr>
+              <tr>
+                <td>Annually thereafter</td>
+                <td>Lifelong surveillance advised</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </GuideSection>
+
+      <GuideSection title="Prevention Tips">
+        <ul>
+          <li>Quit tobacco and limit alcohol use</li>
+          <li>Maintain excellent oral hygiene</li>
+          <li>Regular dental and oral cancer screenings</li>
+          <li>Avoid betel nut and areca quid chewing</li>
+          <li>Protect against occupational chemical exposures</li>
+          <li>Eat a diet rich in fruits and vegetables</li>
+        </ul>
+      </GuideSection>
+
+      <GuideSection title="Sukam’s Approach to Oral Cancer">
+        <ul>
+          <li>Routine oral screening and early biopsy</li>
+          <li>Head &amp; neck oncology consultation</li>
+          <li>Multidisciplinary tumor board planning</li>
+          <li>Focus on functional preservation and quality of life</li>
+          <li>Access to reconstructive, radiation, and nutrition experts</li>
+        </ul>
+      </GuideSection>
+    </TreatmentGuide>
   );
-};
-
-export default OralCavity;
+}

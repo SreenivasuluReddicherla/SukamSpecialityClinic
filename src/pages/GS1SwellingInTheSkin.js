@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import './RP1InfertilityInsights.css';
+import React from "react";
+import TreatmentGuide, { GuideSection } from "./TreatmentGuide";
 
 const quizData = [
   {
@@ -204,230 +204,139 @@ const quizData = [
   }
 ];
 
-const SwellingInTheSkin = () => {
-  const [selectedAnswers, setSelectedAnswers] = useState({});
-  const [showResults, setShowResults] = useState(false);
-
-  const handleOptionClick = (questionIndex, option) => {
-    setSelectedAnswers({
-      ...selectedAnswers,
-      [questionIndex]: option
-    });
-  };
-
-  const calculateResults = () => {
-    let correct = 0;
-    quizData.forEach((q, i) => {
-      if (selectedAnswers[i] === q.answer) correct++;
-    });
-    return {
-      correct,
-      wrong: quizData.length - correct
-    };
-  };
-
-  const handleTryAgain = () => {
-    setSelectedAnswers({});
-    setShowResults(false);
-  };
-
-  const results = calculateResults();
-  const totalQuestions = quizData.length;
-  const answeredCount = Object.keys(selectedAnswers).length;
-  const progressPercentage = (answeredCount / totalQuestions) * 100;
-
+export default function SwellingInTheSkin() {
   return (
-    <div className="infertility-container">
-      <h1>🟠 Swelling in the Skin</h1>
-      <p className="lead">“Lumps and bumps that signal something beneath the surface.”</p>
+    <TreatmentGuide title="Swelling in the Skin" questions={quizData}>
+      <GuideSection title="Introduction">
+        <p>
+          Swelling in the skin is a visible or palpable enlargement of a body part due to fluid accumulation, inflammation, infection, or trauma. This condition may be short-lived or persistent and can be a sign of something as mild as an insect bite or as serious as an organ-related disorder.
+          Whether it's a tender lump, a red patch, or a diffuse puffiness in your legs or face, swelling is not just cosmetic—it often reflects a deeper issue needing attention.
+        </p>
+      </GuideSection>
 
-      <section className="info-section">
-  <h3>📌 Introduction</h3>
-  <p>
-    Swelling in the skin is a visible or palpable enlargement of a body part due to fluid accumulation, inflammation, infection, or trauma. This condition may be short-lived or persistent and can be a sign of something as mild as an insect bite or as serious as an organ-related disorder.
-    Whether it's a tender lump, a red patch, or a diffuse puffiness in your legs or face, swelling is not just cosmetic—it often reflects a deeper issue needing attention.
-  </p>
+      <GuideSection title="The Science Behind Skin Swelling">
+        <p>
+          Swelling, also known as <strong>edema</strong>, occurs when fluid leaks from small blood vessels into surrounding tissues. The underlying trigger could be:
+        </p>
+        <ul>
+          <li>Inflammation due to injury or infection.</li>
+          <li>Allergic reaction leading to histamine release.</li>
+          <li>Mechanical blockage of veins or lymph vessels.</li>
+          <li>Organ dysfunction like heart, kidney, or liver failure.</li>
+          <li>Immune system response to allergens or autoimmunity.</li>
+        </ul>
+      </GuideSection>
 
-  <h3>🔬 The Science Behind Skin Swelling</h3>
-  <p>
-    Swelling, also known as <strong>edema</strong>, occurs when fluid leaks from small blood vessels into surrounding tissues. The underlying trigger could be:
-  </p>
-  <ul>
-    <li>Inflammation due to injury or infection.</li>
-    <li>Allergic reaction leading to histamine release.</li>
-    <li>Mechanical blockage of veins or lymph vessels.</li>
-    <li>Organ dysfunction like heart, kidney, or liver failure.</li>
-    <li>Immune system response to allergens or autoimmunity.</li>
-  </ul>
+      <GuideSection title="Types of Skin Swelling">
+        <h3>1. Localized Swelling</h3>
+        <p>Occurs in one part of the body.</p>
+        <ul><li>Examples: Insect bite, abscess, sprained ankle, pimple.</li></ul>
 
-  <h3>🧭 Types of Skin Swelling</h3>
-  <h4>🟠 1. Localized Swelling</h4>
-  <p>Occurs in one part of the body.</p>
-  <ul><li>Examples: Insect bite, abscess, sprained ankle, pimple.</li></ul>
+        <h3>2. Generalized Swelling</h3>
+        <p>Affects large portions of the body or multiple areas.</p>
+        <ul><li>Examples: Swelling in both legs due to heart failure, facial swelling due to kidney disease.</li></ul>
+      </GuideSection>
 
-  <h4>🔵 2. Generalized Swelling</h4>
-  <p>Affects large portions of the body or multiple areas.</p>
-  <ul><li>Examples: Swelling in both legs due to heart failure, facial swelling due to kidney disease.</li></ul>
-
-  <h3>📋 Common Causes and Examples</h3>
-  <table>
-    <thead>
-      <tr>
-        <th>Cause Category</th>
-        <th>Specific Conditions</th>
-        <th>Features</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr><td>Infections</td><td>Cellulitis, abscess, fungal infection</td><td>Red, warm, tender swelling</td></tr>
-      <tr><td>Allergic Reactions</td><td>Urticaria, angioedema</td><td>Sudden, soft swelling with itching</td></tr>
-      <tr><td>Trauma</td><td>Sprain, fracture, bruise</td><td>Swelling with pain and bruising</td></tr>
-      <tr><td>Venous Issues</td><td>Varicose veins, DVT</td><td>Swelling with heaviness or skin color changes</td></tr>
-      <tr><td>Lymphedema</td><td>Post-surgical or congenital</td><td>Firm, non-pitting swelling in limbs</td></tr>
-      <tr><td>Heart/Kidney/Liver</td><td>CHF, Nephrotic syndrome, Cirrhosis</td><td>Bilateral, pitting edema</td></tr>
-      <tr><td>Medications</td><td>Steroids, NSAIDs, antihypertensives</td><td>Gradual or sudden swelling, usually reversible</td></tr>
-    </tbody>
-  </table>
-
-  <h3>🎨 Visual Suggestions</h3>
-  <ul>
-    <li>Infographic: <em>"Why Does Skin Swell?"</em> – diagram showing 5 main causes: Infection, Injury, Allergy, Circulatory, Organ Dysfunction.</li>
-    <li>Image Set:
-      <ul>
-        <li>Allergic swelling of the lips</li>
-        <li>Cellulitis on the leg</li>
-        <li>Pitting vs. non-pitting edema in feet</li>
-        <li>Lymphedema post-breast surgery</li>
-      </ul>
-    </li>
-  </ul>
-
-  <h3>⚠️ When to Worry: Red Flags</h3>
-  <ul>
-    <li>Painful, spreading redness</li>
-    <li>Fever or chills</li>
-    <li>Swelling with shortness of breath</li>
-    <li>Swelling that doesn't go away with elevation</li>
-    <li>Skin becoming shiny, stretched, or ulcerated</li>
-    <li>Recurrent or unexplained swelling</li>
-  </ul>
-
-  <h3>🧊 First Aid Tips at Home</h3>
-  <ul>
-    <li>Cold compress: For acute injury or bites.</li>
-    <li>Elevation: Raise legs above heart level to reduce swelling.</li>
-    <li>Gentle compression: Use bandages or sleeves if advised.</li>
-    <li>Hydration: Helps flush out retained fluids.</li>
-    <li>OTC antihistamines: For allergic swelling.</li>
-    <li>Avoid scratching: Prevents infection.</li>
-  </ul>
-
-  <h3>💊 Medical Treatments</h3>
-  <table>
-    <thead>
-      <tr><th>Cause</th><th>Treatment Options</th></tr>
-    </thead>
-    <tbody>
-      <tr><td>Infection</td><td>Antibiotics, incision & drainage (I&D)</td></tr>
-      <tr><td>Allergy</td><td>Antihistamines, corticosteroids</td></tr>
-      <tr><td>Inflammatory Skin Disease</td><td>Topical steroids, immunosuppressants</td></tr>
-      <tr><td>Lymphedema</td><td>Manual lymph drainage, compression garments</td></tr>
-      <tr><td>Heart Failure</td><td>Diuretics, salt restriction, cardiac meds</td></tr>
-      <tr><td>Kidney Disease</td><td>Protein management, dialysis (if advanced)</td></tr>
-      <tr><td>Liver Disease</td><td>Diuretics, fluid restriction, liver care</td></tr>
-    </tbody>
-  </table>
-
-  <h3>❓ Myth vs. Reality</h3>
-  <table>
-    <thead>
-      <tr><th>Myth</th><th>Fact</th></tr>
-    </thead>
-    <tbody>
-      <tr><td>All swelling is dangerous.</td><td>Some swelling is harmless and temporary, like during pregnancy.</td></tr>
-      <tr><td>Swelling = Infection.</td><td>Not always—could be allergy, poor circulation, or organ failure.</td></tr>
-      <tr><td>Massage helps all swelling.</td><td>Can worsen certain conditions like DVT or cellulitis.</td></tr>
-      <tr><td>You must always rest.</td><td>Movement improves lymphatic and venous return unless contraindicated.</td></tr>
-    </tbody>
-  </table>
-
-  <h3>🏃‍♂️ Lifestyle Tips to Prevent Swelling</h3>
-  <ul>
-    <li>Reduce salt intake.</li>
-    <li>Avoid prolonged standing or sitting.</li>
-    <li>Use compression stockings if prone to leg swelling.</li>
-    <li>Stay hydrated.</li>
-    <li>Manage chronic conditions like diabetes and hypertension.</li>
-    <li>Avoid self-medication with NSAIDs unless prescribed.</li>
-  </ul>
-
-  <h3>🧪 Investigations (When Needed)</h3>
-  <ul>
-    <li>CBC (for infection)</li>
-    <li>Renal and liver function tests</li>
-    <li>Urinalysis (for protein loss)</li>
-    <li>Doppler ultrasound (for DVT or venous insufficiency)</li>
-    <li>ECG and echocardiogram (for cardiac causes)</li>
-  </ul>
-</section>
-
-
-      <section className="quiz-section">
-        <h2>🧠 Quick Quiz — How Much Do You Know About Skin Swelling?</h2>
-
-        <div className="progress-bar-container">
-          <div className="progress-bar" style={{ width: `${progressPercentage}%` }}></div>
+      <GuideSection title="Common Causes and Examples">
+        <div className="guide-table" role="region" aria-label="Common Causes and Examples" tabIndex={0}>
+          <table>
+            <thead>
+              <tr>
+                <th>Cause Category</th>
+                <th>Specific Conditions</th>
+                <th>Features</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Infections</td><td>Cellulitis, abscess, fungal infection</td><td>Red, warm, tender swelling</td></tr>
+              <tr><td>Allergic Reactions</td><td>Urticaria, angioedema</td><td>Sudden, soft swelling with itching</td></tr>
+              <tr><td>Trauma</td><td>Sprain, fracture, bruise</td><td>Swelling with pain and bruising</td></tr>
+              <tr><td>Venous Issues</td><td>Varicose veins, DVT</td><td>Swelling with heaviness or skin color changes</td></tr>
+              <tr><td>Lymphedema</td><td>Post-surgical or congenital</td><td>Firm, non-pitting swelling in limbs</td></tr>
+              <tr><td>Heart/Kidney/Liver</td><td>CHF, Nephrotic syndrome, Cirrhosis</td><td>Bilateral, pitting edema</td></tr>
+              <tr><td>Medications</td><td>Steroids, NSAIDs, antihypertensives</td><td>Gradual or sudden swelling, usually reversible</td></tr>
+            </tbody>
+          </table>
         </div>
+      </GuideSection>
 
-        {quizData.map((q, i) => (
-          <div key={i} className="quiz-question">
-            <p>{i + 1}. {q.question}</p>
-            <div className="options">
-              {q.options.map((opt, idx) => (
-                <button
-                  key={idx}
-                  className={`option-button ${selectedAnswers[i] === opt ? 'selected' : ''}`}
-                  onClick={() => handleOptionClick(i, opt)}
-                  disabled={showResults}
-                >
-                  {opt}
-                </button>
-              ))}
-            </div>
-          </div>
-        ))}
+      <GuideSection title="When to Worry: Red Flags">
+        <ul>
+          <li>Painful, spreading redness</li>
+          <li>Fever or chills</li>
+          <li>Swelling with shortness of breath</li>
+          <li>Swelling that doesn't go away with elevation</li>
+          <li>Skin becoming shiny, stretched, or ulcerated</li>
+          <li>Recurrent or unexplained swelling</li>
+        </ul>
+      </GuideSection>
 
-        {!showResults && answeredCount === totalQuestions && (
-          <button className="submit-button" onClick={() => setShowResults(true)}>See Results</button>
-        )}
+      <GuideSection title="First Aid Tips at Home">
+        <ul>
+          <li>Cold compress: For acute injury or bites.</li>
+          <li>Elevation: Raise legs above heart level to reduce swelling.</li>
+          <li>Gentle compression: Use bandages or sleeves if advised.</li>
+          <li>Hydration: Helps flush out retained fluids.</li>
+          <li>OTC antihistamines: For allergic swelling.</li>
+          <li>Avoid scratching: Prevents infection.</li>
+        </ul>
+      </GuideSection>
 
-        {showResults && (
-          <div className="results-section">
-            <p>✅ Correct Answers: {results.correct}</p>
-            <p>❌ Wrong Answers: {results.wrong}</p>
+      <GuideSection title="Medical Treatments">
+        <div className="guide-table" role="region" aria-label="Medical Treatments" tabIndex={0}>
+          <table>
+            <thead>
+              <tr><th>Cause</th><th>Treatment Options</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Infection</td><td>Antibiotics, incision & drainage (I&D)</td></tr>
+              <tr><td>Allergy</td><td>Antihistamines, corticosteroids</td></tr>
+              <tr><td>Inflammatory Skin Disease</td><td>Topical steroids, immunosuppressants</td></tr>
+              <tr><td>Lymphedema</td><td>Manual lymph drainage, compression garments</td></tr>
+              <tr><td>Heart Failure</td><td>Diuretics, salt restriction, cardiac meds</td></tr>
+              <tr><td>Kidney Disease</td><td>Protein management, dialysis (if advanced)</td></tr>
+              <tr><td>Liver Disease</td><td>Diuretics, fluid restriction, liver care</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </GuideSection>
 
-            <div className="score-breakdown">
-              <h4>Detailed Score Breakdown</h4>
-              <ul>
-                {quizData.map((q, idx) => (
-                  <li key={idx}>
-                    <strong>Q{idx + 1}:</strong> {q.question} —&nbsp;
-                    <span style={{ color: selectedAnswers[idx] === q.answer ? 'green' : 'red' }}>
-                      {selectedAnswers[idx] === q.answer ? 'Correct' : 'Incorrect'} (Your Answer: {selectedAnswers[idx]})
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+      <GuideSection title="Myth vs. Reality">
+        <div className="guide-table" role="region" aria-label="Myth vs. Reality" tabIndex={0}>
+          <table>
+            <thead>
+              <tr><th>Myth</th><th>Fact</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>All swelling is dangerous.</td><td>Some swelling is harmless and temporary, like during pregnancy.</td></tr>
+              <tr><td>Swelling = Infection.</td><td>Not always—could be allergy, poor circulation, or organ failure.</td></tr>
+              <tr><td>Massage helps all swelling.</td><td>Can worsen certain conditions like DVT or cellulitis.</td></tr>
+              <tr><td>You must always rest.</td><td>Movement improves lymphatic and venous return unless contraindicated.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </GuideSection>
 
-            <div className="results-buttons">
-              <button className="try-again-button" onClick={handleTryAgain}>Try Again</button>
-            </div>
-          </div>
-        )}
-      </section>
-    </div>
+      <GuideSection title="Lifestyle Tips to Prevent Swelling">
+        <ul>
+          <li>Reduce salt intake.</li>
+          <li>Avoid prolonged standing or sitting.</li>
+          <li>Use compression stockings if prone to leg swelling.</li>
+          <li>Stay hydrated.</li>
+          <li>Manage chronic conditions like diabetes and hypertension.</li>
+          <li>Avoid self-medication with NSAIDs unless prescribed.</li>
+        </ul>
+      </GuideSection>
+
+      <GuideSection title="Investigations (When Needed)">
+        <ul>
+          <li>CBC (for infection)</li>
+          <li>Renal and liver function tests</li>
+          <li>Urinalysis (for protein loss)</li>
+          <li>Doppler ultrasound (for DVT or venous insufficiency)</li>
+          <li>ECG and echocardiogram (for cardiac causes)</li>
+        </ul>
+      </GuideSection>
+    </TreatmentGuide>
   );
-};
-
-export default SwellingInTheSkin;
+}

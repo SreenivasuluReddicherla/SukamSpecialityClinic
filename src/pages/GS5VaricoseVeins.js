@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import './RP1InfertilityInsights.css';
+import React from "react";
+import TreatmentGuide, { GuideSection } from "./TreatmentGuide";
 
 const quizData = [
   {
@@ -104,251 +104,163 @@ const quizData = [
   }
 ];
 
-
-const VaricoseVeins = () => {
-  const [selectedAnswers, setSelectedAnswers] = useState({});
-  const [showResults, setShowResults] = useState(false);
-
-  const handleOptionClick = (questionIndex, option) => {
-    setSelectedAnswers({
-      ...selectedAnswers,
-      [questionIndex]: option
-    });
-  };
-
-  const calculateResults = () => {
-    let correct = 0;
-    quizData.forEach((q, i) => {
-      if (selectedAnswers[i] === q.answer) correct++;
-    });
-    return {
-      correct,
-      wrong: quizData.length - correct
-    };
-  };
-
-  const handleTryAgain = () => {
-    setSelectedAnswers({});
-    setShowResults(false);
-  };
-
-  const results = calculateResults();
-  const totalQuestions = quizData.length;
-  const answeredCount = Object.keys(selectedAnswers).length;
-  const progressPercentage = (answeredCount / totalQuestions) * 100;
-
+export default function VaricoseVeins() {
   return (
-    <div className="infertility-container">
-      <h1>🟠 Varicose Veins</h1>
-      <p className="lead">“Veins that wind, bulge, and beg for relief.”</p>
+    <TreatmentGuide title="Varicose Veins" questions={quizData}>
+      <GuideSection title="Introduction">
+        <p>
+          Varicose veins are enlarged, twisted, and swollen veins, commonly seen in the legs and feet. They result from weakened vein walls and faulty valves that allow blood to pool instead of flowing upward toward the heart.
+          While often dismissed as a cosmetic concern, varicose veins can cause discomfort, leg heaviness, and lead to ulcers, bleeding, or deep vein thrombosis (DVT) if left untreated.
+        </p>
+      </GuideSection>
 
-      <section className="info-section">
-  <h3>📌 Introduction</h3>
-  <p>
-    Varicose veins are enlarged, twisted, and swollen veins, commonly seen in the legs and feet. They result from weakened vein walls and faulty valves that allow blood to pool instead of flowing upward toward the heart.
-    While often dismissed as a cosmetic concern, varicose veins can cause discomfort, leg heaviness, and lead to ulcers, bleeding, or deep vein thrombosis (DVT) if left untreated.
-  </p>
+      <GuideSection title="Why Do Varicose Veins Occur?">
+        <p>
+          Healthy leg veins have one-way valves that keep blood moving upward. When these valves become weak or damaged, blood flows backward and collects in the vein—causing it to stretch and bulge.
+        </p>
 
-  <h3>🩸 Why Do Varicose Veins Occur?</h3>
-  <p>
-    Healthy leg veins have one-way valves that keep blood moving upward. When these valves become weak or damaged, blood flows backward and collects in the vein—causing it to stretch and bulge.
-  </p>
+        <h3>Common Causes</h3>
+        <ul>
+          <li>Heredity (family history)</li>
+          <li>Prolonged standing or sitting</li>
+          <li>Obesity</li>
+          <li>Pregnancy</li>
+          <li>Hormonal changes</li>
+          <li>Age over 40</li>
+          <li>Chronic constipation (straining)</li>
+        </ul>
+      </GuideSection>
 
-  <h4>📌 Common Causes:</h4>
-  <ul>
-    <li>Heredity (family history)</li>
-    <li>Prolonged standing or sitting</li>
-    <li>Obesity</li>
-    <li>Pregnancy</li>
-    <li>Hormonal changes</li>
-    <li>Age over 40</li>
-    <li>Chronic constipation (straining)</li>
-  </ul>
-
-  <h3>🩻 Symptoms of Varicose Veins</h3>
-  <table>
-    <thead>
-      <tr>
-        <th>Common Symptoms</th>
-        <th>Serious Indicators</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>Aching or heavy legs</td>
-        <td>Skin discoloration near ankle</td>
-      </tr>
-      <tr>
-        <td>Visible, bulging blue or purple veins</td>
-        <td>Leg ulcers</td>
-      </tr>
-      <tr>
-        <td>Burning, throbbing, or cramping</td>
-        <td>Spontaneous bleeding from veins</td>
-      </tr>
-      <tr>
-        <td>Itching over the veins</td>
-        <td>Swelling with redness (possible DVT)</td>
-      </tr>
-    </tbody>
-  </table>
-
-  <h3>🖼️ Visual Suggestions</h3>
-  <ul>
-    <li>Diagram: Cross-section of a normal vs. varicose vein showing faulty valves.</li>
-    <li>Photo grid: Mild to severe varicose veins with skin changes and ulcers.</li>
-  </ul>
-
-  <h3>🔍 Diagnosis</h3>
-  <ul>
-    <li><strong>Clinical Examination:</strong> Visual inspection while standing.</li>
-    <li><strong>Venous Doppler Ultrasound:</strong> Gold standard for assessing valve function and vein blockage.</li>
-    <li><strong>Venous Reflux Study:</strong> Measures backward flow in veins.</li>
-  </ul>
-
-  <h3>💊 Treatment Options</h3>
-  <ol>
-    <li>
-      <strong>Conservative Management</strong>
-      <ul>
-        <li>Compression stockings: Improves circulation and reduces symptoms.</li>
-        <li>Leg elevation: Reduces pressure and swelling.</li>
-        <li>Weight loss: Relieves pressure on leg veins.</li>
-        <li>Exercise (walking, calf raises): Boosts venous return.</li>
-      </ul>
-    </li>
-    <li>
-      <strong>Minimally Invasive Procedures</strong>
-      <ul>
-        <li>Sclerotherapy: Injection of a solution to close small veins.</li>
-        <li>Endovenous Laser Treatment (EVLT): Uses laser to seal larger veins.</li>
-        <li>Radiofrequency Ablation (RFA): Heat seals the vein via a catheter.</li>
-        <li>Foam sclerotherapy: Used for larger varicose veins.</li>
-      </ul>
-    </li>
-    <li>
-      <strong>Surgical Treatment</strong>
-      <ul>
-        <li>Ligation and stripping: Tying off and removing damaged veins.</li>
-        <li>Phlebectomy: Removal of superficial veins through tiny skin incisions.</li>
-      </ul>
-    </li>
-  </ol>
-
-  <h3>🦵 Self-Care and Daily Tips</h3>
-  <ul>
-    <li>Avoid standing for long periods.</li>
-    <li>Do not cross your legs while sitting.</li>
-    <li>Keep legs elevated when resting.</li>
-    <li>Avoid tight clothing around thighs.</li>
-    <li>Stay physically active.</li>
-  </ul>
-
-  <h3>❗ Complications (if untreated)</h3>
-  <ul>
-    <li>Chronic venous insufficiency</li>
-    <li>Skin pigmentation or eczema</li>
-    <li>Venous ulcers (non-healing sores)</li>
-    <li>Bleeding varicosities</li>
-    <li>Superficial thrombophlebitis</li>
-    <li>Deep vein thrombosis (DVT)</li>
-  </ul>
-
-  <h3>✅ Prevention Tips</h3>
-  <ul>
-    <li>Maintain healthy body weight.</li>
-    <li>Walk regularly.</li>
-    <li>Wear compression stockings during travel or long hours of standing.</li>
-    <li>Avoid high heels for extended periods.</li>
-    <li>Stay hydrated and prevent constipation.</li>
-  </ul>
-
-  <h3>🧠 Myths vs. Facts</h3>
-  <table>
-    <thead>
-      <tr>
-        <th>Myth</th>
-        <th>Fact</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>Only old people get varicose veins.</td>
-        <td>It can affect young adults, especially with genetic risk or pregnancy.</td>
-      </tr>
-      <tr>
-        <td>It's only a cosmetic issue.</td>
-        <td>Untreated cases may lead to ulcers, pain, and clots.</td>
-      </tr>
-      <tr>
-        <td>Surgery is the only treatment.</td>
-        <td>Many minimally invasive options exist now.</td>
-      </tr>
-      <tr>
-        <td>Exercise worsens varicose veins.</td>
-        <td>Moderate exercise actually helps circulation.</td>
-      </tr>
-    </tbody>
-  </table>
-</section>
-
-
-      <section className="quiz-section">
-        <h2>🧠 Varicose Veins Quiz — Test Your Knowledge!</h2>
-
-        <div className="progress-bar-container">
-          <div className="progress-bar" style={{ width: `${progressPercentage}%` }}></div>
+      <GuideSection title="Symptoms of Varicose Veins">
+        <div className="guide-table" role="region" aria-label="Symptoms of Varicose Veins" tabIndex={0}>
+          <table>
+            <thead>
+              <tr>
+                <th>Common Symptoms</th>
+                <th>Serious Indicators</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Aching or heavy legs</td>
+                <td>Skin discoloration near ankle</td>
+              </tr>
+              <tr>
+                <td>Visible, bulging blue or purple veins</td>
+                <td>Leg ulcers</td>
+              </tr>
+              <tr>
+                <td>Burning, throbbing, or cramping</td>
+                <td>Spontaneous bleeding from veins</td>
+              </tr>
+              <tr>
+                <td>Itching over the veins</td>
+                <td>Swelling with redness (possible DVT)</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
+      </GuideSection>
 
-        {quizData.map((q, i) => (
-          <div key={i} className="quiz-question">
-            <p>{i + 1}. {q.question}</p>
-            <div className="options">
-              {q.options.map((opt, idx) => (
-                <button
-                  key={idx}
-                  className={`option-button ${selectedAnswers[i] === opt ? 'selected' : ''}`}
-                  onClick={() => handleOptionClick(i, opt)}
-                  disabled={showResults}
-                >
-                  {opt}
-                </button>
-              ))}
-            </div>
-          </div>
-        ))}
+      <GuideSection title="Diagnosis">
+        <ul>
+          <li><strong>Clinical Examination:</strong> Visual inspection while standing.</li>
+          <li><strong>Venous Doppler Ultrasound:</strong> Gold standard for assessing valve function and vein blockage.</li>
+          <li><strong>Venous Reflux Study:</strong> Measures backward flow in veins.</li>
+        </ul>
+      </GuideSection>
 
-        {!showResults && answeredCount === totalQuestions && (
-          <button className="submit-button" onClick={() => setShowResults(true)}>See Results</button>
-        )}
+      <GuideSection title="Treatment Options">
+        <ol>
+          <li>
+            <strong>Conservative Management</strong>
+            <ul>
+              <li>Compression stockings: Improves circulation and reduces symptoms.</li>
+              <li>Leg elevation: Reduces pressure and swelling.</li>
+              <li>Weight loss: Relieves pressure on leg veins.</li>
+              <li>Exercise (walking, calf raises): Boosts venous return.</li>
+            </ul>
+          </li>
+          <li>
+            <strong>Minimally Invasive Procedures</strong>
+            <ul>
+              <li>Sclerotherapy: Injection of a solution to close small veins.</li>
+              <li>Endovenous Laser Treatment (EVLT): Uses laser to seal larger veins.</li>
+              <li>Radiofrequency Ablation (RFA): Heat seals the vein via a catheter.</li>
+              <li>Foam sclerotherapy: Used for larger varicose veins.</li>
+            </ul>
+          </li>
+          <li>
+            <strong>Surgical Treatment</strong>
+            <ul>
+              <li>Ligation and stripping: Tying off and removing damaged veins.</li>
+              <li>Phlebectomy: Removal of superficial veins through tiny skin incisions.</li>
+            </ul>
+          </li>
+        </ol>
+      </GuideSection>
 
-        {showResults && (
-          <div className="results-section">
-            <p>✅ Correct Answers: {results.correct}</p>
-            <p>❌ Wrong Answers: {results.wrong}</p>
+      <GuideSection title="Self-Care and Daily Tips">
+        <ul>
+          <li>Avoid standing for long periods.</li>
+          <li>Do not cross your legs while sitting.</li>
+          <li>Keep legs elevated when resting.</li>
+          <li>Avoid tight clothing around thighs.</li>
+          <li>Stay physically active.</li>
+        </ul>
+      </GuideSection>
 
-            <div className="score-breakdown">
-              <h4>Detailed Score Breakdown</h4>
-              <ul>
-                {quizData.map((q, idx) => (
-                  <li key={idx}>
-                    <strong>Q{idx + 1}:</strong> {q.question} —&nbsp;
-                    <span style={{ color: selectedAnswers[idx] === q.answer ? 'green' : 'red' }}>
-                      {selectedAnswers[idx] === q.answer ? 'Correct' : 'Incorrect'} (Your Answer: {selectedAnswers[idx]})
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+      <GuideSection title="Complications (if untreated)">
+        <ul>
+          <li>Chronic venous insufficiency</li>
+          <li>Skin pigmentation or eczema</li>
+          <li>Venous ulcers (non-healing sores)</li>
+          <li>Bleeding varicosities</li>
+          <li>Superficial thrombophlebitis</li>
+          <li>Deep vein thrombosis (DVT)</li>
+        </ul>
+      </GuideSection>
 
-            <div className="results-buttons">
-              <button className="try-again-button" onClick={handleTryAgain}>Try Again</button>
-            </div>
-          </div>
-        )}
-      </section>
-    </div>
+      <GuideSection title="Prevention Tips">
+        <ul>
+          <li>Maintain healthy body weight.</li>
+          <li>Walk regularly.</li>
+          <li>Wear compression stockings during travel or long hours of standing.</li>
+          <li>Avoid high heels for extended periods.</li>
+          <li>Stay hydrated and prevent constipation.</li>
+        </ul>
+      </GuideSection>
+
+      <GuideSection title="Myths vs. Facts">
+        <div className="guide-table" role="region" aria-label="Myths vs. Facts" tabIndex={0}>
+          <table>
+            <thead>
+              <tr>
+                <th>Myth</th>
+                <th>Fact</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Only old people get varicose veins.</td>
+                <td>It can affect young adults, especially with genetic risk or pregnancy.</td>
+              </tr>
+              <tr>
+                <td>It's only a cosmetic issue.</td>
+                <td>Untreated cases may lead to ulcers, pain, and clots.</td>
+              </tr>
+              <tr>
+                <td>Surgery is the only treatment.</td>
+                <td>Many minimally invasive options exist now.</td>
+              </tr>
+              <tr>
+                <td>Exercise worsens varicose veins.</td>
+                <td>Moderate exercise actually helps circulation.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </GuideSection>
+    </TreatmentGuide>
   );
-};
-
-export default VaricoseVeins;
+}

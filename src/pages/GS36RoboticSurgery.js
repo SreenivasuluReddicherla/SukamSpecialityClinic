@@ -1,6 +1,5 @@
-
-import React, { useState } from 'react';
-import './RP1InfertilityInsights.css';
+import React from "react";
+import TreatmentGuide, { GuideSection } from "./TreatmentGuide";
 
 const quizData = [
   {
@@ -105,292 +104,214 @@ const quizData = [
   }
 ];
 
-const RoboticSurgery = () => {
-  const [selectedAnswers, setSelectedAnswers] = useState({});
-  const [showResults, setShowResults] = useState(false);
-
-  const handleOptionClick = (questionIndex, option) => {
-    setSelectedAnswers({
-      ...selectedAnswers,
-      [questionIndex]: option
-    });
-  };
-
-  const calculateResults = () => {
-    let correct = 0;
-    quizData.forEach((q, i) => {
-      if (selectedAnswers[i] === q.answer) correct++;
-    });
-    return {
-      correct,
-      wrong: quizData.length - correct
-    };
-  };
-
-  const handleTryAgain = () => {
-    setSelectedAnswers({});
-    setShowResults(false);
-  };
-
-  const results = calculateResults();
-  const totalQuestions = quizData.length;
-  const answeredCount = Object.keys(selectedAnswers).length;
-  const progressPercentage = (answeredCount / totalQuestions) * 100;
-
+export default function RoboticSurgery() {
   return (
-    <div className="infertility-container">
-      <h1>Robotic Surgery</h1>
-      <p className="lead">“Precision in Motion—The Future of Surgery Is Here”</p>
+    <TreatmentGuide title="Robotic Surgery" questions={quizData}>
+      <GuideSection title="What Is Robotic Surgery?">
+        <p>
+          Robotic Surgery is a type of minimally invasive surgery (MIS) where the surgeon operates
+          using a robotic-assisted system, offering superior precision, control, and vision. Unlike
+          traditional laparoscopic surgery, robotic surgery uses robotic arms controlled by the
+          surgeon at a console to perform complex procedures through small incisions. The robot doesn't
+          perform the surgery autonomously — rather, it precisely follows the surgeon's hand movements,
+          with enhancements in dexterity and visualization.
+        </p>
+      </GuideSection>
 
-      <section className="info-section">
-  <h3>🤖 What Is Robotic Surgery?</h3>
-  <p>
-    Robotic Surgery is a type of minimally invasive surgery (MIS) where the surgeon operates
-    using a robotic-assisted system, offering superior precision, control, and vision. Unlike
-    traditional laparoscopic surgery, robotic surgery uses robotic arms controlled by the
-    surgeon at a console to perform complex procedures through small incisions. The robot doesn't
-    perform the surgery autonomously — rather, it precisely follows the surgeon's hand movements,
-    with enhancements in dexterity and visualization.
-  </p>
+      <GuideSection title="Components of the Robotic Surgical System">
+        <ul>
+          <li><strong>Surgeon Console</strong>
+            <ul>
+              <li>Where the surgeon sits and operates</li>
+              <li>Hand, finger, and foot controls</li>
+              <li>High-definition 3D magnified view</li>
+            </ul>
+          </li>
+          <li><strong>Patient-side Cart</strong>
+            <ul>
+              <li>Robotic arms attached to surgical instruments</li>
+              <li>Executes the movements guided by the surgeon</li>
+            </ul>
+          </li>
+          <li><strong>Vision System (3D Camera Arm)</strong>
+            <ul>
+              <li>Provides a high-definition, magnified 3D view of the surgical field</li>
+              <li>Enhances depth perception and visibility</li>
+            </ul>
+          </li>
+        </ul>
+      </GuideSection>
 
-  <h3>🛠️ Components of the Robotic Surgical System</h3>
-  <ul>
-    <li><strong>Surgeon Console</strong>
-      <ul>
-        <li>Where the surgeon sits and operates</li>
-        <li>Hand, finger, and foot controls</li>
-        <li>High-definition 3D magnified view</li>
-      </ul>
-    </li>
-    <li><strong>Patient-side Cart</strong>
-      <ul>
-        <li>Robotic arms attached to surgical instruments</li>
-        <li>Executes the movements guided by the surgeon</li>
-      </ul>
-    </li>
-    <li><strong>Vision System (3D Camera Arm)</strong>
-      <ul>
-        <li>Provides a high-definition, magnified 3D view of the surgical field</li>
-        <li>Enhances depth perception and visibility</li>
-      </ul>
-    </li>
-  </ul>
+      <GuideSection title="Robotic Surgeries in General Surgery">
+        <ul>
+          <li><strong>Robotic Hernia Repair</strong> — Inguinal, ventral, and incisional hernias. Enables better mesh placement, less pain, fewer complications</li>
+          <li><strong>Robotic Gallbladder Surgery</strong> — Cholecystectomy with improved biliary visualization, especially in complex/repeat cases</li>
+          <li><strong>Robotic Fundoplication</strong> — For acid reflux and hiatal hernia, with reduced recurrence and better anatomy handling</li>
+          <li><strong>Robotic Colectomy</strong> — For benign tumors, polyps, or colon cancer with nerve and vessel preservation</li>
+          <li><strong>Robotic GI Tumor Resection</strong> — Ideal for GISTs, stomach or small bowel lesions</li>
+        </ul>
+      </GuideSection>
 
-  <h3>🔍 Robotic Surgeries in General Surgery</h3>
-  <ul>
-    <li><strong>Robotic Hernia Repair</strong> — Inguinal, ventral, and incisional hernias. Enables better mesh placement, less pain, fewer complications</li>
-    <li><strong>Robotic Gallbladder Surgery</strong> — Cholecystectomy with improved biliary visualization, especially in complex/repeat cases</li>
-    <li><strong>Robotic Fundoplication</strong> — For acid reflux and hiatal hernia, with reduced recurrence and better anatomy handling</li>
-    <li><strong>Robotic Colectomy</strong> — For benign tumors, polyps, or colon cancer with nerve and vessel preservation</li>
-    <li><strong>Robotic GI Tumor Resection</strong> — Ideal for GISTs, stomach or small bowel lesions</li>
-  </ul>
-
-  <h3>✅ Advantages of Robotic Surgery in General Surgery</h3>
-  <table>
-    <thead>
-      <tr>
-        <th>Feature</th>
-        <th>Benefit</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>Precision</td>
-        <td>Unmatched dexterity, stable movements</td>
-      </tr>
-      <tr>
-        <td>Visualization</td>
-        <td>3D HD vision with 10x magnification</td>
-      </tr>
-      <tr>
-        <td>Access</td>
-        <td>Reaches narrow, deep pelvic spaces</td>
-      </tr>
-      <tr>
-        <td>Less Pain</td>
-        <td>Fewer nerve injuries, minimal trauma</td>
-      </tr>
-      <tr>
-        <td>Cosmesis</td>
-        <td>Tiny incisions, barely visible scars</td>
-      </tr>
-      <tr>
-        <td>Faster Recovery</td>
-        <td>Shorter hospital stay, early return to work</td>
-      </tr>
-      <tr>
-        <td>Reduced Blood Loss</td>
-        <td>Controlled cauterization and dissection</td>
-      </tr>
-    </tbody>
-  </table>
-
-  <h3>⚖️ Indications and Suitability</h3>
-  <ul>
-    <li><strong>Ideal Candidates:</strong>
-      <ul>
-        <li>Recurrent hernias</li>
-        <li>Obese patients (benefit from better ergonomics)</li>
-        <li>Tumors in tight spaces (rectum, esophagus, stomach)</li>
-        <li>High-risk patients needing precise dissection</li>
-      </ul>
-    </li>
-    <li><strong>May Not Be Ideal For:</strong>
-      <ul>
-        <li>Large, infected abscesses</li>
-        <li>Massive tumors with vascular involvement</li>
-        <li>Emergency trauma cases</li>
-      </ul>
-    </li>
-  </ul>
-
-  <h3>📊 How It Compares</h3>
-  <table>
-    <thead>
-      <tr>
-        <th>Parameter</th>
-        <th>Robotic Surgery</th>
-        <th>Laparoscopic Surgery</th>
-        <th>Open Surgery</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>Precision</td>
-        <td>Highest</td>
-        <td>Moderate</td>
-        <td>Basic</td>
-      </tr>
-      <tr>
-        <td>Scarring</td>
-        <td>Minimal</td>
-        <td>Minimal</td>
-        <td>Large</td>
-      </tr>
-      <tr>
-        <td>Learning Curve</td>
-        <td>Steep for surgeon</td>
-        <td>Moderate</td>
-        <td>Simple</td>
-      </tr>
-      <tr>
-        <td>Cost</td>
-        <td>Higher</td>
-        <td>Lower</td>
-        <td>Lowest</td>
-      </tr>
-      <tr>
-        <td>Visualization</td>
-        <td>3D HD</td>
-        <td>2D</td>
-        <td>Direct vision</td>
-      </tr>
-    </tbody>
-  </table>
-
-  <h3>🚶‍♂️ Recovery Timeline</h3>
-  <ul>
-    <li><strong>Hospital Stay:</strong> 1–2 days</li>
-    <li><strong>Pain:</strong> Very mild, easily managed</li>
-    <li><strong>Activity:</strong> Walk same day, resume normal activities in 3–5 days</li>
-    <li><strong>Return to Work:</strong> Within 5–10 days</li>
-    <li><strong>Follow-up:</strong> 1-week review, stitch removal rarely required</li>
-  </ul>
-
-  <h3>🧠 Myths vs Facts</h3>
-  <table>
-    <thead>
-      <tr>
-        <th>Myth</th>
-        <th>Fact</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>The robot operates on its own</td>
-        <td>Surgeon is fully in control at all times</td>
-      </tr>
-      <tr>
-        <td>Robotic surgery is only for cancer</td>
-        <td>Used in many benign conditions too</td>
-      </tr>
-      <tr>
-        <td>Robotic surgery is unsafe</td>
-        <td>Precision reduces complications</td>
-      </tr>
-      <tr>
-        <td>It’s just hype and expensive</td>
-        <td>Long-term benefits often outweigh costs</td>
-      </tr>
-    </tbody>
-  </table>
-
-  <h3>🏥 Robotic Surgery at Sukam Speciality Clinic</h3>
-  <ul>
-    <li>✅ Access to advanced robotic platforms</li>
-    <li>✅ Surgeons trained in robotic general surgery</li>
-    <li>✅ Day-care robotic hernia and gallbladder surgeries</li>
-    <li>✅ Transparent patient counselling on robotic vs laparoscopic benefits</li>
-    <li>✅ Insurance and cashless coverage for approved robotic procedures</li>
-  </ul>
-</section>
-
-      <section className="quiz-section">
-        <h2>🧠 Quick Quiz — Perianal Abscess</h2>
-
-        <div className="progress-bar-container">
-          <div className="progress-bar" style={{ width: `${progressPercentage}%` }}></div>
+      <GuideSection title="Advantages of Robotic Surgery in General Surgery">
+        <div className="guide-table" role="region" aria-label="Advantages of Robotic Surgery in General Surgery" tabIndex={0}>
+          <table>
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th>Benefit</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Precision</td>
+                <td>Unmatched dexterity, stable movements</td>
+              </tr>
+              <tr>
+                <td>Visualization</td>
+                <td>3D HD vision with 10x magnification</td>
+              </tr>
+              <tr>
+                <td>Access</td>
+                <td>Reaches narrow, deep pelvic spaces</td>
+              </tr>
+              <tr>
+                <td>Less Pain</td>
+                <td>Fewer nerve injuries, minimal trauma</td>
+              </tr>
+              <tr>
+                <td>Cosmesis</td>
+                <td>Tiny incisions, barely visible scars</td>
+              </tr>
+              <tr>
+                <td>Faster Recovery</td>
+                <td>Shorter hospital stay, early return to work</td>
+              </tr>
+              <tr>
+                <td>Reduced Blood Loss</td>
+                <td>Controlled cauterization and dissection</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
+      </GuideSection>
 
-        {quizData.map((q, i) => (
-          <div key={i} className="quiz-question">
-            <p>{i + 1}. {q.question}</p>
-            <div className="options">
-              {q.options.map((opt, idx) => (
-                <button
-                  key={idx}
-                  className={`option-button ${selectedAnswers[i] === opt ? 'selected' : ''}`}
-                  onClick={() => handleOptionClick(i, opt)}
-                  disabled={showResults}
-                >
-                  {opt}
-                </button>
-              ))}
-            </div>
-          </div>
-        ))}
+      <GuideSection title="Indications and Suitability">
+        <ul>
+          <li><strong>Ideal Candidates:</strong>
+            <ul>
+              <li>Recurrent hernias</li>
+              <li>Obese patients (benefit from better ergonomics)</li>
+              <li>Tumors in tight spaces (rectum, esophagus, stomach)</li>
+              <li>High-risk patients needing precise dissection</li>
+            </ul>
+          </li>
+          <li><strong>May Not Be Ideal For:</strong>
+            <ul>
+              <li>Large, infected abscesses</li>
+              <li>Massive tumors with vascular involvement</li>
+              <li>Emergency trauma cases</li>
+            </ul>
+          </li>
+        </ul>
+      </GuideSection>
 
-        {!showResults && answeredCount === totalQuestions && (
-          <button className="submit-button" onClick={() => setShowResults(true)}>See Results</button>
-        )}
+      <GuideSection title="How It Compares">
+        <div className="guide-table" role="region" aria-label="How It Compares" tabIndex={0}>
+          <table>
+            <thead>
+              <tr>
+                <th>Parameter</th>
+                <th>Robotic Surgery</th>
+                <th>Laparoscopic Surgery</th>
+                <th>Open Surgery</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Precision</td>
+                <td>Highest</td>
+                <td>Moderate</td>
+                <td>Basic</td>
+              </tr>
+              <tr>
+                <td>Scarring</td>
+                <td>Minimal</td>
+                <td>Minimal</td>
+                <td>Large</td>
+              </tr>
+              <tr>
+                <td>Learning Curve</td>
+                <td>Steep for surgeon</td>
+                <td>Moderate</td>
+                <td>Simple</td>
+              </tr>
+              <tr>
+                <td>Cost</td>
+                <td>Higher</td>
+                <td>Lower</td>
+                <td>Lowest</td>
+              </tr>
+              <tr>
+                <td>Visualization</td>
+                <td>3D HD</td>
+                <td>2D</td>
+                <td>Direct vision</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </GuideSection>
 
-        {showResults && (
-          <div className="results-section">
-            <p>✅ Correct Answers: {results.correct}</p>
-            <p>❌ Wrong Answers: {results.wrong}</p>
+      <GuideSection title="Recovery Timeline">
+        <ul>
+          <li><strong>Hospital Stay:</strong> 1–2 days</li>
+          <li><strong>Pain:</strong> Very mild, easily managed</li>
+          <li><strong>Activity:</strong> Walk same day, resume normal activities in 3–5 days</li>
+          <li><strong>Return to Work:</strong> Within 5–10 days</li>
+          <li><strong>Follow-up:</strong> 1-week review, stitch removal rarely required</li>
+        </ul>
+      </GuideSection>
 
-            <div className="score-breakdown">
-              <h4>Detailed Score Breakdown</h4>
-              <ul>
-                {quizData.map((q, idx) => (
-                  <li key={idx}>
-                    <strong>Q{idx + 1}:</strong> {q.question} —&nbsp;
-                    <span style={{ color: selectedAnswers[idx] === q.answer ? 'green' : 'red' }}>
-                      {selectedAnswers[idx] === q.answer ? 'Correct' : `Incorrect (Your Answer: ${selectedAnswers[idx]})`}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+      <GuideSection title="Myths vs Facts">
+        <div className="guide-table" role="region" aria-label="Myths vs Facts" tabIndex={0}>
+          <table>
+            <thead>
+              <tr>
+                <th>Myth</th>
+                <th>Fact</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>The robot operates on its own</td>
+                <td>Surgeon is fully in control at all times</td>
+              </tr>
+              <tr>
+                <td>Robotic surgery is only for cancer</td>
+                <td>Used in many benign conditions too</td>
+              </tr>
+              <tr>
+                <td>Robotic surgery is unsafe</td>
+                <td>Precision reduces complications</td>
+              </tr>
+              <tr>
+                <td>It’s just hype and expensive</td>
+                <td>Long-term benefits often outweigh costs</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </GuideSection>
 
-            <div className="results-buttons">
-              <button className="try-again-button" onClick={handleTryAgain}>Try Again</button>
-            </div>
-          </div>
-        )}
-      </section>
-    </div>
+      <GuideSection title="Robotic Surgery at Sukam Speciality Clinic">
+        <ul>
+          <li>Access to advanced robotic platforms</li>
+          <li>Surgeons trained in robotic general surgery</li>
+          <li>Day-care robotic hernia and gallbladder surgeries</li>
+          <li>Transparent patient counselling on robotic vs laparoscopic benefits</li>
+          <li>Insurance and cashless coverage for approved robotic procedures</li>
+        </ul>
+      </GuideSection>
+    </TreatmentGuide>
   );
-};
-
-export default RoboticSurgery;
+}

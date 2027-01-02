@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import './RP1InfertilityInsights.css';
+import React from "react";
+import TreatmentGuide, { GuideSection } from "./TreatmentGuide";
 
 const quizData = [
   {
@@ -34,49 +34,16 @@ const quizData = [
   }
 ];
 
-const AcuteAbdomen = () => {
-  const [selectedAnswers, setSelectedAnswers] = useState({});
-  const [showResults, setShowResults] = useState(false);
-
-  const handleOptionClick = (questionIndex, option) => {
-    setSelectedAnswers({
-      ...selectedAnswers,
-      [questionIndex]: option
-    });
-  };
-
-  const calculateResults = () => {
-    let correct = 0;
-    quizData.forEach((q, i) => {
-      if (selectedAnswers[i] === q.answer) correct++;
-    });
-    return {
-      correct,
-      wrong: quizData.length - correct
-    };
-  };
-
-  const handleTryAgain = () => {
-    setSelectedAnswers({});
-    setShowResults(false);
-  };
-
-  const results = calculateResults();
-  const totalQuestions = quizData.length;
-  const answeredCount = Object.keys(selectedAnswers).length;
-  const progressPercentage = (answeredCount / totalQuestions) * 100;
-
+export default function AcuteAbdomen() {
   return (
-    <div className="infertility-container">
-      <h1>🟠 Acute Abdomen</h1>
-      <p className="lead">“Sudden belly pain that screams emergency.”</p>
-
-      <section className="info-section">
+    <TreatmentGuide title="Acute Abdomen" questions={quizData}>
+      <GuideSection title="Introduction">
         <p>
           Acute abdomen refers to a group of urgent conditions causing severe abdominal pain. It often requires immediate diagnosis and sometimes emergency surgery.
         </p>
+      </GuideSection>
 
-        <h3>🚨 Common Causes:</h3>
+      <GuideSection title="Common Causes">
         <ul>
           <li>Appendicitis</li>
           <li>Perforated ulcer</li>
@@ -86,91 +53,38 @@ const AcuteAbdomen = () => {
           <li>Intestinal obstruction</li>
           <li>Internal bleeding or trauma</li>
         </ul>
+      </GuideSection>
 
-        <h3>⚠️ Warning Signs:</h3>
+      <GuideSection title="Warning Signs">
         <ul>
           <li>Sudden, severe abdominal pain</li>
           <li>Vomiting, fever, or bloating</li>
           <li>Dizziness or fainting</li>
         </ul>
+      </GuideSection>
 
-        <h3>🏥 How We Help:</h3>
+      <GuideSection title="How We Help">
         <ul>
           <li>Emergency evaluation and scans</li>
           <li>Blood and urine tests</li>
           <li>Surgery if critical (e.g., appendicitis)</li>
         </ul>
+      </GuideSection>
 
-        <h3>🧘‍♀️ Self-Care Tips:</h3>
+      <GuideSection title="Self-Care Tips">
         <ul>
           <li>Do not eat or drink if severe pain occurs</li>
           <li>Get prompt medical attention</li>
           <li>Track symptoms for your doctor</li>
         </ul>
+      </GuideSection>
 
-        <h3>Myth-Busting:</h3>
+      <GuideSection title="Myth-Busting">
         <ul>
-          <li><strong>❌ Myth:</strong> "It’s just gas, it’ll pass." <br /><strong>✅ Truth:</strong> It might be serious and get worse quickly.</li>
-          <li><strong>❌ Myth:</strong> "Painkillers are enough." <br /><strong>✅ Truth:</strong> They can delay diagnosis if surgery is needed.</li>
+          <li><strong>Myth:</strong> "It’s just gas, it’ll pass." <br /><strong>Truth:</strong> It might be serious and get worse quickly.</li>
+          <li><strong>Myth:</strong> "Painkillers are enough." <br /><strong>Truth:</strong> They can delay diagnosis if surgery is needed.</li>
         </ul>
-      </section>
-
-      <section className="quiz-section">
-        <h2>🧠 Acute Abdomen Quiz</h2>
-
-        <div className="progress-bar-container">
-          <div className="progress-bar" style={{ width: `${progressPercentage}%` }}></div>
-        </div>
-
-        {quizData.map((q, i) => (
-          <div key={i} className="quiz-question">
-            <p>{i + 1}. {q.question}</p>
-            <div className="options">
-              {q.options.map((opt, idx) => (
-                <button
-                  key={idx}
-                  className={`option-button ${selectedAnswers[i] === opt ? 'selected' : ''}`}
-                  onClick={() => handleOptionClick(i, opt)}
-                  disabled={showResults}
-                >
-                  {opt}
-                </button>
-              ))}
-            </div>
-          </div>
-        ))}
-
-        {!showResults && answeredCount === totalQuestions && (
-          <button className="submit-button" onClick={() => setShowResults(true)}>See Results</button>
-        )}
-
-        {showResults && (
-          <div className="results-section">
-            <p>✅ Correct Answers: {results.correct}</p>
-            <p>❌ Wrong Answers: {results.wrong}</p>
-
-            <div className="score-breakdown">
-              <h4>Detailed Score Breakdown</h4>
-              <ul>
-                {quizData.map((q, idx) => (
-                  <li key={idx}>
-                    <strong>Q{idx + 1}:</strong> {q.question} —&nbsp;
-                    <span style={{ color: selectedAnswers[idx] === q.answer ? 'green' : 'red' }}>
-                      {selectedAnswers[idx] === q.answer ? 'Correct' : 'Incorrect'} (Your Answer: {selectedAnswers[idx]})
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="results-buttons">
-              <button className="try-again-button" onClick={handleTryAgain}>Try Again</button>
-            </div>
-          </div>
-        )}
-      </section>
-    </div>
+      </GuideSection>
+    </TreatmentGuide>
   );
-};
-
-export default AcuteAbdomen;
+}

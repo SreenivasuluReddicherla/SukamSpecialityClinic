@@ -1,6 +1,5 @@
-
-import React, { useState } from 'react';
-import './RP1InfertilityInsights.css';
+import React from "react";
+import TreatmentGuide, { GuideSection } from "./TreatmentGuide";
 
 const quizData = [
   {
@@ -140,246 +139,167 @@ const quizData = [
   }
 ];
 
-const MinimallyInvasiveSurgery = () => {
-  const [selectedAnswers, setSelectedAnswers] = useState({});
-  const [showResults, setShowResults] = useState(false);
-
-  const handleOptionClick = (questionIndex, option) => {
-    setSelectedAnswers({
-      ...selectedAnswers,
-      [questionIndex]: option
-    });
-  };
-
-  const calculateResults = () => {
-    let correct = 0;
-    quizData.forEach((q, i) => {
-      if (selectedAnswers[i] === q.answer) correct++;
-    });
-    return {
-      correct,
-      wrong: quizData.length - correct
-    };
-  };
-
-  const handleTryAgain = () => {
-    setSelectedAnswers({});
-    setShowResults(false);
-  };
-
-  const results = calculateResults();
-  const totalQuestions = quizData.length;
-  const answeredCount = Object.keys(selectedAnswers).length;
-  const progressPercentage = (answeredCount / totalQuestions) * 100;
-
+export default function MinimallyInvasiveSurgery() {
   return (
-    <div className="infertility-container">
-      <h1>Minimally Invasive Surgery (MIS): Healing Through Smaller Openings</h1>
-      <p className="lead">“A Revolution in Modern Surgery—Less Pain, Faster Recovery, Better Precision ”</p>
+    <TreatmentGuide title="Minimally Invasive Surgery (MIS): Healing Through Smaller Openings" questions={quizData}>
+      <GuideSection title="What Is Minimally Invasive Surgery?">
+        <p>
+          Minimally Invasive Surgery (MIS) refers to surgical procedures performed through small
+          incisions using specialized instruments and visual aids like cameras. Instead of
+          traditional large cuts, MIS enables surgeons to access internal organs using laparoscopic,
+          endoscopic, or robotic techniques. This approach has revolutionized surgery by offering
+          better outcomes, faster recovery, and shorter hospital stays.
+        </p>
+      </GuideSection>
 
-      <section className="info-section">
-  <h3>🔍 What Is Minimally Invasive Surgery?</h3>
-  <p>
-    Minimally Invasive Surgery (MIS) refers to surgical procedures performed through small
-    incisions using specialized instruments and visual aids like cameras. Instead of
-    traditional large cuts, MIS enables surgeons to access internal organs using laparoscopic,
-    endoscopic, or robotic techniques. This approach has revolutionized surgery by offering
-    better outcomes, faster recovery, and shorter hospital stays.
-  </p>
+      <GuideSection title="Core Components of MIS">
+        <ul>
+          <li><strong>Trocars (ports):</strong> Channels inserted through the skin for instrument access</li>
+          <li><strong>Laparoscope:</strong> A thin tube with a camera and light for internal visualization</li>
+          <li><strong>Monitor:</strong> Displays real-time visuals of the operative field</li>
+          <li><strong>Energy Devices:</strong> Ultrasonic/bipolar tools for cutting and coagulation</li>
+          <li><strong>Insufflation:</strong> CO₂ gas used in laparoscopy to expand the abdomen for better access</li>
+        </ul>
+      </GuideSection>
 
-  <h3>🔧 Core Components of MIS</h3>
-  <ul>
-    <li><strong>Trocars (ports):</strong> Channels inserted through the skin for instrument access</li>
-    <li><strong>Laparoscope:</strong> A thin tube with a camera and light for internal visualization</li>
-    <li><strong>Monitor:</strong> Displays real-time visuals of the operative field</li>
-    <li><strong>Energy Devices:</strong> Ultrasonic/bipolar tools for cutting and coagulation</li>
-    <li><strong>Insufflation:</strong> CO₂ gas used in laparoscopy to expand the abdomen for better access</li>
-  </ul>
+      <GuideSection title="Common Types of Minimally Invasive Surgery">
+        <ul>
+          <li><strong>Laparoscopic Surgery:</strong> Hernia repair, appendectomy, cholecystectomy, hysterectomy, bariatric surgery</li>
+          <li><strong>Thoracoscopic Surgery (VATS):</strong> Lung biopsies, pleural drainage, decortication</li>
+          <li><strong>Endoscopic Procedures:</strong> GI endoscopy, colonoscopy, hysteroscopy using natural body openings</li>
+          <li><strong>Robotic-Assisted Surgery:</strong> Used in urology, gynecology, colorectal and prostate surgeries for enhanced control and precision</li>
+        </ul>
+      </GuideSection>
 
-  <h3>🛠️ Common Types of Minimally Invasive Surgery</h3>
-  <ul>
-    <li><strong>Laparoscopic Surgery:</strong> Hernia repair, appendectomy, cholecystectomy, hysterectomy, bariatric surgery</li>
-    <li><strong>Thoracoscopic Surgery (VATS):</strong> Lung biopsies, pleural drainage, decortication</li>
-    <li><strong>Endoscopic Procedures:</strong> GI endoscopy, colonoscopy, hysteroscopy using natural body openings</li>
-    <li><strong>Robotic-Assisted Surgery:</strong> Used in urology, gynecology, colorectal and prostate surgeries for enhanced control and precision</li>
-  </ul>
+      <GuideSection title="Indications for Minimally Invasive Surgery">
+        <ul>
+          <li>Elective non-emergency procedures</li>
+          <li>Gallbladder stones and inflammation</li>
+          <li>Inguinal, ventral, and incisional hernias</li>
+          <li>Appendicitis</li>
+          <li>Uterine fibroids, endometriosis</li>
+          <li>Infertility diagnostics through laparoscopy</li>
+        </ul>
+      </GuideSection>
 
-  <h3>⚙️ Indications for Minimally Invasive Surgery</h3>
-  <ul>
-    <li>Elective non-emergency procedures</li>
-    <li>Gallbladder stones and inflammation</li>
-    <li>Inguinal, ventral, and incisional hernias</li>
-    <li>Appendicitis</li>
-    <li>Uterine fibroids, endometriosis</li>
-    <li>Infertility diagnostics through laparoscopy</li>
-  </ul>
-
-  <h3>✅ Advantages of Minimally Invasive Surgery</h3>
-  <table>
-    <thead>
-      <tr>
-        <th>Feature</th>
-        <th>MIS</th>
-        <th>Traditional Open Surgery</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>Incision Size</td>
-        <td>Small (5–12 mm)</td>
-        <td>Large</td>
-      </tr>
-      <tr>
-        <td>Blood Loss</td>
-        <td>Minimal</td>
-        <td>More</td>
-      </tr>
-      <tr>
-        <td>Pain</td>
-        <td>Significantly less</td>
-        <td>Moderate to severe</td>
-      </tr>
-      <tr>
-        <td>Hospital Stay</td>
-        <td>Short (1–2 days)</td>
-        <td>Longer</td>
-      </tr>
-      <tr>
-        <td>Recovery Time</td>
-        <td>Rapid (7–14 days)</td>
-        <td>3–6 weeks</td>
-      </tr>
-      <tr>
-        <td>Scarring</td>
-        <td>Minimal</td>
-        <td>Prominent</td>
-      </tr>
-      <tr>
-        <td>Infection Risk</td>
-        <td>Lower</td>
-        <td>Higher</td>
-      </tr>
-    </tbody>
-  </table>
-
-  <h3>⚠️ Limitations & Considerations</h3>
-  <ul>
-    <li>Not suitable for all surgeries</li>
-    <li>Obesity, scarring, or large tumors may limit access</li>
-    <li>Requires advanced equipment and expertise</li>
-    <li>Possibility of switching to open surgery if complications arise</li>
-  </ul>
-
-  <h3>👨‍⚕️ Patient Journey at Sukam Speciality Clinic</h3>
-  <ol>
-    <li><strong>Pre-Surgical Evaluation:</strong> Physical exam, blood tests, ECG, imaging, anesthesia clearance</li>
-    <li><strong>Patient Education:</strong> Visual explanation of techniques, recovery expectations</li>
-    <li><strong>Surgery Day:</strong> Day-care or 1-day admission, general anesthesia</li>
-    <li><strong>Post-Operative Recovery:</strong> Walking within hours, discharge in 1–2 days</li>
-    <li><strong>Follow-up:</strong> Stitch removal if required, return to work in 7–10 days</li>
-  </ol>
-
-  <h3>🏥 MIS in Special Fields</h3>
-  <ul>
-    <li><strong>Gynecology:</strong> Hysterectomy, myomectomy, fertility enhancement, endometriosis removal</li>
-    <li><strong>Urology:</strong> Laparoscopic nephrectomy, robotic prostatectomy, pyeloplasty</li>
-    <li><strong>Gastrointestinal Surgery:</strong> Appendectomy, colectomy, fundoplication, bariatric procedures</li>
-    <li><strong>General Surgery:</strong> Gallbladder removal, hernia repair, diagnostic laparoscopy</li>
-  </ul>
-
-  <h3>🧠 Myths vs Facts</h3>
-  <table>
-    <thead>
-      <tr>
-        <th>Myth</th>
-        <th>Fact</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>MIS is always risk-free</td>
-        <td>All surgeries carry risk—MIS reduces but doesn’t eliminate it</td>
-      </tr>
-      <tr>
-        <td>Only simple surgeries are possible laparoscopically</td>
-        <td>Many complex surgeries are now routinely performed via MIS</td>
-      </tr>
-      <tr>
-        <td>Laparoscopy is only cosmetic</td>
-        <td>Benefits include less pain, lower infection, and faster healing</td>
-      </tr>
-      <tr>
-        <td>Recovery from MIS is instant</td>
-        <td>It’s faster than open surgery, but still requires care and rest</td>
-      </tr>
-    </tbody>
-  </table>
-
-  <h3>🩺 Your Surgery, Your Comfort</h3>
-  <ul>
-    <li>✅ Access to advanced laparoscopic and robotic systems</li>
-    <li>✅ Skilled surgeons certified in MIS</li>
-    <li>✅ Personalized plans ensuring quicker return to routines</li>
-    <li>✅ Transparent counseling and low-complication track record</li>
-  </ul>
-</section>
-
-      <section className="quiz-section">
-        <h2>🧠 Quick Quiz — Perianal Abscess</h2>
-
-        <div className="progress-bar-container">
-          <div className="progress-bar" style={{ width: `${progressPercentage}%` }}></div>
+      <GuideSection title="Advantages of Minimally Invasive Surgery">
+        <div className="guide-table" role="region" aria-label="Advantages of Minimally Invasive Surgery" tabIndex={0}>
+          <table>
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th>MIS</th>
+                <th>Traditional Open Surgery</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Incision Size</td>
+                <td>Small (5–12 mm)</td>
+                <td>Large</td>
+              </tr>
+              <tr>
+                <td>Blood Loss</td>
+                <td>Minimal</td>
+                <td>More</td>
+              </tr>
+              <tr>
+                <td>Pain</td>
+                <td>Significantly less</td>
+                <td>Moderate to severe</td>
+              </tr>
+              <tr>
+                <td>Hospital Stay</td>
+                <td>Short (1–2 days)</td>
+                <td>Longer</td>
+              </tr>
+              <tr>
+                <td>Recovery Time</td>
+                <td>Rapid (7–14 days)</td>
+                <td>3–6 weeks</td>
+              </tr>
+              <tr>
+                <td>Scarring</td>
+                <td>Minimal</td>
+                <td>Prominent</td>
+              </tr>
+              <tr>
+                <td>Infection Risk</td>
+                <td>Lower</td>
+                <td>Higher</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
+      </GuideSection>
 
-        {quizData.map((q, i) => (
-          <div key={i} className="quiz-question">
-            <p>{i + 1}. {q.question}</p>
-            <div className="options">
-              {q.options.map((opt, idx) => (
-                <button
-                  key={idx}
-                  className={`option-button ${selectedAnswers[i] === opt ? 'selected' : ''}`}
-                  onClick={() => handleOptionClick(i, opt)}
-                  disabled={showResults}
-                >
-                  {opt}
-                </button>
-              ))}
-            </div>
-          </div>
-        ))}
+      <GuideSection title="Limitations & Considerations">
+        <ul>
+          <li>Not suitable for all surgeries</li>
+          <li>Obesity, scarring, or large tumors may limit access</li>
+          <li>Requires advanced equipment and expertise</li>
+          <li>Possibility of switching to open surgery if complications arise</li>
+        </ul>
+      </GuideSection>
 
-        {!showResults && answeredCount === totalQuestions && (
-          <button className="submit-button" onClick={() => setShowResults(true)}>See Results</button>
-        )}
+      <GuideSection title="Patient Journey at Sukam Speciality Clinic">
+        <ol>
+          <li><strong>Pre-Surgical Evaluation:</strong> Physical exam, blood tests, ECG, imaging, anesthesia clearance</li>
+          <li><strong>Patient Education:</strong> Visual explanation of techniques, recovery expectations</li>
+          <li><strong>Surgery Day:</strong> Day-care or 1-day admission, general anesthesia</li>
+          <li><strong>Post-Operative Recovery:</strong> Walking within hours, discharge in 1–2 days</li>
+          <li><strong>Follow-up:</strong> Stitch removal if required, return to work in 7–10 days</li>
+        </ol>
+      </GuideSection>
 
-        {showResults && (
-          <div className="results-section">
-            <p>✅ Correct Answers: {results.correct}</p>
-            <p>❌ Wrong Answers: {results.wrong}</p>
+      <GuideSection title="MIS in Special Fields">
+        <ul>
+          <li><strong>Gynecology:</strong> Hysterectomy, myomectomy, fertility enhancement, endometriosis removal</li>
+          <li><strong>Urology:</strong> Laparoscopic nephrectomy, robotic prostatectomy, pyeloplasty</li>
+          <li><strong>Gastrointestinal Surgery:</strong> Appendectomy, colectomy, fundoplication, bariatric procedures</li>
+          <li><strong>General Surgery:</strong> Gallbladder removal, hernia repair, diagnostic laparoscopy</li>
+        </ul>
+      </GuideSection>
 
-            <div className="score-breakdown">
-              <h4>Detailed Score Breakdown</h4>
-              <ul>
-                {quizData.map((q, idx) => (
-                  <li key={idx}>
-                    <strong>Q{idx + 1}:</strong> {q.question} —&nbsp;
-                    <span style={{ color: selectedAnswers[idx] === q.answer ? 'green' : 'red' }}>
-                      {selectedAnswers[idx] === q.answer ? 'Correct' : `Incorrect (Your Answer: ${selectedAnswers[idx]})`}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+      <GuideSection title="Myths vs Facts">
+        <div className="guide-table" role="region" aria-label="Myths vs Facts" tabIndex={0}>
+          <table>
+            <thead>
+              <tr>
+                <th>Myth</th>
+                <th>Fact</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>MIS is always risk-free</td>
+                <td>All surgeries carry risk—MIS reduces but doesn’t eliminate it</td>
+              </tr>
+              <tr>
+                <td>Only simple surgeries are possible laparoscopically</td>
+                <td>Many complex surgeries are now routinely performed via MIS</td>
+              </tr>
+              <tr>
+                <td>Laparoscopy is only cosmetic</td>
+                <td>Benefits include less pain, lower infection, and faster healing</td>
+              </tr>
+              <tr>
+                <td>Recovery from MIS is instant</td>
+                <td>It’s faster than open surgery, but still requires care and rest</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </GuideSection>
 
-            <div className="results-buttons">
-              <button className="try-again-button" onClick={handleTryAgain}>Try Again</button>
-            </div>
-          </div>
-        )}
-      </section>
-    </div>
+      <GuideSection title="Your Surgery, Your Comfort">
+        <ul>
+          <li>Access to advanced laparoscopic and robotic systems</li>
+          <li>Skilled surgeons certified in MIS</li>
+          <li>Personalized plans ensuring quicker return to routines</li>
+          <li>Transparent counseling and low-complication track record</li>
+        </ul>
+      </GuideSection>
+    </TreatmentGuide>
   );
-};
-
-export default MinimallyInvasiveSurgery;
+}
